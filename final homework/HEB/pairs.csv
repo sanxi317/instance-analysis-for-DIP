@@ -1,0 +1,301 @@
+split,scene,image_A,image_B,plane_ids,mean_gray_A,mean_gray_B,axis_angle_deg
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/2209319350_58b28375a1_o.jpg,images/Madrid_Metropolis/images/2404322182_fc4b7d22b4_o.jpg,0,163.2,130.6,38.2
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/2137733920_99cd7fbefe_o.jpg,images/Madrid_Metropolis/images/2851132233_7aba6ba998_o.jpg,0,125.7,126.2,39.2
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/3166449082_a54351d662_o.jpg,images/Madrid_Metropolis/images/3204229738_75a66bb1c6_o.jpg,2,22.9,35.6,28.4
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/2410242538_bbb1574e7c_o.jpg,images/Madrid_Metropolis/images/3339794343_42edb5bff4_o.jpg,0,113.3,125.5,43.8
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/3759388282_00839987e4_o.jpg,images/Madrid_Metropolis/images/937986288_eecb4ef727_o.jpg,2,106.5,70.7,22.4
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/3100346109_daf0287a7c_o.jpg,images/Madrid_Metropolis/images/3365236256_7b9e4c4a65_o.jpg,0,113.3,118.2,34.3
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/1880404380_6854400cc1_o.jpg,images/Madrid_Metropolis/images/2498289374_c9e9358890_o.jpg,1,116.7,127.3,2.6
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/2271560590_34bfb84638_o.jpg,images/Madrid_Metropolis/images/3351780713_52d07efa8b_o.jpg,0,74.1,134.4,38.8
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/2106328828_4c099c8603_o.jpg,images/Madrid_Metropolis/images/3772426391_05f6d2c8f6_o.jpg,0,85.4,139.1,12.5
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/2931248044_5bb0bab194_o.jpg,images/Madrid_Metropolis/images/3646444729_8c0449e8ff_o.jpg,0,108.6,110.8,36.7
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/1440790865_a84b992cc2_o.jpg,images/Madrid_Metropolis/images/9557374_3df83591fa_o.jpg,0,44.9,119.6,10.1
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/3331731868_032046857f_o.jpg,images/Madrid_Metropolis/images/684027446_101e2f0b17_o.jpg,0 2,61.6,104.5,30.1
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/3115133290_8bc75aafac_o.jpg,images/Madrid_Metropolis/images/3773233376_0af45b1dba_o.jpg,0,155.1,117.1,28.5
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/3231079187_5277042f3e_o.jpg,images/Madrid_Metropolis/images/3796556616_2b4a446c39_o.jpg,2,149.5,145.9,18.1
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/123847726_e38055ff7d_o.jpg,images/Madrid_Metropolis/images/178469696_06ae4ac9ef_o.jpg,2,42.8,52.0,18.8
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/3149239066_e54113ece6_o.jpg,images/Madrid_Metropolis/images/4006705625_0e4ca6dcc1_o.jpg,0,152.2,169.8,18.4
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/2112461355_45e5bd5777_o.jpg,images/Madrid_Metropolis/images/475747440_9c3453f3ac_o.jpg,2,49.1,55.3,23.0
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/1880404380_6854400cc1_o.jpg,images/Madrid_Metropolis/images/2224029306_8c588b99b2_o.jpg,0,116.7,142.8,9.8
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/2217862183_85d2c5e938_o.jpg,images/Madrid_Metropolis/images/2404183038_f3212758dc_o.jpg,0 2,68.3,100.9,42.2
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/2023196332_03347ee56c_o.jpg,images/Madrid_Metropolis/images/2717090807_b08e597a9c_o.jpg,0,60.5,114.5,13.3
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/336534803_78e4f63c5c_o.jpg,images/Madrid_Metropolis/images/526798170_ad486e0ab6_o.jpg,0,148.2,139.7,18.1
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/683145637_2a04f4f580_o.jpg,images/Madrid_Metropolis/images/696631608_0317611990_o.jpg,10,105.3,92.4,24.9
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/2223237339_3e509a1b03_o.jpg,images/Madrid_Metropolis/images/3469721808_eda06f9015_o.jpg,0,150.4,52.5,23.8
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/3940237457_ddfa5021dd_o.jpg,images/Madrid_Metropolis/images/475747440_9c3453f3ac_o.jpg,2,44.1,55.3,13.1
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/3773233376_0af45b1dba_o.jpg,images/Madrid_Metropolis/images/382680812_c4fca336dd_o.jpg,0,117.1,114.9,36.3
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/3962526012_b6ff9052a4_o.jpg,images/Madrid_Metropolis/images/526894167_405064f4b2_o.jpg,1 4,120.9,127.9,12.0
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/3770132022_3fc9ec1e65_o.jpg,images/Madrid_Metropolis/images/475747436_c2a77da4b6_o.jpg,0,50.6,66.2,30.0
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/3773232548_2a468178aa_o.jpg,images/Madrid_Metropolis/images/475747440_9c3453f3ac_o.jpg,0,161.0,55.3,17.0
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/2205229597_17492ec850_o.jpg,images/Madrid_Metropolis/images/3351780713_52d07efa8b_o.jpg,0 2,148.2,134.4,28.1
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/2154464504_448338ecf0_o.jpg,images/Madrid_Metropolis/images/3095117130_d1fcda8335_o.jpg,0,45.1,46.9,22.2
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/2318706176_699ecb5dd7_o.jpg,images/Madrid_Metropolis/images/3365236256_7b9e4c4a65_o.jpg,0,130.3,118.2,18.8
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/2209319226_16b9923390_o.jpg,images/Madrid_Metropolis/images/230763774_d4c3d525b1_o.jpg,0,155.8,120.7,36.8
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/1864293898_435eebda6b_o.jpg,images/Madrid_Metropolis/images/3351780713_52d07efa8b_o.jpg,2 5,115.6,134.4,14.2
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/2404185538_847aa74e59_o.jpg,images/Madrid_Metropolis/images/3609760703_b92c61389a_o.jpg,0,120.7,120.9,29.8
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/2318706176_699ecb5dd7_o.jpg,images/Madrid_Metropolis/images/2387102513_4bf761e89c_o.jpg,0,130.3,107.2,40.1
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/123847726_e38055ff7d_o.jpg,images/Madrid_Metropolis/images/3933231333_99d512537c_o.jpg,2,42.8,41.6,19.5
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/126317438_c58f1f9f5f_o.jpg,images/Madrid_Metropolis/images/1039401764_9d234d3905_o.jpg,0,31.6,52.1,21.1
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/1039401764_9d234d3905_o.jpg,images/Madrid_Metropolis/images/2872226269_2e538d703a_o.jpg,0 2,52.1,45.9,18.0
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/422982088_4ad1b70973_o.jpg,images/Madrid_Metropolis/images/3609613218_caa2f6820c_o.jpg,2,131.0,132.6,27.1
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/2327227310_c781cee95b_o.jpg,images/Madrid_Metropolis/images/2404322182_fc4b7d22b4_o.jpg,10,119.3,130.6,9.5
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/2208521611_1bf0e8c807_o.jpg,images/Madrid_Metropolis/images/2271563084_a56f94ab09_o.jpg,0,158.5,65.7,2.8
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/2403358253_bcaa26f09e_o.jpg,images/Madrid_Metropolis/images/382681001_ae3328a526_o.jpg,0,102.9,117.5,6.9
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/2375555176_d3caf90da4_o.jpg,images/Madrid_Metropolis/images/2525745357_c83a437418_o.jpg,0,124.9,133.5,46.5
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/1440790865_a84b992cc2_o.jpg,images/Madrid_Metropolis/images/3148419241_b5d158d063_o.jpg,4,44.9,36.2,38.9
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/3191802531_8c6f024ee7_o.jpg,images/Madrid_Metropolis/images/3490120510_12c0c18eb3_o.jpg,0,88.0,175.9,15.5
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/2404180942_18f97f2394_o.jpg,images/Madrid_Metropolis/images/3145045322_c509332186_o.jpg,0,54.0,33.2,24.9
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/2272904314_3a3f9c314f_o.jpg,images/Madrid_Metropolis/images/684027446_101e2f0b17_o.jpg,0,53.0,104.5,20.8
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/2205229597_17492ec850_o.jpg,images/Madrid_Metropolis/images/2209319350_58b28375a1_o.jpg,4,148.2,163.2,8.8
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/3490120510_12c0c18eb3_o.jpg,images/Madrid_Metropolis/images/533602392_d7230cb22a_o.jpg,1,175.9,131.0,2.9
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/3357151857_2f5ed433c6_o.jpg,images/Madrid_Metropolis/images/3726573249_74b80b13c2_o.jpg,0,22.5,107.9,19.5
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/1440790859_60d1b6f031_o.jpg,images/Madrid_Metropolis/images/2345654009_645b62fcda_o.jpg,2,54.6,18.1,22.4
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/2208521611_1bf0e8c807_o.jpg,images/Madrid_Metropolis/images/2410769420_88ce36d7a7_o.jpg,0,158.5,130.0,38.4
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/3357151857_2f5ed433c6_o.jpg,images/Madrid_Metropolis/images/3115133290_8bc75aafac_o.jpg,0,22.5,155.1,35.4
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/3756386082_5c7da46a59_o.jpg,images/Madrid_Metropolis/images/3962526012_b6ff9052a4_o.jpg,0,132.2,120.9,34.1
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/2404186282_0a6a892726_o.jpg,images/Madrid_Metropolis/images/3351780713_52d07efa8b_o.jpg,0,93.2,134.4,40.3
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/2387102513_4bf761e89c_o.jpg,images/Madrid_Metropolis/images/3231932456_d1a4e3caef_o.jpg,0,107.2,133.6,39.6
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/3226724636_628a27a5d2_o.jpg,images/Madrid_Metropolis/images/4183258122_a6ded95d3b_o.jpg,0 6,84.7,112.7,9.3
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/2404185538_847aa74e59_o.jpg,images/Madrid_Metropolis/images/2966692822_99e3325111_o.jpg,0 1,120.7,151.5,20.2
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/2187475484_4bab4e2dca_o.jpg,images/Madrid_Metropolis/images/2404180942_18f97f2394_o.jpg,0 1 4 8,51.3,54.0,10.1
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/2345654009_645b62fcda_o.jpg,images/Madrid_Metropolis/images/2403352855_2b2c237b87_o.jpg,0,18.1,75.4,24.9
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/2463792139_201d39ffae_o.jpg,images/Madrid_Metropolis/images/3231083587_a953f0685c_o.jpg,0,20.1,122.3,8.0
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/2039220028_f49e717961_o.jpg,images/Madrid_Metropolis/images/3339794343_42edb5bff4_o.jpg,0,110.5,125.5,26.6
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/2463792139_201d39ffae_o.jpg,images/Madrid_Metropolis/images/3004349265_776f3bc87b_o.jpg,2,20.1,158.1,7.2
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/2112461355_45e5bd5777_o.jpg,images/Madrid_Metropolis/images/339837704_978dcd95b5_o.jpg,0,49.1,38.7,33.9
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/2488440460_1d14f5f964_o.jpg,images/Madrid_Metropolis/images/28152425_fb5794fa00_o.jpg,1 3,121.3,98.4,26.2
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/2731385928_934ee9ee75_o.jpg,images/Madrid_Metropolis/images/382680812_c4fca336dd_o.jpg,0,126.9,114.9,38.6
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/1412292435_48e4db3358_o.jpg,images/Madrid_Metropolis/images/2023196332_03347ee56c_o.jpg,0,59.7,60.5,19.4
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/2851132233_7aba6ba998_o.jpg,images/Madrid_Metropolis/images/407807579_7a7860b940_o.jpg,0,126.2,115.8,10.5
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/123847726_e38055ff7d_o.jpg,images/Madrid_Metropolis/images/3181531357_d9aa944d28_o.jpg,0,42.8,65.5,30.3
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/2272904314_3a3f9c314f_o.jpg,images/Madrid_Metropolis/images/2966790847_7e7138b69b_o.jpg,0,53.0,78.4,28.3
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/2984208805_f57a9843d5_o.jpg,images/Madrid_Metropolis/images/3065612508_98583549d3_o.jpg,0,133.4,175.2,26.4
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/2205229597_17492ec850_o.jpg,images/Madrid_Metropolis/images/3335288330_af3d6f6369_o.jpg,0,148.2,83.7,4.6
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/3469721808_eda06f9015_o.jpg,images/Madrid_Metropolis/images/3151589283_9648a6d906_o.jpg,0 2,52.5,62.8,30.2
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/2239678023_af70029d18_o.jpg,images/Madrid_Metropolis/images/3043374041_f7572e2093_o.jpg,0,95.6,157.6,5.3
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/1164304251_f2841ddcf7_o.jpg,images/Madrid_Metropolis/images/76076203_0bf4b70723_o.jpg,5,71.3,49.4,10.8
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/2410769420_88ce36d7a7_o.jpg,images/Madrid_Metropolis/images/3301900248_f4ffa9ea1b_o.jpg,0 4,130.0,129.3,16.1
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/2209318902_883a8e26ca_o.jpg,images/Madrid_Metropolis/images/3773232170_f5faa203f2_o.jpg,0 2,147.1,121.9,14.3
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/3335288330_af3d6f6369_o.jpg,images/Madrid_Metropolis/images/2404209802_beeaacd578_o.jpg,0 1,83.7,99.3,15.1
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/3151589283_9648a6d906_o.jpg,images/Madrid_Metropolis/images/475747436_c2a77da4b6_o.jpg,0 2 4 5,62.8,66.2,5.8
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/460597494_d9c6f310b6_o.jpg,images/Madrid_Metropolis/images/3100346109_daf0287a7c_o.jpg,2,94.4,113.3,18.8
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/3347340408_476304b363_o.jpg,images/Madrid_Metropolis/images/4007474136_05155e4323_o.jpg,0 2,166.0,134.7,11.9
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/2252098099_68b5dc7465_o.jpg,images/Madrid_Metropolis/images/3164622468_d14e1023de_o.jpg,0,123.3,35.8,12.7
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/3347340408_476304b363_o.jpg,images/Madrid_Metropolis/images/876261517_7d40255633_o.jpg,0,166.0,112.9,12.4
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/2154464504_448338ecf0_o.jpg,images/Madrid_Metropolis/images/2404180194_5e51bbc347_o.jpg,0 14,45.1,59.4,7.1
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/1863540319_981782f1f9_o.jpg,images/Madrid_Metropolis/images/876261517_7d40255633_o.jpg,0,63.0,112.9,8.2
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/1412292435_48e4db3358_o.jpg,images/Madrid_Metropolis/images/3331731868_032046857f_o.jpg,0 2,59.7,61.6,33.4
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/2355262066_9d3ab08cef_o.jpg,images/Madrid_Metropolis/images/3395162060_22dfeb9384_o.jpg,0,77.5,146.2,18.3
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/2403381941_751ca68bc4_o.jpg,images/Madrid_Metropolis/images/3231079187_5277042f3e_o.jpg,0,86.4,149.5,39.2
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/2239678023_af70029d18_o.jpg,images/Madrid_Metropolis/images/2403495417_2c4f353798_o.jpg,0,95.6,130.8,34.7
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/2337378031_fb03c5caf1_o.jpg,images/Madrid_Metropolis/images/544771347_208ed34e90_o.jpg,4,74.3,147.3,35.6
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/2966692822_99e3325111_o.jpg,images/Madrid_Metropolis/images/3115133844_c067528cf7_o.jpg,2,151.5,170.1,25.0
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/3726573249_74b80b13c2_o.jpg,images/Madrid_Metropolis/images/3796556616_2b4a446c39_o.jpg,0,107.9,145.9,29.4
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/2205229597_17492ec850_o.jpg,images/Madrid_Metropolis/images/3923575896_d26f45fb3d_o.jpg,0 2,148.2,88.5,21.7
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/3164622468_d14e1023de_o.jpg,images/Madrid_Metropolis/images/532178021_965d6b4353_o.jpg,0 4,35.8,71.9,19.1
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/3148419241_b5d158d063_o.jpg,images/Madrid_Metropolis/images/3761358101_a2537c69e0_o.jpg,0 4 6 8,36.2,54.2,2.4
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/2224029306_8c588b99b2_o.jpg,images/Madrid_Metropolis/images/3151589283_9648a6d906_o.jpg,0,142.8,62.8,14.6
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/2112461355_45e5bd5777_o.jpg,images/Madrid_Metropolis/images/2208521611_1bf0e8c807_o.jpg,2,49.1,158.5,15.9
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/2450379004_1c23a987c2_o.jpg,images/Madrid_Metropolis/images/3469720036_784f770773_o.jpg,2,88.3,26.7,10.7
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/2570297901_550f2ebf4b_o.jpg,images/Madrid_Metropolis/images/3773232170_f5faa203f2_o.jpg,0,104.6,121.9,14.6
+test,Madrid_Metropolis,images/Madrid_Metropolis/images/3339794343_42edb5bff4_o.jpg,images/Madrid_Metropolis/images/9557374_3df83591fa_o.jpg,0 1 4,125.5,119.6,11.5
+test,Tower_of_London,images/Tower_of_London/images/1614238187_6d4f0f92d4_o.jpg,images/Tower_of_London/images/240825804_ec6fa9929b_o.jpg,0,154.2,160.8,12.3
+test,Tower_of_London,images/Tower_of_London/images/3448538693_bce699748f_o.jpg,images/Tower_of_London/images/1937174211_5c68a738d0_o.jpg,0,131.4,115.4,42.4
+test,Tower_of_London,images/Tower_of_London/images/3666678245_b08b096382_o.jpg,images/Tower_of_London/images/3452024712_3c7ecd32b4_o.jpg,0,120.3,140.7,96.0
+test,Tower_of_London,images/Tower_of_London/images/3862155301_3a7c4fcd7b_o.jpg,images/Tower_of_London/images/3770227400_f0678680a6_o.jpg,0,125.1,155.8,73.7
+test,Tower_of_London,images/Tower_of_London/images/436171557_d98afe49e9_o.jpg,images/Tower_of_London/images/896789910_4e619942e9_o.jpg,0,147.7,121.0,74.6
+test,Tower_of_London,images/Tower_of_London/images/1414545066_71fae4a244_o.jpg,images/Tower_of_London/images/3769500393_8544f49e73_o.jpg,0,93.2,106.7,25.5
+test,Tower_of_London,images/Tower_of_London/images/2679640714_d9f710771b_o.jpg,images/Tower_of_London/images/2790503524_949a038beb_o.jpg,1,146.5,118.9,29.9
+test,Tower_of_London,images/Tower_of_London/images/2301904736_20a31024c2_o.jpg,images/Tower_of_London/images/3094930369_9ceb328d62_o.jpg,0,90.7,86.2,4.3
+test,Tower_of_London,images/Tower_of_London/images/406679552_a760305a39_o.jpg,images/Tower_of_London/images/373822636_0e2c56ffac_o.jpg,0,130.8,123.0,14.0
+test,Tower_of_London,images/Tower_of_London/images/3091835993_752ccda907_o.jpg,images/Tower_of_London/images/3667483486_f5fd27835e_o.jpg,0,139.0,126.6,77.9
+test,Tower_of_London,images/Tower_of_London/images/3444843339_35c540ed92_o.jpg,images/Tower_of_London/images/3164140745_74ffbd2aa0_o.jpg,0,123.2,82.7,32.0
+test,Tower_of_London,images/Tower_of_London/images/2570890915_4bfeb85424_o.jpg,images/Tower_of_London/images/3770245002_0d43f20ceb_o.jpg,0,120.4,155.7,5.2
+test,Tower_of_London,images/Tower_of_London/images/1413656003_a1b5036783_o.jpg,images/Tower_of_London/images/2350478515_68cc1205c0_o.jpg,0,118.3,113.8,18.5
+test,Tower_of_London,images/Tower_of_London/images/1937174211_5c68a738d0_o.jpg,images/Tower_of_London/images/373557855_616fc77641_o.jpg,0,115.4,159.4,47.6
+test,Tower_of_London,images/Tower_of_London/images/1414540710_8903e4f739_o.jpg,images/Tower_of_London/images/2071802503_a4367cd611_o.jpg,0,119.3,46.6,16.1
+test,Tower_of_London,images/Tower_of_London/images/2462565288_5a2d6b2afd_o.jpg,images/Tower_of_London/images/3095649226_5846cc4b08_o.jpg,0,107.5,70.7,6.0
+test,Tower_of_London,images/Tower_of_London/images/3248469472_c81b27c143_o.jpg,images/Tower_of_London/images/3770227400_f0678680a6_o.jpg,0,159.7,155.8,2.1
+test,Tower_of_London,images/Tower_of_London/images/3862932510_4bda382252_o.jpg,images/Tower_of_London/images/3493598626_5fee95106b_o.jpg,0,155.5,137.9,69.5
+test,Tower_of_London,images/Tower_of_London/images/1304504363_3fd130d9f7_o.jpg,images/Tower_of_London/images/3444840313_350de0a76f_o.jpg,0,110.2,124.2,81.6
+test,Tower_of_London,images/Tower_of_London/images/3235254644_567ecb0011_o.jpg,images/Tower_of_London/images/3769429707_671809f7a6_o.jpg,0,130.3,66.2,37.2
+test,Tower_of_London,images/Tower_of_London/images/2856236212_3490a797f0_o.jpg,images/Tower_of_London/images/511472308_7f15448498_o.jpg,0,138.0,138.4,34.9
+test,Tower_of_London,images/Tower_of_London/images/548368800_eab641c400_o.jpg,images/Tower_of_London/images/420132059_031d46f509_o.jpg,0,131.1,130.1,61.1
+test,Tower_of_London,images/Tower_of_London/images/2601944931_9f3a760a6a_o.jpg,images/Tower_of_London/images/373822636_0e2c56ffac_o.jpg,0,122.2,123.0,18.6
+test,Tower_of_London,images/Tower_of_London/images/873057185_2292798040_o.jpg,images/Tower_of_London/images/3541572064_0b94a0f772_o.jpg,0,142.6,91.0,84.5
+test,Tower_of_London,images/Tower_of_London/images/3666678245_b08b096382_o.jpg,images/Tower_of_London/images/2936093142_fb9a09edb5_o.jpg,0,120.3,99.3,31.7
+test,Tower_of_London,images/Tower_of_London/images/2731489001_c8eda7d766_o.jpg,images/Tower_of_London/images/3057906042_1606909f29_o.jpg,0,141.0,118.4,57.1
+test,Tower_of_London,images/Tower_of_London/images/1106264667_fe8ef4a150_o.jpg,images/Tower_of_London/images/2306485215_5e1a271661_o.jpg,0,99.9,129.1,6.5
+test,Tower_of_London,images/Tower_of_London/images/2629905089_21a62635c1_o.jpg,images/Tower_of_London/images/3763091370_7036188b07_o.jpg,0,142.6,133.0,12.0
+test,Tower_of_London,images/Tower_of_London/images/3387860089_14fe254f50_o.jpg,images/Tower_of_London/images/3769473929_ea1396a1dd_o.jpg,0,102.8,58.9,35.9
+test,Tower_of_London,images/Tower_of_London/images/3168392500_45fdfc525e_o.jpg,images/Tower_of_London/images/240825795_b9308512fd_o.jpg,0,119.6,124.5,29.1
+test,Tower_of_London,images/Tower_of_London/images/1414540710_8903e4f739_o.jpg,images/Tower_of_London/images/873057323_bfb439019b_o.jpg,0,119.3,125.1,112.6
+test,Tower_of_London,images/Tower_of_London/images/3876249119_13b2a6c5d9_o.jpg,images/Tower_of_London/images/2942754099_c96cd62767_o.jpg,0,142.4,132.1,40.9
+test,Tower_of_London,images/Tower_of_London/images/1413656003_a1b5036783_o.jpg,images/Tower_of_London/images/1908307569_88a8c64579_o.jpg,0,118.3,132.2,31.4
+test,Tower_of_London,images/Tower_of_London/images/3154785030_cf63cca95c_o.jpg,images/Tower_of_London/images/2238407629_5991090968_o.jpg,0,133.0,44.2,31.2
+test,Tower_of_London,images/Tower_of_London/images/167222275_f51fd60a55_o.jpg,images/Tower_of_London/images/3816055166_3b871a3062_o.jpg,0,119.0,92.1,38.1
+test,Tower_of_London,images/Tower_of_London/images/1413662529_14fc56d05f_o.jpg,images/Tower_of_London/images/3212115064_b843a02236_o.jpg,0,106.4,100.8,34.1
+test,Tower_of_London,images/Tower_of_London/images/2965617840_6a746fce05_o.jpg,images/Tower_of_London/images/406679400_254bdf3b4c_o.jpg,0,125.1,130.8,51.7
+test,Tower_of_London,images/Tower_of_London/images/3147541292_d2ec06bb4d_o.jpg,images/Tower_of_London/images/3769429707_671809f7a6_o.jpg,0,112.5,66.2,64.1
+test,Tower_of_London,images/Tower_of_London/images/1802949530_220996180c_o.jpg,images/Tower_of_London/images/3452025398_3ddd40af3f_o.jpg,0,60.4,99.5,93.2
+test,Tower_of_London,images/Tower_of_London/images/3095643462_85ff8d03e8_o.jpg,images/Tower_of_London/images/3445654180_42093d4f04_o.jpg,0,92.6,130.7,8.5
+test,Tower_of_London,images/Tower_of_London/images/3094928471_72abbdb24f_o.jpg,images/Tower_of_London/images/3760717313_1afefa0bf7_o.jpg,0,70.7,143.3,8.7
+test,Tower_of_London,images/Tower_of_London/images/3095647524_87d6a0be01_o.jpg,images/Tower_of_London/images/3770231934_8118af8741_o.jpg,0,83.1,111.5,36.7
+test,Tower_of_London,images/Tower_of_London/images/3094803807_48c1143822_o.jpg,images/Tower_of_London/images/3770223530_d90dddba60_o.jpg,0,50.6,110.7,30.9
+test,Tower_of_London,images/Tower_of_London/images/3094928471_72abbdb24f_o.jpg,images/Tower_of_London/images/3095773730_4f84e6a16f_o.jpg,0 1,70.7,66.4,0.7
+test,Tower_of_London,images/Tower_of_London/images/3876249119_13b2a6c5d9_o.jpg,images/Tower_of_London/images/406679400_254bdf3b4c_o.jpg,0,142.4,130.8,33.9
+test,Tower_of_London,images/Tower_of_London/images/156896622_dd3c5a6df3_o.jpg,images/Tower_of_London/images/2387066278_826de896da_o.jpg,0,124.3,132.7,74.6
+test,Tower_of_London,images/Tower_of_London/images/3200916734_5f79934018_o.jpg,images/Tower_of_London/images/2629905089_21a62635c1_o.jpg,0,131.9,142.6,56.0
+test,Tower_of_London,images/Tower_of_London/images/143357499_c8cc9d5959_o.jpg,images/Tower_of_London/images/3529346751_b39483c5f0_o.jpg,0,141.3,113.2,90.5
+test,Tower_of_London,images/Tower_of_London/images/2028199668_30b0ddfee8_o.jpg,images/Tower_of_London/images/3666677591_dfbe20aa74_o.jpg,0,137.7,138.4,32.3
+test,Tower_of_London,images/Tower_of_London/images/1574739564_b0c89b06ef_o.jpg,images/Tower_of_London/images/3444840313_350de0a76f_o.jpg,0,131.7,124.2,18.7
+test,Tower_of_London,images/Tower_of_London/images/1404528770_ad11fa314f_o.jpg,images/Tower_of_London/images/3200916734_5f79934018_o.jpg,0,139.6,131.9,40.3
+test,Tower_of_London,images/Tower_of_London/images/406679552_a760305a39_o.jpg,images/Tower_of_London/images/331963145_fa8213efe4_o.jpg,0,130.8,30.1,73.2
+test,Tower_of_London,images/Tower_of_London/images/3521884462_8e7683b9e0_o.jpg,images/Tower_of_London/images/3862912904_894258df9d_o.jpg,0,137.4,129.9,14.3
+test,Tower_of_London,images/Tower_of_London/images/218329232_a95570f755_o.jpg,images/Tower_of_London/images/406678673_7042b44ba1_o.jpg,0,140.4,126.0,9.0
+test,Tower_of_London,images/Tower_of_London/images/2028199668_30b0ddfee8_o.jpg,images/Tower_of_London/images/240825804_ec6fa9929b_o.jpg,0,137.7,160.8,41.6
+test,Tower_of_London,images/Tower_of_London/images/1106264667_fe8ef4a150_o.jpg,images/Tower_of_London/images/325362530_d29a994193_o.jpg,0,99.9,101.9,18.1
+test,Tower_of_London,images/Tower_of_London/images/1106264667_fe8ef4a150_o.jpg,images/Tower_of_London/images/3521884462_8e7683b9e0_o.jpg,0,99.9,137.4,23.1
+test,Tower_of_London,images/Tower_of_London/images/1018354537_077f702db1_o.jpg,images/Tower_of_London/images/3793354171_028032d081_o.jpg,0,43.1,151.1,23.2
+test,Tower_of_London,images/Tower_of_London/images/3095773730_4f84e6a16f_o.jpg,images/Tower_of_London/images/3931138267_dedb40cc18_o.jpg,1,66.4,148.0,51.6
+test,Tower_of_London,images/Tower_of_London/images/3815238591_b070b80e65_o.jpg,images/Tower_of_London/images/3770283140_c011d8b0e8_o.jpg,0,87.8,134.8,35.0
+test,Tower_of_London,images/Tower_of_London/images/3751135145_0615567293_o.jpg,images/Tower_of_London/images/4015419646_6b73a417a6_o.jpg,0,163.3,124.4,77.0
+test,Tower_of_London,images/Tower_of_London/images/2035419719_e9255bf178_o.jpg,images/Tower_of_London/images/2527700438_4910bf03c1_o.jpg,0,98.7,106.1,116.0
+test,Tower_of_London,images/Tower_of_London/images/156896625_5cba604eba_o.jpg,images/Tower_of_London/images/3171002784_ddfb0df5bf_o.jpg,0,103.0,63.8,80.1
+test,Tower_of_London,images/Tower_of_London/images/2108801026_9a15401fe4_o.jpg,images/Tower_of_London/images/3770283140_c011d8b0e8_o.jpg,0,104.5,134.8,4.9
+test,Tower_of_London,images/Tower_of_London/images/2071802503_a4367cd611_o.jpg,images/Tower_of_London/images/235931238_6bf92ed661_o.jpg,0,46.6,126.5,13.0
+test,Tower_of_London,images/Tower_of_London/images/373559357_a44f20bde8_o.jpg,images/Tower_of_London/images/3368277397_d5aeda2ce0_o.jpg,0,144.9,130.3,17.9
+test,Tower_of_London,images/Tower_of_London/images/3483332049_d4911deafb_o.jpg,images/Tower_of_London/images/3666677591_dfbe20aa74_o.jpg,0,102.8,138.4,70.6
+test,Tower_of_London,images/Tower_of_London/images/1304504363_3fd130d9f7_o.jpg,images/Tower_of_London/images/1500461540_b4f488133c_o.jpg,0,110.2,130.2,71.6
+test,Tower_of_London,images/Tower_of_London/images/406679552_a760305a39_o.jpg,images/Tower_of_London/images/1404528404_a61143310a_o.jpg,0,130.8,121.2,67.9
+test,Tower_of_London,images/Tower_of_London/images/2716477827_6667563445_o.jpg,images/Tower_of_London/images/3770273478_a6bce6712c_o.jpg,0,112.5,54.6,37.5
+test,Tower_of_London,images/Tower_of_London/images/3483345513_481d9d332a_o.jpg,images/Tower_of_London/images/347353871_68a0343079_o.jpg,0,133.1,134.5,80.4
+test,Tower_of_London,images/Tower_of_London/images/2124569508_626f0bb2d4_o.jpg,images/Tower_of_London/images/333922654_b1ebce807d_o.jpg,0,132.8,102.2,8.1
+test,Tower_of_London,images/Tower_of_London/images/3369102272_fc084c0aae_o.jpg,images/Tower_of_London/images/2034525225_139a3fc3fa_o.jpg,0,144.1,140.5,54.9
+test,Tower_of_London,images/Tower_of_London/images/3200916734_5f79934018_o.jpg,images/Tower_of_London/images/3438994911_3c09050014_o.jpg,0,131.9,153.0,12.6
+test,Tower_of_London,images/Tower_of_London/images/3770245002_0d43f20ceb_o.jpg,images/Tower_of_London/images/4015419646_6b73a417a6_o.jpg,0,155.7,124.4,41.2
+test,Tower_of_London,images/Tower_of_London/images/2021757824_9dc76afbe5_o.jpg,images/Tower_of_London/images/3452025398_3ddd40af3f_o.jpg,0,130.1,99.5,126.6
+test,Tower_of_London,images/Tower_of_London/images/4242077081_ed93da3dbb_o.jpg,images/Tower_of_London/images/3095643462_85ff8d03e8_o.jpg,0,69.9,92.6,22.6
+test,Tower_of_London,images/Tower_of_London/images/3199071546_c192b2df30_o.jpg,images/Tower_of_London/images/3815238591_b070b80e65_o.jpg,0,91.3,87.8,50.5
+test,Tower_of_London,images/Tower_of_London/images/1516885095_6a0a2a29dc_o.jpg,images/Tower_of_London/images/2350494963_138a0bbd10_o.jpg,0,123.5,131.3,101.6
+test,Tower_of_London,images/Tower_of_London/images/3057782732_341ece36f2_o.jpg,images/Tower_of_London/images/3199071546_c192b2df30_o.jpg,0,112.8,91.3,21.0
+test,Tower_of_London,images/Tower_of_London/images/373559357_a44f20bde8_o.jpg,images/Tower_of_London/images/3471096350_91ba0723d1_o.jpg,0,144.9,141.3,54.3
+test,Tower_of_London,images/Tower_of_London/images/2965617840_6a746fce05_o.jpg,images/Tower_of_London/images/3057906042_1606909f29_o.jpg,0,125.1,118.4,35.8
+test,Tower_of_London,images/Tower_of_London/images/1304502455_ca8181a702_o.jpg,images/Tower_of_London/images/2356729026_a011a66ded_o.jpg,0,99.0,139.8,16.0
+test,Tower_of_London,images/Tower_of_London/images/156896625_5cba604eba_o.jpg,images/Tower_of_London/images/3452024712_3c7ecd32b4_o.jpg,0,103.0,140.7,20.6
+test,Tower_of_London,images/Tower_of_London/images/373559357_a44f20bde8_o.jpg,images/Tower_of_London/images/3769500393_8544f49e73_o.jpg,0,144.9,106.7,11.9
+test,Tower_of_London,images/Tower_of_London/images/3540764023_9594104b8d_o.jpg,images/Tower_of_London/images/3931138267_dedb40cc18_o.jpg,0,102.9,148.0,42.6
+test,Tower_of_London,images/Tower_of_London/images/2965044063_037f964611_o.jpg,images/Tower_of_London/images/3769427359_8a6373db22_o.jpg,0,118.9,98.9,11.5
+test,Tower_of_London,images/Tower_of_London/images/3089132085_7f553a1bca_o.jpg,images/Tower_of_London/images/406679030_7b7808387b_o.jpg,0,97.5,139.2,35.3
+test,Tower_of_London,images/Tower_of_London/images/713505643_213663fc41_o.jpg,images/Tower_of_London/images/3308382597_e6161347ac_o.jpg,0,137.2,59.1,49.6
+test,Tower_of_London,images/Tower_of_London/images/3154785030_cf63cca95c_o.jpg,images/Tower_of_London/images/2028199668_30b0ddfee8_o.jpg,0,133.0,137.7,29.4
+test,Tower_of_London,images/Tower_of_London/images/2238407629_5991090968_o.jpg,images/Tower_of_London/images/331963145_fa8213efe4_o.jpg,0,44.2,30.1,65.7
+test,Tower_of_London,images/Tower_of_London/images/2095085711_67354c3efe_o.jpg,images/Tower_of_London/images/2332320636_1be2228834_o.jpg,0,62.8,116.2,13.0
+test,Tower_of_London,images/Tower_of_London/images/2731488061_78e5a904d3_o.jpg,images/Tower_of_London/images/3897463435_744e07752f_o.jpg,0 1,137.3,116.6,33.7
+test,Tower_of_London,images/Tower_of_London/images/218329232_a95570f755_o.jpg,images/Tower_of_London/images/3483425879_dfa55b0eea_o.jpg,0,140.4,118.7,5.5
+test,Tower_of_London,images/Tower_of_London/images/3154785030_cf63cca95c_o.jpg,images/Tower_of_London/images/2387066278_826de896da_o.jpg,0,133.0,132.7,37.2
+test,Tower_of_London,images/Tower_of_London/images/406679552_a760305a39_o.jpg,images/Tower_of_London/images/2964259768_36ea2feedd_o.jpg,0,130.8,141.8,38.3
+test,Tower_of_London,images/Tower_of_London/images/151130624_7d343548bf_o.jpg,images/Tower_of_London/images/3168392500_45fdfc525e_o.jpg,0,112.9,119.6,14.2
+test,Tower_of_London,images/Tower_of_London/images/2053108024_f0215ae1d7_o.jpg,images/Tower_of_London/images/873057185_2292798040_o.jpg,0,125.4,142.6,76.9
+test,Tower_of_London,images/Tower_of_London/images/3763091370_7036188b07_o.jpg,images/Tower_of_London/images/3862128381_f214e8c381_o.jpg,0,133.0,134.0,21.8
+test,Tower_of_London,images/Tower_of_London/images/2334225222_52e3d4dcfc_o.jpg,images/Tower_of_London/images/2580091404_b331e0bc90_o.jpg,0,139.2,114.0,35.6
+training_and_validation,Alamo,images/Alamo/images/2157624022_485a08b6ee_o.jpg,images/Alamo/images/2884286224_b70c55521a_o.jpg,0,104.4,120.6,29.6
+training_and_validation,Alamo,images/Alamo/images/182846219_4bd31439b3_o.jpg,images/Alamo/images/290316485_b8083df000_o.jpg,0,151.7,130.0,35.8
+training_and_validation,Alamo,images/Alamo/images/3233353804_329206619d_o.jpg,images/Alamo/images/461171736_9520393d85_o.jpg,0,116.4,86.7,6.0
+training_and_validation,Alamo,images/Alamo/images/2647679299_dea32fb273_o.jpg,images/Alamo/images/3964522716_c9d4d50614_o.jpg,0,118.6,135.2,62.3
+training_and_validation,Alamo,images/Alamo/images/67000676_b67f44cb66_o.jpg,images/Alamo/images/458282151_cfcbc8d917_o.jpg,0,120.4,148.4,57.4
+training_and_validation,Alamo,images/Alamo/images/3157268409_fe5b774190_o.jpg,images/Alamo/images/2969412523_326978eda9_o.jpg,0,125.1,123.8,21.5
+training_and_validation,Alamo,images/Alamo/images/159574695_6229a19184_o.jpg,images/Alamo/images/2620875202_70f62b733b_o.jpg,0,106.3,108.7,5.5
+training_and_validation,Alamo,images/Alamo/images/2389002558_5ccb7f929d_o.jpg,images/Alamo/images/66290001_e1c1147992_o.jpg,0,106.8,132.3,41.7
+training_and_validation,Alamo,images/Alamo/images/1637526822_40bc0c149d_o.jpg,images/Alamo/images/271878349_5310114ecb_o.jpg,0,134.7,164.4,16.1
+training_and_validation,Alamo,images/Alamo/images/2982710463_580db964e7_o.jpg,images/Alamo/images/435091893_c39a2a6108_o.jpg,0,173.9,131.7,26.3
+training_and_validation,Alamo,images/Alamo/images/1454256742_d66581db9f_o.jpg,images/Alamo/images/461179567_29a0814531_o.jpg,0,109.2,86.6,42.4
+training_and_validation,Alamo,images/Alamo/images/3503963143_24b9e50da5_o.jpg,images/Alamo/images/3152610474_b20899b48a_o.jpg,0,151.2,133.6,11.0
+training_and_validation,Alamo,images/Alamo/images/3163642927_a53df9aaf9_o.jpg,images/Alamo/images/2494311324_e625b11916_o.jpg,0,135.6,137.1,9.2
+training_and_validation,Alamo,images/Alamo/images/3277520768_b1b212930f_o.jpg,images/Alamo/images/4111122278_073a43445d_o.jpg,0,86.6,133.1,41.8
+training_and_validation,Alamo,images/Alamo/images/1111645763_8e003294e4_o.jpg,images/Alamo/images/249376386_7167de82d6_o.jpg,0,137.1,153.9,10.9
+training_and_validation,Alamo,images/Alamo/images/318000230_75a7823773_o.jpg,images/Alamo/images/2636490002_9ffa0c77a3_o.jpg,0,132.5,121.3,9.5
+training_and_validation,Alamo,images/Alamo/images/1805039107_e33adcae45_o.jpg,images/Alamo/images/722283214_9b0903684a_o.jpg,0,122.1,124.3,36.8
+training_and_validation,Alamo,images/Alamo/images/159574695_6229a19184_o.jpg,images/Alamo/images/159555851_3b257c9316_o.jpg,0,106.3,148.4,33.5
+training_and_validation,Alamo,images/Alamo/images/2221682983_54dd271bac_o.jpg,images/Alamo/images/528847422_5dc8d0e2e7_o.jpg,0,110.1,148.2,51.5
+training_and_validation,Alamo,images/Alamo/images/159579828_61aa352e77_o.jpg,images/Alamo/images/2969412523_326978eda9_o.jpg,0,141.7,123.8,23.5
+training_and_validation,Alamo,images/Alamo/images/375158623_5771d666e5_o.jpg,images/Alamo/images/322771789_ee25aab2cc_o.jpg,0 1,130.3,122.1,46.4
+training_and_validation,Alamo,images/Alamo/images/2309977118_5f7f936dde_o.jpg,images/Alamo/images/2620875202_70f62b733b_o.jpg,0,101.4,108.7,12.8
+training_and_validation,Alamo,images/Alamo/images/2028768959_53a6c84a4b_o.jpg,images/Alamo/images/325760092_df9f5a3f6a_o.jpg,0 1 2,147.7,148.2,15.2
+training_and_validation,Alamo,images/Alamo/images/1860622834_437ee4c5e3_o.jpg,images/Alamo/images/256242568_8b72438b8a_o.jpg,0,134.3,177.8,9.8
+training_and_validation,Alamo,images/Alamo/images/2481471763_3894e1a3f7_o.jpg,images/Alamo/images/2970297542_893fd7ef7d_o.jpg,0,98.5,148.8,45.7
+training_and_validation,Alamo,images/Alamo/images/2132888468_0f0000bc03_o.jpg,images/Alamo/images/2176779607_8150bc5279_o.jpg,0,147.6,131.0,13.0
+training_and_validation,Alamo,images/Alamo/images/159555851_3b257c9316_o.jpg,images/Alamo/images/2718014201_318316222b_o.jpg,0,148.4,120.5,50.8
+training_and_validation,Alamo,images/Alamo/images/2620055285_3685a41e3f_o.jpg,images/Alamo/images/89670564_39185d261a_o.jpg,0,111.6,168.1,47.8
+training_and_validation,Alamo,images/Alamo/images/2481443899_5b1345e201_o.jpg,images/Alamo/images/722283214_9b0903684a_o.jpg,0,126.9,124.3,42.1
+training_and_validation,Alamo,images/Alamo/images/113455084_de738bd70c_o.jpg,images/Alamo/images/257704441_915f12f9f9_o.jpg,0,121.5,125.7,28.0
+training_and_validation,Alamo,images/Alamo/images/113455084_de738bd70c_o.jpg,images/Alamo/images/3077241587_b1f7a69813_o.jpg,0,121.5,118.0,42.5
+training_and_validation,Alamo,images/Alamo/images/10048260_d816e178e7_o.jpg,images/Alamo/images/876789185_78f7eb2b93_o.jpg,0,138.9,127.5,61.8
+training_and_validation,Alamo,images/Alamo/images/249371774_8f6cdeecff_o.jpg,images/Alamo/images/2852252617_b3aefdfa05_o.jpg,0,103.5,132.2,19.9
+training_and_validation,Alamo,images/Alamo/images/2112705681_6da5fcea67_o.jpg,images/Alamo/images/367113220_ea73629fec_o.jpg,0,158.0,130.6,25.0
+training_and_validation,Alamo,images/Alamo/images/2508904884_65708862ee_o.jpg,images/Alamo/images/2965241131_c4f68d7f21_o.jpg,0,139.7,121.9,15.8
+training_and_validation,Alamo,images/Alamo/images/249376827_654d1a30d2_o.jpg,images/Alamo/images/2708834668_3d7eb91818_o.jpg,0,145.5,125.7,5.4
+training_and_validation,Alamo,images/Alamo/images/1453402063_a71b7b4419_o.jpg,images/Alamo/images/3151764475_77249d1b35_o.jpg,0,120.3,115.4,19.6
+training_and_validation,Alamo,images/Alamo/images/3264782319_0ff6377881_o.jpg,images/Alamo/images/3679806506_8768726e73_o.jpg,0,151.8,143.5,48.2
+training_and_validation,Alamo,images/Alamo/images/2591397046_a9a0a1c80f_o.jpg,images/Alamo/images/66290003_b9340ecb64_o.jpg,0,135.6,118.5,33.1
+training_and_validation,Alamo,images/Alamo/images/2432534782_31c1f0265e_o.jpg,images/Alamo/images/3750132764_43de750885_o.jpg,0,127.5,67.1,21.8
+training_and_validation,Alamo,images/Alamo/images/195366629_4543e0eebd_o.jpg,images/Alamo/images/2396992757_effff776ea_o.jpg,0,147.6,134.8,28.3
+training_and_validation,Alamo,images/Alamo/images/4226489227_67156f4fc7_o.jpg,images/Alamo/images/3963533121_76fdf453e6_o.jpg,0,111.1,140.2,65.5
+training_and_validation,Alamo,images/Alamo/images/3702354402_c5e832f9ee_o.jpg,images/Alamo/images/60320307_3087dae898_o.jpg,0,120.8,137.5,18.6
+training_and_validation,Alamo,images/Alamo/images/1353349188_439a7043b0_o.jpg,images/Alamo/images/2354080008_6e761f2e27_o.jpg,0,131.6,135.4,39.2
+training_and_validation,Alamo,images/Alamo/images/2112705681_6da5fcea67_o.jpg,images/Alamo/images/722283214_9b0903684a_o.jpg,0,158.0,124.3,18.4
+training_and_validation,Alamo,images/Alamo/images/367115570_83c4bd15c9_o.jpg,images/Alamo/images/4079075785_4699e58aed_o.jpg,0,114.5,95.1,35.1
+training_and_validation,Alamo,images/Alamo/images/66290001_e1c1147992_o.jpg,images/Alamo/images/367113296_541a041117_o.jpg,0,132.3,134.3,19.7
+training_and_validation,Alamo,images/Alamo/images/2623079883_aba4d5cf0e_o.jpg,images/Alamo/images/3152709990_ded9cb62ec_o.jpg,0,120.3,85.5,14.2
+training_and_validation,Alamo,images/Alamo/images/2507978028_ae771834d8_o.jpg,images/Alamo/images/296556935_82c6647fba_o.jpg,0,144.7,152.6,23.3
+training_and_validation,Alamo,images/Alamo/images/3265606408_c64b9eac95_o.jpg,images/Alamo/images/3963746643_21e9d082b8_o.jpg,0,119.1,107.1,24.6
+training_and_validation,Alamo,images/Alamo/images/2620055285_3685a41e3f_o.jpg,images/Alamo/images/2969415867_c7b1dfbfe5_o.jpg,0,111.6,142.4,28.3
+training_and_validation,Alamo,images/Alamo/images/195078401_9fe80a4f20_o.jpg,images/Alamo/images/341575784_669ed16564_o.jpg,0,144.4,131.9,4.6
+training_and_validation,Alamo,images/Alamo/images/249373888_1e96c1c8de_o.jpg,images/Alamo/images/3386525082_e9d424ffb5_o.jpg,0 1,163.1,115.8,20.1
+training_and_validation,Alamo,images/Alamo/images/2708834668_3d7eb91818_o.jpg,images/Alamo/images/3085278302_9c37db48d4_o.jpg,0,125.7,70.6,35.1
+training_and_validation,Alamo,images/Alamo/images/1636307761_18596b1f04_o.jpg,images/Alamo/images/3619646924_3f55c8e8fd_o.jpg,0,141.7,129.3,22.1
+training_and_validation,Alamo,images/Alamo/images/2706736565_b0c2bffae1_o.jpg,images/Alamo/images/3846862617_8967361ace_o.jpg,0,107.4,143.9,38.0
+training_and_validation,Alamo,images/Alamo/images/1805039107_e33adcae45_o.jpg,images/Alamo/images/325760092_df9f5a3f6a_o.jpg,0,122.1,148.2,14.3
+training_and_validation,Alamo,images/Alamo/images/272572056_ab6be2b021_o.jpg,images/Alamo/images/483531447_aa42bd58d8_o.jpg,0,145.2,169.8,49.1
+training_and_validation,Alamo,images/Alamo/images/2904805781_d9723753dc_o.jpg,images/Alamo/images/318000225_0b7be9cebe_o.jpg,0,135.7,133.9,54.0
+training_and_validation,Alamo,images/Alamo/images/113456033_42b78841c3_o.jpg,images/Alamo/images/2132888468_0f0000bc03_o.jpg,0,63.6,147.6,9.6
+training_and_validation,Alamo,images/Alamo/images/296556935_82c6647fba_o.jpg,images/Alamo/images/734124870_2491c0319b_o.jpg,0,152.6,86.4,53.8
+training_and_validation,Alamo,images/Alamo/images/113455084_de738bd70c_o.jpg,images/Alamo/images/2221682983_54dd271bac_o.jpg,0,121.5,110.1,26.9
+training_and_validation,Alamo,images/Alamo/images/2432533402_f36bdb51e2_o.jpg,images/Alamo/images/3618828443_fd59a3901f_o.jpg,0,125.2,128.2,18.6
+training_and_validation,Alamo,images/Alamo/images/3049242374_52367ef1f5_o.jpg,images/Alamo/images/3151764475_77249d1b35_o.jpg,0,138.5,115.4,28.4
+training_and_validation,Alamo,images/Alamo/images/2028768959_53a6c84a4b_o.jpg,images/Alamo/images/3077241587_b1f7a69813_o.jpg,0 1 2,147.7,118.0,45.2
+training_and_validation,Alamo,images/Alamo/images/3964523488_02f518b2ac_o.jpg,images/Alamo/images/558289156_4b8d3b5cc5_o.jpg,0,96.1,145.0,46.2
+training_and_validation,Alamo,images/Alamo/images/2352567591_dd46b8bdfb_o.jpg,images/Alamo/images/249373685_033ed57641_o.jpg,0,138.0,162.3,30.2
+training_and_validation,Alamo,images/Alamo/images/1111645763_8e003294e4_o.jpg,images/Alamo/images/182845586_31419226f9_o.jpg,0,137.1,120.9,21.2
+training_and_validation,Alamo,images/Alamo/images/2651589692_4225024139_o.jpg,images/Alamo/images/3152710324_8311eb8421_o.jpg,0,99.2,89.9,43.7
+training_and_validation,Alamo,images/Alamo/images/2132113481_af3e3a8114_o.jpg,images/Alamo/images/3047414172_82f16002ab_o.jpg,0,135.6,142.9,35.5
+training_and_validation,Alamo,images/Alamo/images/3503963143_24b9e50da5_o.jpg,images/Alamo/images/3233353804_329206619d_o.jpg,0,151.2,116.4,17.8
+training_and_validation,Alamo,images/Alamo/images/3181651393_96410e0991_o.jpg,images/Alamo/images/461171736_9520393d85_o.jpg,0,128.8,86.7,23.5
+training_and_validation,Alamo,images/Alamo/images/3619646042_0ce0bea6bf_o.jpg,images/Alamo/images/465665774_6eb11ba399_o.jpg,0,133.3,96.6,3.5
+training_and_validation,Alamo,images/Alamo/images/2353246611_377a9be7d0_o.jpg,images/Alamo/images/2620875202_70f62b733b_o.jpg,0,143.7,108.7,32.5
+training_and_validation,Alamo,images/Alamo/images/3619646924_3f55c8e8fd_o.jpg,images/Alamo/images/3735797919_b57f2aca51_o.jpg,0,129.3,133.9,18.3
+training_and_validation,Alamo,images/Alamo/images/1859794683_faa2fc896b_o.jpg,images/Alamo/images/459094368_907f8ac7ec_o.jpg,0,122.7,134.5,17.6
+training_and_validation,Alamo,images/Alamo/images/159555113_d94f0958e6_o.jpg,images/Alamo/images/3601805703_4eb6f259a0_o.jpg,0,147.6,96.7,40.4
+training_and_validation,Alamo,images/Alamo/images/113456033_42b78841c3_o.jpg,images/Alamo/images/465665774_6eb11ba399_o.jpg,0,63.6,96.6,37.4
+training_and_validation,Alamo,images/Alamo/images/249376587_ebfe0da7a8_o.jpg,images/Alamo/images/2633127767_c26393f339_o.jpg,0,145.4,135.2,13.5
+training_and_validation,Alamo,images/Alamo/images/2582086665_0afa1a62de_o.jpg,images/Alamo/images/2636490002_9ffa0c77a3_o.jpg,0,82.1,121.3,23.7
+training_and_validation,Alamo,images/Alamo/images/233467121_e3b469d289_o.jpg,images/Alamo/images/2647679299_dea32fb273_o.jpg,0,148.1,118.6,57.6
+training_and_validation,Alamo,images/Alamo/images/249373888_1e96c1c8de_o.jpg,images/Alamo/images/318000225_0b7be9cebe_o.jpg,0,163.1,133.9,42.8
+training_and_validation,Alamo,images/Alamo/images/3027745875_583fbe2982_o.jpg,images/Alamo/images/3601892661_90d79424f7_o.jpg,0,115.1,137.9,29.0
+training_and_validation,Alamo,images/Alamo/images/552945108_475ec13a8f_o.jpg,images/Alamo/images/558320348_ccf690a46e_o.jpg,0 1,150.3,155.9,30.0
+training_and_validation,Alamo,images/Alamo/images/2028769949_8152ca06c8_o.jpg,images/Alamo/images/2481444561_3d7822287d_o.jpg,0,133.1,100.1,54.7
+training_and_validation,Alamo,images/Alamo/images/322771789_ee25aab2cc_o.jpg,images/Alamo/images/3846862617_8967361ace_o.jpg,0,122.1,143.9,33.8
+training_and_validation,Alamo,images/Alamo/images/318000228_407c4492d2_o.jpg,images/Alamo/images/3963529713_c6b0a0a155_o.jpg,0,131.9,135.2,49.6
+training_and_validation,Alamo,images/Alamo/images/2321887647_a1680d8789_o.jpg,images/Alamo/images/463390555_af3680fbef_o.jpg,0,134.1,123.0,34.7
+training_and_validation,Alamo,images/Alamo/images/1637526822_40bc0c149d_o.jpg,images/Alamo/images/3741732598_ec59802a5e_o.jpg,0,134.7,133.4,38.4
+training_and_validation,Alamo,images/Alamo/images/2687068419_4d0c27c83b_o.jpg,images/Alamo/images/3077241587_b1f7a69813_o.jpg,0 1,103.6,118.0,9.0
+training_and_validation,Alamo,images/Alamo/images/2852250557_47a9027cd5_o.jpg,images/Alamo/images/272572056_ab6be2b021_o.jpg,0,142.5,145.2,20.3
+training_and_validation,Alamo,images/Alamo/images/3508228419_022f2c6fb4_o.jpg,images/Alamo/images/459094368_907f8ac7ec_o.jpg,0,150.5,134.5,16.9
+training_and_validation,Alamo,images/Alamo/images/424392093_7d8a103df6_o.jpg,images/Alamo/images/734124870_2491c0319b_o.jpg,0,121.2,86.4,69.0
+training_and_validation,Alamo,images/Alamo/images/1517258640_ec93323d5e_o.jpg,images/Alamo/images/3291639969_150e273f70_o.jpg,0,135.7,144.0,11.7
+training_and_validation,Alamo,images/Alamo/images/2969415867_c7b1dfbfe5_o.jpg,images/Alamo/images/461171736_9520393d85_o.jpg,0,142.4,86.7,18.9
+training_and_validation,Alamo,images/Alamo/images/3265605402_5e14b68b95_o.jpg,images/Alamo/images/3233353804_329206619d_o.jpg,0,140.9,116.4,10.0
+training_and_validation,Alamo,images/Alamo/images/2584602718_f06bcf05b8_o.jpg,images/Alamo/images/2716114210_3f13974158_o.jpg,0,139.7,129.9,22.3
+training_and_validation,Alamo,images/Alamo/images/1794365611_84c877baa5_o.jpg,images/Alamo/images/272572056_ab6be2b021_o.jpg,0,132.6,145.2,25.0
+training_and_validation,Alamo,images/Alamo/images/2853119256_a400f5a9c4_o.jpg,images/Alamo/images/2843928288_7045253397_o.jpg,0,141.8,125.5,42.0
+training_and_validation,Alamo,images/Alamo/images/287490186_18bfd819a3_o.jpg,images/Alamo/images/2852230887_34f09d3ef4_o.jpg,0,147.4,95.4,16.2
