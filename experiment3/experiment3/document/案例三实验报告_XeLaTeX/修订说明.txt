@@ -1,0 +1,11 @@
+案例三实验报告修订版
+
+编译：在本目录执行 latexmk -xelatex main.tex。
+
+本次修订：修正两处 LaTeX 命令；首页页眉简化；补建筑高码率及鹦鹉框选图；同步图文；补码率比较范围和复核说明。
+
+数据验证：288 次前缀比较全部通过；kodim01 四档截断重建的最大像素差均为 0。脚本位于 scripts/verify_spiht_prefix.py，结果位于 scripts/verification_result.json。
+
+脚本需要原项目的数据和 SPIHT 实现。报告仍在原项目 document 目录下时可直接运行附录命令；独立解压后请加 --project-root 指向原项目根目录。
+
+原始计时环境没有完整记录，未据当前机器信息补造；本次复核环境单独记录。

@@ -1,0 +1,736 @@
+% !TeX program = xelatex
+\documentclass[aspectratio=169,11pt,fontset=fandol,usepdftitle=false]{ctexbeamer}
+\usepackage{amsmath,booktabs,array,graphicx,pgfplots}
+\usefonttheme{professionalfonts}
+\usepackage{unicode-math}
+\IfFontExistsTF{texgyrepagella-math.otf}
+  {\setmathfont{texgyrepagella-math.otf}}
+  {\setmathfont{latinmodern-math.otf}}
+\graphicspath{{assets/}}
+
+\definecolor{ink}{HTML}{20252A}
+\definecolor{accent}{HTML}{294756}
+\definecolor{muted}{HTML}{50606B}
+\setbeamercolor{normal text}{fg=ink,bg=white}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{frametitle}{fg=ink,bg=white}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamersize{text margin left=8mm,text margin right=8mm}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}{\raisebox{.2ex}{\scriptsize\textbullet}}
+\setbeamertemplate{enumerate item}{\insertenumlabel.}
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,sep=0pt,leftskip=8mm,rightskip=8mm]{frametitle}
+    \vskip3.8mm\usebeamerfont{frametitle}\strut\insertframetitle\par\vskip1.1mm
+    {\color{accent!45}\rule{\textwidth}{.35pt}}\vskip.3mm
+  \end{beamercolorbox}%
+}
+\setbeamertemplate{footline}{%
+  \hfill{\color{muted}\scriptsize\insertframenumber\,/\,\inserttotalframenumber}%
+  \hspace{8mm}\vspace{2.6mm}%
+}
+
+\newcommand{\notefoot}[1]{\par\vspace{.45em}{\footnotesize\color{muted}#1\par}}
+\newcommand{\paneltitle}[1]{{\bfseries\color{accent}#1}\par\vspace{.35em}}
+\newcommand{\panelimage}[2]{%
+  {\centering\includegraphics[width=\linewidth,height=#2,keepaspectratio]{#1}\par}%
+}
+\newcommand{\tableheading}[1]{{\small\bfseries #1}\par\vspace{.45em}}
+\newcommand{\keyeq}[1]{%
+  \par\addvspace{.65em}%
+  {\centering\Large\(\displaystyle #1\)\par}%
+  \addvspace{.55em}%
+}
+\pgfplotsset{
+  compat=1.18,
+  paramsweep/.style={
+    width=.96\linewidth,height=32mm,
+    xmin=.00008,xmax=.125,ymin=14,ymax=28,
+    xtick={.0001,.001,.01,.1},xticklabels={\(10^{-4}\),\(10^{-3}\),\(10^{-2}\),\(10^{-1}\)},
+    ytick={16,20,24,28},ylabel={PSNR (dB)},
+    tick label style={font=\small},label style={font=\small},
+    axis line style={muted},tick align=outside,ymajorgrids,
+    grid style={draw=accent!17},enlargelimits=false,
+  },
+}
+
+\title{案例二：退化图像复原}
+\author{李建辉\quad 苏威贤\quad 王妍\quad 李定一}
+\date{2026年11月}
+\hypersetup{pdftitle={案例二：退化图像复原},pdfauthor={李建辉、苏威贤、王妍、李定一}}
+
+\begin{document}
+
+\begin{frame}[plain]
+  \vspace*{11mm}
+  {\large\color{muted}数字图像处理实验\par}
+  \vspace{3mm}
+  {\LARGE\bfseries\inserttitle\par}
+  \vspace{5mm}
+  {\color{accent}\rule{33mm}{.65pt}\par}
+  \vspace{5mm}
+  {\large 从已知高斯核复原到实拍运动核估计\par}
+  \vfill
+  {\normalsize\insertauthor\par}
+  \vspace{2mm}
+  {\small\color{muted}\insertdate\par}
+  \vspace*{6mm}
+\end{frame}
+
+\begin{frame}{实验完成情况}
+  \renewcommand{\arraystretch}{1.24}
+  \begin{tabular}{@{}>{\bfseries}p{.22\linewidth}p{.73\linewidth}@{}}
+    \toprule
+    任务 & 已完成的工作 \\
+    \midrule
+    1\quad 预处理 & 合成六组 DIV2K 带噪退化图，整理一对 RealBlur-J 实拍图。 \\
+    2\quad 频域复原 & 实现全逆、受限逆、维纳与约束最小二乘（CLS）。 \\
+    3\quad 对照实验 & 两组均做双三次插值，RealBlur-J 另做 NLM 去噪。 \\
+    4\quad 结果评价 & 对照整图和局部，汇总 PSNR、SSIM 与边界诊断。 \\
+    5\quad 实验分析 & 解释噪声放大，比较正则强度、边界和核模型。 \\
+    选做\quad Radon & 用七组仿真和一对实拍图检验运动核估计。 \\
+    \bottomrule
+  \end{tabular}
+  \vspace{.75em}
+  \notefoot{任务 2 和任务 3 共用任务 1 的退化图，任务 4 统一评价两路输出。}
+\end{frame}
+
+\begin{frame}{DIV2K｜构造已知退化}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.56\textwidth}
+      \centering
+      \includegraphics[width=.485\linewidth]{setup-div-gt.png}\hfill
+      \includegraphics[width=.485\linewidth]{setup-div-lq.png}\par\smallskip
+      \small
+      \makebox[.485\linewidth]{清晰参考图 GT}\hfill
+      \makebox[.485\linewidth]{反射组 LQ}
+      \notefoot{示例使用 \(15\times15\) 高斯核。原图尺寸 \(2040\times1356\)。}
+    \end{column}
+    \begin{column}{.40\textwidth}
+      \begin{itemize}
+        \item 灰度化并归一化到 \([0,1]\)。
+        \item 固定高斯标准差 \(\sigma=3\) px，核尺寸取 \(15\times15\)、\(19\times19\)。
+        \item 零填充、反射、周期延拓各生成两张退化图。六组叠加同一份高斯噪声，标准差为 \(0.01\)，种子为 42。
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \notefoot{各核截断后重新归一化，并随 LQ 保存，供后续非盲复原直接读取。}
+\end{frame}
+
+\begin{frame}{RealBlur-J｜实拍配对与未知核}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.56\textwidth}
+      \centering
+      \includegraphics[height=.45\textheight]{setup-real-gt.png}\hspace{.9em}
+      \includegraphics[height=.45\textheight]{setup-real-lq.png}\par\smallskip
+      \small
+      \makebox[.40\linewidth]{清晰参考图 GT}
+      \makebox[.40\linewidth]{实拍模糊图 LQ}
+    \end{column}
+    \begin{column}{.40\textwidth}
+      \begin{itemize}
+        \item 读取同一场景的 \(\,667\times763\,\) 模糊图与清晰参考图。
+        \item 招牌含文字、细边缘和方向性拖尾，便于比较局部复原。
+        \item 实际 PSF 未知。任务二试用高斯猜核，选做部分从 LQ 估计直线运动核。
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \notefoot{仅凭 LQ 同时确定清晰图和模糊核存在歧义。配对 GT 用于评分和事后比较参数。}
+\end{frame}
+
+\begin{frame}{退化模型与频域条件}
+  \paneltitle{空间域}
+  \keyeq{g(x,y)=(f*h)(x,y)+\eta(x,y)}
+  \(f\) 是清晰图，\(g\) 是观测到的退化图，\(h\) 是点扩散函数（PSF），
+  \(\eta\) 是叠加噪声。同一个 \(h\) 用于图像各位置时，可以用卷积描述模糊。
+  \par\medskip
+  \paneltitle{频域}
+  \keyeq{G(u,v)=H(u,v)F(u,v)+N(u,v)}
+  有限图像直接用 FFT 做逐点频域乘法，对应周期卷积。若退化用零填充或反射延拓，图像外缘与该复原模型存在偏差。
+\end{frame}
+
+\begin{frame}{全逆滤波｜弱响应会放大噪声}
+  假设该频率处 \(H\ne 0\)，理想逆滤波把观测频谱除以退化核的频响。
+  \keyeq{\widehat F=\frac{G}{H}=F+\frac{N}{H},\qquad
+         S_{\mathrm{error}}=\frac{S_N}{|H|^2}}
+  \(|H|\) 越小，残留细节和噪声受到的补偿越强。若 \(H=0\)，观测只留下噪声，无法从该频点直接恢复 \(F\)。
+  \par\medskip
+  \paneltitle{实际结果}
+  程序使用 \(\widehat F=G/(H+10^{-3})\)。DIV2K \(15\times15\) 反射组的全逆图仍出现密集黑白噪点，裁剪前约 \(99.947\%\) 的像素越界，PSNR 仅 \(5.16\) dB。
+\end{frame}
+
+\begin{frame}{受限逆滤波｜用截止半径控制频带}
+  用未移位 FFT 的带符号频率格计算到零频的位置 \(D=\sqrt{u^2+v^2}\)。
+  \keyeq{\widehat F(u,v)=
+    \begin{cases}
+      \displaystyle\frac{G(u,v)}{H(u,v)+10^{-6}}, & D\le D_0,\\[3pt]
+      0, & D>D_0 .
+    \end{cases}}
+  \begin{itemize}
+    \item \(D_0\) 太小会舍去边缘和纹理所需的频率。太大则会放行更多弱响应频段，放大噪声。
+    \item 圆盘掩膜使用硬截止。频域的突变对应空域的振荡旁瓣，强边缘附近仍可能出现振铃。
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Wiener 滤波｜最小均方误差}
+  设每个频率上的估计为 \(\widehat F=WG\)。原图与噪声不相关时，均方误差由信号重建误差和噪声放大组成。
+  \keyeq{\mathbb{E}\bigl[\,|\widehat F-F|^2\,\bigr]
+    =S_F|WH-1|^2+S_N|W|^2}
+  对 \(W\) 最小化，再用常数 \(K\) 近似噪声与信号的功率谱之比。
+  \keyeq{\widehat F_{\mathrm W}\simeq
+    \frac{H^{*}G}{|H|^2+K},\qquad K\approx\frac{S_N}{S_F}}
+  \(K\) 小时更接近逆滤波。\(K\) 大时，高频噪声和真实细节都受到更强抑制。主实验取 \(K=0.01\)。
+\end{frame}
+
+\begin{frame}{CLS｜数据一致性与拉普拉斯约束}
+  约束最小二乘（CLS）同时考虑两件事：估计图重新模糊后要接近观测，灰度的剧烈起伏要受到约束。
+  \keyeq{\widehat f=\arg\min_{x}\bigl(
+    \underbrace{\|h*x-g\|_2^2}_{\text{数据误差}}
+    +\gamma\underbrace{\|p*x\|_2^2}_{\text{平滑约束}}\bigr)}
+  \keyeq{\widehat F_{\mathrm{CLS}}=\frac{H^{*}G}{|H|^2+\gamma|P|^2},
+    \qquad p=\begin{bmatrix}0&-1&0\\-1&4&-1\\0&-1&0\end{bmatrix}}
+  \(P\) 为拉普拉斯算子 \(p\) 的频响，直流响应为零。增大 \(\gamma\) 可压制噪声与振荡，过大时边缘和纹理会变软。主实验取 \(\gamma=0.01\)。
+\end{frame}
+
+\begin{frame}{实现修正｜把 PSF 中心移到 FFT 原点}
+  \paneltitle{问题与修正}
+  PSF 先补零到图像大小，再把核中心循环平移到数组原点。15 像素核的中心索引是 7。
+  \par\medskip
+  \begin{center}
+    \begin{tabular}{@{}lll@{}}
+      \toprule
+      写法 & Python 的运算顺序 & 每轴平移量 \\
+      \midrule
+      旧写法 \texttt{-kh//2} & 先取负，再整除 & \(-8\) 格 \\
+      修正 \texttt{-(kh//2)} & 先算中心索引，再取负 & \(-7\) 格 \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  多移一格会给频响引入线性相位，复原轮廓可能发生位移。同一份 DIV2K \(15\times15\) 反射组上，只修正核中心，Wiener 的 PSNR 从 \(25.11\) 升至 \(26.86\) dB。
+\end{frame}
+
+\begin{frame}{实现修正｜让频率掩膜保留成对频率}
+  \paneltitle{问题与修正}
+  未移位 FFT 的负低频排在数组尾部。旧掩膜直接用数组下标算圆盘，把这些低频误判为远离原点。改用
+  \texttt{fftfreq(n)*n}，让实图频谱中的共轭频率成对保留。
+  \par\medskip
+  \begin{center}
+    \begin{tabular}{@{}lrr@{}}
+      \toprule
+      同一输入、正确核中心、\(D_0=150\) & 旧掩膜 & 对称掩膜 \\
+      \midrule
+      通带频点数 & 17\,821 & 70\,681 \\
+      逆 FFT 虚部均方根 & \(0.08983\) & 约 \(4\times10^{-17}\) \\
+      PSNR（dB） & 15.12 & 25.24 \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \notefoot{表中仅替换掩膜，其他条件沿用 DIV2K \(15\times15\) 反射组。}
+\end{frame}
+
+\begin{frame}{定量评价｜PSNR 与 SSIM}
+  \paneltitle{PSNR｜像素误差}
+  灰度值归一化至 \([0,1]\)，峰值为 1。PSNR 越高，均方误差越小。
+  \keyeq{\operatorname{MSE}=\frac{1}{MN}\sum_{x,y}
+  \bigl(f(x,y)-\widehat f(x,y)\bigr)^2,\qquad
+  \operatorname{PSNR}=10\log_{10}\!\frac{1}{\operatorname{MSE}}}
+  \paneltitle{SSIM｜局部结构相似性}
+  在局部窗口比较均值、方差和协方差。
+  \keyeq{\operatorname{SSIM}(a,b)=
+    \frac{(2\mu_a\mu_b+C_1)(2\sigma_{ab}+C_2)}
+      {(\mu_a^2+\mu_b^2+C_1)(\sigma_a^2+\sigma_b^2+C_2)}}
+  \notefoot{两项均以配对 GT 为参考，\(C_1,C_2\) 为稳定常数。}
+\end{frame}
+
+\begin{frame}{结果对比的统一口径}
+  \paneltitle{统一尺寸和灰度范围}
+  每个分支用同一张 GT 评价，不同尺寸的直接放大图只作视觉展示。
+  频域结果裁剪至 \([0,1]\) 后在浮点域评分。插值和 NLM 的 8 位结果评分前统一归一化。
+  \par\medskip
+  \paneltitle{定位误差在哪里}
+  在同坐标局部检查边缘、振铃和拖尾。另把边缘最外侧 16 像素与内部区域分开计算 PSNR，并记录裁剪前越界比例。
+  \par\medskip
+  \notefoot{任务四复用前面的实现生成统一汇总。重新读取量化后的对比 PNG，分数可能略有差异。}
+\end{frame}
+
+\begin{frame}{DIV2K｜企鹅轮廓与岩石纹理}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.61\textwidth}
+      \panelimage{div-methods.png}{.60\textheight}
+    \end{column}
+    \begin{column}{.36\textwidth}
+      \tableheading{\(15\times15\) 反射延拓}
+      \small
+      \setlength{\tabcolsep}{2.7pt}
+      \renewcommand{\arraystretch}{1.12}
+      \begin{tabular}{@{}lrr@{}}
+        \toprule
+        方法 & PSNR & SSIM \\
+        \midrule
+        LQ & 24.86 & 0.6433 \\
+        全逆 & 5.16 & 0.0030 \\
+        受限逆 \(D_0=150\) & 25.24 & 0.6764 \\
+        Wiener & \textbf{26.86} & \textbf{0.7788} \\
+        CLS & 26.39 & 0.7720 \\
+        Bicubic Down-Up & 24.94 & 0.6614 \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+  \end{columns}
+  \vspace{.55em}
+  全逆图几乎被噪点覆盖。Wiener 与 CLS 让企鹅轮廓和岩石纹理更清楚，GT 的细羽毛仍更清晰。
+\end{frame}
+
+\begin{frame}{DIV2K｜两种核尺寸的反射组结果}
+  \centering
+  \renewcommand{\arraystretch}{1.11}
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    & \multicolumn{2}{c}{\(15\times15\)} & \multicolumn{2}{c}{\(19\times19\)} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+    方法 & PSNR（dB） & SSIM & PSNR（dB） & SSIM \\
+    \midrule
+    LQ                & 24.86 & 0.6433 & 24.78 & 0.6390 \\
+    全逆              &  5.16 & 0.0030 &  5.30 & 0.0039 \\
+    受限逆            & 25.24 & 0.6764 & 25.06 & 0.6608 \\
+    Wiener            & \textbf{26.86} & \textbf{0.7788} & \textbf{26.86} & \textbf{0.7808} \\
+    CLS               & 26.39 & 0.7720 & 26.42 & 0.7740 \\
+    Bicubic Down-Up   & 24.94 & 0.6614 & 24.85 & 0.6572 \\
+    \bottomrule
+  \end{tabular}
+  \par\medskip
+  {\raggedright
+  \small 固定 \(\sigma=3\)，两种核只改变高斯截断范围并分别归一化。Wiener 相比各自 LQ 提升 \(2.00\) 与 \(2.09\) dB，两组复原质量接近。\par}
+  \notefoot{两列受限逆使用各自反射组 PSNR 最高的半径 \(D_0=150/140\)。}
+\end{frame}
+
+\begin{frame}{边界匹配｜增益主要落在图像外缘}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.24\textwidth}
+      \centering\small GT\par\smallskip
+      \panelimage{div-boundary-gt.png}{.18\textheight}
+    \end{column}
+    \begin{column}{.24\textwidth}
+      \centering\small 零填充\par\smallskip
+      \panelimage{div-boundary-zero.png}{.18\textheight}
+    \end{column}
+    \begin{column}{.24\textwidth}
+      \centering\small 反射延拓\par\smallskip
+      \panelimage{div-boundary-reflect.png}{.18\textheight}
+    \end{column}
+    \begin{column}{.24\textwidth}
+      \centering\small 周期延拓\par\smallskip
+      \panelimage{div-boundary-wrap.png}{.18\textheight}
+    \end{column}
+  \end{columns}
+  \notefoot{同一上边缘裁块，复原均采用 Wiener \(K=0.01\)。零填充与反射组可见顶部条带。}
+  \vspace{.55em}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.48\textwidth}
+      \tableheading{\(15\times15\) 核的 Wiener PSNR（dB）}
+      \setlength{\tabcolsep}{4.5pt}
+      \begin{tabular}{@{}lrrr@{}}
+        \toprule
+        区域 & 零填充 & 反射 & 周期 \\
+        \midrule
+        整图 & 26.14 & 26.86 & 27.35 \\
+        外侧 16 px & 17.32 & 20.47 & 24.75 \\
+        内部 & 27.49 & 27.49 & 27.50 \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{.48\textwidth}
+      FFT 频域乘积对应循环卷积。周期退化与复原的边界假设一致，外缘误差明显减小，内部结果相近。
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{截止半径扫描｜细节与噪声的权衡}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.47\textwidth}
+      \tableheading{DIV2K \(15\times15\) 反射组}
+      \renewcommand{\arraystretch}{1.20}
+      \begin{tabular}{@{}rrr@{}}
+        \toprule
+        \(D_0\) & PSNR（dB） & SSIM \\
+        \midrule
+         30 & 19.49 & 0.3675 \\
+         60 & 21.60 & 0.4423 \\
+        100 & 23.62 & 0.5605 \\
+        150 & \textbf{25.24} & \textbf{0.6764} \\
+        200 & 22.21 & 0.6164 \\
+        \bottomrule
+      \end{tabular}
+      \notefoot{退化输入为 \(24.86\) dB / \(0.6433\)。}
+    \end{column}
+    \begin{column}{.49\textwidth}
+      在这个样本中，截止半径增到 150 才在两个指标上超过 LQ。增至 200 后，额外放行的频率使指标回落。
+      \par\medskip
+      对 \(19\times19\) 的反射组，PSNR 在 \(D_0=140\) 时最高，SSIM 在 \(D_0=180\) 时最高。两个指标可能推荐不同的参数。
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Wiener 与 CLS 的正则强度扫描}
+  固定 DIV2K \(15\times15\) 反射组的 LQ、GT 和 PSF，分别扫描六档参数，横轴为对数刻度。
+  \par\medskip
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.485\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{semilogxaxis}[paramsweep,xlabel={Wiener 参数 \(K\)}]
+          \addplot[accent,thick,mark=*] coordinates {
+            (.0001,15.0451) (.001,23.6781) (.005,26.6415)
+            (.01,26.8605) (.05,25.3034) (.1,23.0340)
+          };
+        \end{semilogxaxis}
+      \end{tikzpicture}\par
+      \raggedright\small
+      \(K=0.01\) 在本组两项指标最高（26.86 dB / 0.7788）。减至 \(10^{-4}\) 时只剩 15.05 dB，增至 \(0.1\) 时回落到 23.03 dB。
+    \end{column}
+    \begin{column}{.485\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{semilogxaxis}[paramsweep,xlabel={CLS 参数 \(\gamma\)}]
+          \addplot[accent,thick,mark=*] coordinates {
+            (.0001,18.0373) (.001,23.2108) (.005,25.7932)
+            (.01,26.3865) (.05,26.8294) (.1,26.7573)
+          };
+        \end{semilogxaxis}
+      \end{tikzpicture}\par
+      \raggedright\small
+      \(\gamma=0.05\) 在本组两项指标最高（26.83 dB / 0.7779）。增至 \(0.1\) 时，只观察到小幅回落。
+    \end{column}
+  \end{columns}
+  \notefoot{扫描结果用于解释参数敏感性。跨边界与跨核的主对照仍使用预先固定的两个 \(0.01\)。}
+\end{frame}
+
+\begin{frame}{RealBlur-J｜招牌区域的复原对照}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.62\textwidth}
+      \panelimage{real-methods.png}{.59\textheight}
+    \end{column}
+    \begin{column}{.35\textwidth}
+      \tableheading{\(15\times15\)，\(\sigma=3\) 的高斯猜核}
+      \small
+      \setlength{\tabcolsep}{2.7pt}
+      \begin{tabular}{@{}lrr@{}}
+        \toprule
+        方法 & PSNR & SSIM \\
+        \midrule
+        LQ & \textbf{18.92} & \textbf{0.5739} \\
+        全逆 & 4.77 & 0.0027 \\
+        受限逆 \(D_0=30\) & 18.79 & 0.5121 \\
+        Wiener & 17.49 & 0.4463 \\
+        CLS & 16.33 & 0.3625 \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+  \end{columns}
+  \vspace{.35em}
+  \small
+  受限逆保留了招牌轮廓，字迹仍然发糊。高斯 Wiener 和 CLS 在粗笔画与招牌边界产生重复的亮暗轮廓。
+  \notefoot{试验核为 \(15\times15,\sigma=3\)，以及 \(35\times35,\sigma=3,5,7\)。}
+\end{frame}
+
+\begin{frame}{RealBlur-J｜四种高斯猜核的比较}
+  \centering
+  \tableheading{每格为 PSNR（dB）/ SSIM，原始 LQ 为 18.92 / 0.5739}
+  \small
+  \setlength{\tabcolsep}{4.5pt}
+  \renewcommand{\arraystretch}{1.23}
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    高斯核 & 全逆 & 受限逆 \(D_0=30\) & Wiener & CLS \\
+    \midrule
+    \(15\times15,\sigma=3\) & 4.77 / 0.0027 & 18.79 / 0.5121 & 17.49 / 0.4463 & 16.33 / 0.3625 \\
+    \(35\times35,\sigma=3\) & 5.37 / 0.0077 & 18.79 / 0.5112 & 17.44 / 0.4481 & 16.31 / 0.3669 \\
+    \(35\times35,\sigma=5\) & 5.10 / 0.0100 & 18.64 / 0.4777 & 16.45 / 0.3999 & 12.43 / 0.1812 \\
+    \(35\times35,\sigma=7\) & 4.77 / 0.0032 & 17.36 / 0.3855 & 16.50 / 0.4010 & 9.27 / 0.0996 \\
+    \bottomrule
+  \end{tabular}
+  \par\medskip
+  {\raggedright
+    固定 \(\sigma=3\) 时，扩大高斯核支撑对 Wiener 和 CLS 的影响很小。
+    固定尺寸 \(35\times35\) 后，增大 \(\sigma\) 改变了实际模糊强度，CLS 指标下降更明显。\par}
+  \notefoot{主实验的 \(K\) 与 \(\gamma\) 均为 \(0.01\)。在四组高斯核和所测的五个 \(D_0\) 下，复原两项指标均低于 LQ。}
+\end{frame}
+
+\begin{frame}{核失配如何影响实拍复原}
+  在空间不变近似下，记真实核频响为 \(H_t\)，假设核频响为 \(H_a\)。
+  对 \(H_a\ne0\) 的频点，理想逆滤波的误差可拆成两项。
+  \keyeq{\widehat F-F=
+    \underbrace{\left(\frac{H_t}{H_a}-1\right)F}_{\text{核失配误差}}
+    +\underbrace{\frac{N}{H_a}}_{\text{噪声放大}}}
+  高斯核对各方向的衰减近似相同。实际拖尾有方向性，错误补偿会改变边缘的幅度和相位。若等效空域响应出现正负旁瓣，强边缘可能出现亮暗重影。
+  \par\medskip
+  \notefoot{相同 \(K=0.01\) 的 Wiener，在已知核的 DIV2K \(15\times15\) 反射组较 LQ 提升 2.00 dB，在 RealBlur-J 的 \(15\times15\) 高斯猜核下较 LQ 下降 1.44 dB。两组场景与退化不同，这组对照展示模型适配的重要性。}
+\end{frame}
+
+\begin{frame}{双三次插值｜放大与去卷积}
+  \panelimage{bicubic.png}{.42\textheight}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.47\textwidth}
+      \tableheading{Down-Up 相对 LQ 的变化}
+      \small
+      \begin{tabular}{@{}lrr@{}}
+        \toprule
+        分支 & \(\Delta\) PSNR（dB） & \(\Delta\) SSIM \\
+        \midrule
+        DIV2K 反射组 & \(+0.079\) & \(+0.01817\) \\
+        RealBlur-J & \(+0.025\) & \(+0.00171\) \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{.49\textwidth}
+      \small 双三次用 \(4\times4\) 邻域重采样。直接放大 \(2\) 倍后，拖尾随图像放大。
+      定量时先做 AREA 缩半，再双三次回到原尺寸，数值同时受重采样平滑影响。
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{NLM 去噪｜强度改变的结果}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.24\textwidth}\centering
+      \panelimage{nlm-detail-gt.png}{.34\textheight}\small GT
+    \end{column}
+    \begin{column}{.24\textwidth}\centering
+      \panelimage{nlm-detail-lq.png}{.34\textheight}\small LQ
+    \end{column}
+    \begin{column}{.24\textwidth}\centering
+      \panelimage{nlm-detail-h8.png}{.34\textheight}\small \(h=8\)
+    \end{column}
+    \begin{column}{.24\textwidth}\centering
+      \panelimage{nlm-detail-h13.png}{.34\textheight}\small \(h=13\)
+    \end{column}
+  \end{columns}
+  \par\medskip
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.46\textwidth}
+      \small
+      \begin{tabular}{@{}lrr@{}}
+        \toprule
+        方法 & PSNR（dB） & SSIM \\
+        \midrule
+        LQ & 18.9246 & 0.57394 \\
+        NLM \(h=8\) & \textbf{18.9469} & 0.58211 \\
+        NLM \(h=13\) & 18.9332 & \textbf{0.58268} \\
+        NLM \(h=20\) & 18.8917 & 0.58088 \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{.50\textwidth}
+      \small NLM 用相似图像块加权平均减弱随机波动。模板窗 \(7\times7\)，搜索窗 \(21\times21\)。
+      提高 \(h\) 会让差异较大的块也参与平均，拖尾仍可见。
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Radon 选做｜直线运动为什么产生频谱暗纹}
+  匀速曝光时，点源沿运动轴 \(\symbf{e}_\alpha=(\cos\alpha,\sin\alpha)\) 移动。
+  连续模型把亮度均匀分摊到长度 \(L\) 的线段上。
+  \keyeq{H(\symbf{\nu})=
+    \frac1L\int_{-L/2}^{L/2}
+    \exp\bigl(-2\pi i t\,\symbf{\nu}\cdot\symbf{e}_\alpha\bigr)\,\mathrm dt
+    =\operatorname{sinc}(L\,\symbf{\nu}\cdot\symbf{e}_\alpha)}
+  \keyeq{\symbf{\nu}\cdot\symbf{e}_\alpha=\frac{m}{L},
+    \qquad m=\pm1,\pm2,\ldots}
+  零点组成一簇平行线，线的法向就是运动轴。首条零线沿该法向距频谱中心 \(1/L\)；运动越长，暗纹越密。
+  \notefoot{\(\symbf{\nu}\) 的单位为周期每像素，\(\operatorname{sinc}(z)=\sin(\pi z)/(\pi z)\)。噪声与图像纹理会干扰暗纹。}
+\end{frame}
+
+\begin{frame}{Radon 方向估计｜增强暗纹并寻找投影峰}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.54\textwidth}
+      \centering
+      \includegraphics[width=.465\linewidth]{radon-spectrum-log.png}\hfill
+      \includegraphics[width=.465\linewidth]{radon-spectrum-dark.png}\par
+      \smallskip\small
+      \makebox[.465\linewidth]{对数幅度谱}\hfill
+      \makebox[.465\linewidth]{增强的暗纹响应}
+    \end{column}
+    \begin{column}{.42\textwidth}
+      \begin{enumerate}
+        \item 从 LQ 裁取 \(512\times512\) 中心方块，去均值、加 Hann 窗、求对数幅度谱。
+        \item 用局部平滑谱减原谱，取正值，保留中间环带内的暗纹。
+        \item 沿各候选直线对响应累加。投影方向对准暗纹时，响应更集中，投影曲线起伏更大。
+      \end{enumerate}
+    \end{column}
+  \end{columns}
+  \keyeq{R(\rho,\theta)=\int_{\ell(\rho,\theta)}D(x,y)\,\mathrm ds}
+  \notefoot{程序从 \(0^\circ\) 到 \(179^\circ\) 按 \(1^\circ\) 扫描，用投影标准差作为角度得分。}
+\end{frame}
+
+\begin{frame}{实拍估计｜从 \(151^\circ\) 和 19 格到运动参数}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.48\textwidth}
+      \panelimage{radon-angle-score.png}{.35\textheight}
+      \small 图像纵轴向下，运动轴以 \(180^\circ\) 为周期。
+      \keyeq{\widehat\alpha=(180^\circ-151^\circ)=29^\circ}
+    \end{column}
+    \begin{column}{.48\textwidth}
+      \panelimage{radon-length.png}{.35\textheight}
+      \small 沿估计轴平均 7 条邻近剖面，选择最显著的合格谷值（19 格）。
+      \keyeq{\widehat L\approx\frac{n}{d}=\frac{512}{19}\approx26.95\,\mathrm{px}}
+    \end{column}
+  \end{columns}
+  \notefoot{长度公式以所选暗纹对应首条零线为前提。若选中第 \(m\) 阶，估计长度约为真实长度的 \(1/m\)。实拍核缺少真值。}
+\end{frame}
+
+\begin{frame}{从运动参数构造离散 PSF}
+  以中心为起点，沿运动轴均匀采样一段有限直线。长度可为小数，采样点通常落在像素之间。
+  \keyeq{(x_t,y_t)=(x_c+t\cos\widehat\alpha,\;y_c+t\sin\widehat\alpha),
+  \quad
+  t\in\left[-\tfrac{\widehat L-1}{2},\tfrac{\widehat L-1}{2}\right]}
+  \begin{enumerate}
+    \item 按到周围四个像素的双线性权重分配每个采样点的贡献。
+    \item 归一化使 PSF 权重和为 1，再把核中心移到 FFT 原点。
+    \item 用估计核的频响做 Wiener 或 CLS。合成验证另外用已知运动核作为参照。
+  \end{enumerate}
+  \notefoot{这里用单个全局直线核近似复杂运动。核估计只读取 LQ。}
+\end{frame}
+
+\begin{frame}{Radon 验证｜七组合成直线运动}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.48\textwidth}
+      \tableheading{所测各组的运动参数}
+      \small
+      \renewcommand{\arraystretch}{1.1}
+      \begin{tabular}{@{}rrr@{}}
+        \toprule
+        运动轴 & 真实长度（px） & 估计长度（px） \\
+        \midrule
+        \(0^\circ\)  & 23 & 24.38 \\
+        \(30^\circ\) & 23 & 22.26 \\
+        \(60^\circ\) & 23 & 21.33 \\
+        \(90^\circ\) & 23 & 22.26 \\
+        \(30^\circ\) & 12 & 11.13 \\
+        \(30^\circ\) & 40 & 39.38 \\
+        \(30^\circ\) & 60 & 56.89 \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{.48\textwidth}
+      \tableheading{\(30^\circ,23\) px 组的局部复原}
+      {\centering
+        \includegraphics[width=.31\linewidth]{radon-synthetic-lq.png}\hfill
+        \includegraphics[width=.31\linewidth]{radon-synthetic-estimated.png}\hfill
+        \includegraphics[width=.31\linewidth]{radon-synthetic-true.png}\par
+        \scriptsize
+        \makebox[.31\linewidth]{LQ 22.85}\hfill
+        \makebox[.31\linewidth]{估计核 27.91}\hfill
+        \makebox[.31\linewidth]{真值核 28.17}\par
+      }
+      \notefoot{后两图均用 Wiener，数值为整图 PSNR（dB）。}
+      \smallskip\small
+      同一 DIV2K 图做周期卷积，未额外加噪。七组角度均估中，长度平均绝对误差 \(1.30\) px。估计核配合 Wiener 比各自 LQ 高 \(3.69\) 至 \(5.06\) dB。
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{同一运动核｜Wiener 参数与指标峰值}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.44\textwidth}
+      \centering
+      \small
+      \renewcommand{\arraystretch}{1.02}
+      \begin{tabular}{@{}rrr@{}}
+        \toprule
+        \(K\) & PSNR（dB） & SSIM \\
+        \midrule
+        0.01 & 18.26 & 0.44308 \\
+        0.03 & 19.76 & 0.55284 \\
+        0.05 & 20.21 & 0.58477 \\
+        0.10 & \textbf{20.33} & 0.60804 \\
+        0.15 & 19.95 & \textbf{0.61173} \\
+        0.20 & 19.36 & 0.61020 \\
+        0.30 & 18.08 & 0.60187 \\
+        0.50 & 15.93 & 0.57800 \\
+        1.00 & 12.92 & 0.50988 \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{.52\textwidth}
+      \paneltitle{RealBlur-J 的 LQ 基线}
+      退化输入为 \(18.9246\) dB / \(0.57394\)。
+      \par\medskip
+      \(K=0.10\) 时 PSNR 最高，较 LQ 提升 \(1.41\) dB，SSIM 同时提高 \(0.03410\)。
+      \par\medskip
+      \(K=0.15\) 时 SSIM 最高，较 LQ 提高 \(0.03779\)。
+      同一核和输入下，两项指标的峰值落在不同参数。
+    \end{column}
+  \end{columns}
+  \notefoot{以 GT 事后评估参数。CLS 取 \(\gamma=0.01\) 时仅为 11.73 dB / 0.14869，说明运动核估计后仍需选择复原设置。}
+\end{frame}
+
+\begin{frame}{同一运动核｜由振铃到过度抑制}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.188\textwidth}\centering
+      \panelimage{radon-k-detail-lq.png}{.29\textheight}\small LQ
+    \end{column}
+    \begin{column}{.188\textwidth}\centering
+      \panelimage{radon-k-detail-001.png}{.29\textheight}\small \(K=0.01\)
+    \end{column}
+    \begin{column}{.188\textwidth}\centering
+      \panelimage{radon-k-detail-010.png}{.29\textheight}\small \(K=0.10\)
+    \end{column}
+    \begin{column}{.188\textwidth}\centering
+      \panelimage{radon-k-detail-015.png}{.29\textheight}\small \(K=0.15\)
+    \end{column}
+    \begin{column}{.188\textwidth}\centering
+      \panelimage{radon-k-detail-050.png}{.29\textheight}\small \(K=0.50\)
+    \end{column}
+  \end{columns}
+  \par\smallskip
+  小 \(K\) 时笔画振铃明显。中间两档减轻了重影，仍有拖尾。\(K=0.50\) 时亮度和边缘对比继续下降。
+  \keyeq{H(0)=1\quad\Longrightarrow\quad
+    W(0)=\frac{1}{1+K}}
+  \notefoot{PSF 单位和时，常数 \(K\) 也会压低直流。各局部图使用同一灰度范围。}
+\end{frame}
+
+\begin{frame}{固定 \(K=0.10\)｜比较高斯核与运动核}
+  \panelimage{radon-real.png}{.31\textheight}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.49\textwidth}
+      \small
+      \setlength{\tabcolsep}{2.8pt}
+      \renewcommand{\arraystretch}{.98}
+      \begin{tabular}{@{}lrr@{}}
+        \toprule
+        输入或核 & PSNR（dB） & SSIM \\
+        \midrule
+        LQ & 18.9246 & 0.57394 \\
+        高斯 \(15\times15,\ \sigma=3\) & 19.0753 & 0.55628 \\
+        高斯 \(35\times35,\ \sigma=3\) & 19.0726 & 0.55682 \\
+        高斯 \(35\times35,\ \sigma=5\) & 19.3640 & 0.55538 \\
+        高斯 \(35\times35,\ \sigma=7\) & 19.5253 & 0.54080 \\
+        Radon 运动核 & \textbf{20.3334} & \textbf{0.60804} \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{.47\textwidth}
+      \small 同一 \(K\) 下，运动核比四组高斯各自的最高值再提高 \(0.81\) dB 和 \(0.05122\) SSIM。
+      上图高斯核为 \(35\times35,\sigma=7\)。
+      \par\medskip
+      核模型和参数来源都发生了变化。当前结论适用于所测试方案与实拍样本，复原图仍有文字拖尾。
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{实验结论}
+  \begin{enumerate}
+    \setlength{\itemsep}{.8em}
+    \item \textbf{已知核条件下，受约束的去卷积更稳定。}
+          全逆会放大被模糊衰减频段中的噪声。Wiener 和 CLS 的效果依赖正则强度。
+    \item \textbf{边界和核模型都影响复原。}
+          周期条件与本实验 FFT 模型匹配，主要改善边缘误差。
+          实拍图的高斯猜核缺少方向性，主实验出现重影；插值与去噪也仍有拖尾。
+    \item \textbf{方向性运动核改善了这张实拍图的指标。}
+          Radon 选做在理想合成条件下估计较准，在实拍场景仍受全局直线假设和事后选参限制。
+  \end{enumerate}
+  \vspace{.5em}
+  \notefoot{必做比较只使用一张 DIV2K 图和一对 RealBlur-J 图。核模型与参数来源同时改变，当前结果支持这组方案之间的比较。}
+\end{frame}
+
+\end{document}

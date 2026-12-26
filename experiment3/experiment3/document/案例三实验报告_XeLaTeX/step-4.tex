@@ -1,0 +1,130 @@
+\section{步骤四\quad 率失真可视化与重建对比}
+\label{sec:step4}
+
+\subsection{Kodak24 的平均率失真曲线}
+
+对每种方法和每档目标码率，分别计算 24 幅图的实际 bpp、PSNR 和 SSIM 的算术平均。
+图~\ref{fig:step4-rd} 的横坐标为各方法的\textbf{实际 bpp 均值}，刻度沿用五档目标值，纵坐标为逐幅图像指标的平均值。折线连接实测汇总点。
+逐图比较以相同目标档配对，实际 bpp 仍随图像与编码方式变化。例如在 1.50 bpp 档，JPEG 和 SPIHT 的实际均值分别为 1.49357 和 1.49999 bpp。
+JPEG 码率按完整文件字节数计算，SPIHT 按三个分量的有效位数计算，落盘容器和元数据开销的口径不同。本文比较相同目标码率档下两种具体编码配置的重建表现，未实现严格相同完整文件开销下的比较。
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{assets/step4_rd.png}
+\caption{Kodak24 上两种编码的平均率失真曲线。横坐标为各档实际 bpp 均值。}
+\label{fig:step4-rd}
+\end{figure}
+
+五个目标档内，两种方法的平均 PSNR 和 SSIM 均随码率提高。
+以 JPEG 为例，目标从 0.25 增至 0.50 bpp 时平均 PSNR 提高 4.01 dB，从 0.75 增至 1.00 bpp 时提高 1.49 dB。
+0.25 bpp 档的平均 PSNR 分别为 25.36 和 25.38 dB，相差约 0.014 dB。SPIHT 的平均 SSIM 高 0.02872，24 幅图中有 23 幅的 SSIM 较高。
+在 0.50 至 1.50 bpp 的四个目标档，JPEG 的平均 PSNR 高约 0.653 至 0.826 dB，平均 SSIM 高约 0.01022 至 0.01955。
+表~\ref{tab:step4-paired} 中的逐图计数表明，平均优势与个别图像上的优势可以不同。
+例如 kodim23 在五个目标档的 PSNR 均由 JPEG 取得较高值，SSIM 均由 SPIHT 取得较高值。
+
+\begin{table}[!htbp]
+\centering
+\caption{两种编码的平均质量及 JPEG 指标较高的图像数（每档 24 幅）}
+\label{tab:step4-paired}
+\begin{tabular}{@{}r rrrr rr@{}}
+\toprule
+ & \multicolumn{2}{c}{PSNR / dB} & \multicolumn{2}{c}{SSIM} & \multicolumn{2}{c@{}}{JPEG 较高的图像数} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+目标 bpp & JPEG & SPIHT & JPEG & SPIHT & PSNR & SSIM \\
+\midrule
+0.25 & 25.362 & 25.376 & 0.68328 & 0.71200 & 9  & 1  \\
+0.50 & 29.374 & 28.714 & 0.82487 & 0.80775 & 24 & 23 \\
+0.75 & 31.387 & 30.734 & 0.87684 & 0.85728 & 24 & 23 \\
+1.00 & 32.872 & 32.110 & 0.90515 & 0.88877 & 24 & 22 \\
+1.50 & 35.108 & 34.282 & 0.93594 & 0.92571 & 23 & 23 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{原图、重建图与局部质量}
+
+项目从 Kodak24 中选取建筑（kodim01）、树林与水面（kodim13）、帆面文字（kodim10）、鹦鹉与虚化背景（kodim23），在 0.25、0.50、1.50 bpp 三档生成原图、JPEG 和 SPIHT 的并排对比图。
+本文选取建筑在 0.25 和 1.50 bpp 下的结果，以及树林、鹦鹉在 0.25 bpp 下的结果展示，其余结果保存在项目的可视化目录中。
+每个场景固定两个 \(160\times128\) 像素的观察区域，三列使用相同框位和最近邻显示。
+放大图用于辨认具体伪影，局部 PSNR、SSIM 用于比较同图同框的重建质量。
+
+图~\ref{fig:step4-kodim01} 的 JPEG 重建在窗框、百叶窗和砖墙处可见矩形色块、边缘断裂，SPIHT 重建的窗框轮廓较连续，砖缝细纹有所平滑。在砖墙 B 区，JPEG 和 SPIHT 的局部 PSNR 分别为 20.56 和 22.57 dB，SSIM 分别为 0.4992 和 0.5667。两者在该样例上的实际码率分别为 0.23889 和 0.24999 bpp。
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.87\linewidth]{assets/step4_kodim01.png}
+\caption{kodim01 在目标 0.25 bpp 下的重建。三列依次为原图、JPEG、SPIHT。A 为窗框与百叶窗，B 为砖缝与墙面纹理。}
+\label{fig:step4-kodim01}
+\end{figure}
+
+图~\ref{fig:step4-kodim01-high} 保持同一原图与相同框选位置，将目标码率提高至 1.50 bpp。JPEG 的全图 PSNR 由 21.017 增至 30.906 dB，SPIHT 由 22.245 增至 29.996 dB；窗框和砖缝细节更清晰，JPEG 的大块色彩不连续有所减弱。该档两法实际码率分别为 1.50920 和 1.49999 bpp。跨档对比说明增加比特预算能够改善本场景的重建，但不据此推断所有伪影均已消失。
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.87\linewidth]{assets/step4_kodim01_high.png}
+\caption{kodim01 在目标 1.50 bpp 下的重建。图像、列顺序与 A/B 框选位置同图~\ref{fig:step4-kodim01}，便于跨码率比较。}
+\label{fig:step4-kodim01-high}
+\end{figure}
+
+在图~\ref{fig:step4-kodim13}，树林和水面细纹在两种重建中均有损失，JPEG 的树木和水面出现大色块，SPIHT 的细节变得平滑。树林 A 区的局部 PSNR 分别为 22.53 和 23.61 dB，SSIM 分别为 0.4178 和 0.4152，两个指标的排序不同。
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.87\linewidth]{assets/step4_kodim13.png}
+\caption{kodim13 在目标 0.25 bpp 下的重建。三列依次为原图、JPEG、SPIHT。A 为树林，B 为水流与碎石。}
+\label{fig:step4-kodim13}
+\end{figure}
+
+图~\ref{fig:step4-kodim23} 的 B 区包含虚化背景，SPIHT 的渐变更连续。JPEG 和 SPIHT 的局部 PSNR 分别为 32.08 和 28.58 dB，局部 SSIM 分别为 0.8298 和 0.9097。该区域中，像素均方误差较小的方法与局部结构相似度较高的方法不同。
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.87\linewidth]{assets/step4_kodim23.png}
+\caption{kodim23 在目标 0.25 bpp 下的重建。三列依次为原图、JPEG、SPIHT。A 为羽毛与轮廓，B 为虚化背景；局部指标仅用于同框比较。}
+\label{fig:step4-kodim23}
+\end{figure}
+
+\FloatBarrier
+\subsection{误差热力图}
+
+以 RGB 码值定义逐像素平均绝对误差
+\begin{equation}
+E(x,y)=\frac{1}{3}\sum_{c\in\{R,G,B\}}\bigl|I_c(x,y)-\widehat I_c(x,y)\bigr|,
+\qquad \mathrm{MAE}=\frac{1}{WH}\sum_{x,y}E(x,y).
+\end{equation}
+计算前将像素转换为浮点数，保留差值的符号直到取绝对值。各热力图共用 0 至 64 的色标，超过 64 的误差以最高色阶显示，MAE 等统计量始终由原始误差值计算。
+
+图~\ref{fig:step4-error} 中两种方法在羽毛、眼部和轮廓等细节区域均有误差。JPEG 的背景误差呈明显矩形分布，SPIHT 的误差分布较连续。该图的 JPEG 全图 MAE 为 6.24，SPIHT 为 8.53，PSNR 分别为 29.33 和 27.37 dB，SSIM 分别为 0.8057 和 0.8644。
+因此，误差图和绝对误差均值可说明误差大小及其空间分布，结构保真需结合 SSIM 和局部重建观察。
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{assets/step4_error.png}
+\caption{kodim23 在目标 0.25 bpp 下的重建误差。中、右两列采用相同色标，亮度越高表示 RGB 平均绝对误差越大。}
+\label{fig:step4-error}
+\end{figure}
+
+\FloatBarrier
+\subsection{平滑区域与强边缘的亮度剖面}
+
+从原图与重建图的同一像素位置直接取样。以 8 位 RGB 码值计算亮度代理量 \(Y^\prime=0.299R+0.587G+0.114B\)，保留浮点精度。剖面上的整数横坐标为原图的像素中心，JPEG 的 8 像素块边界在 \(x=k-0.5\) 处，\(k\) 为 8 的倍数。
+
+图~\ref{fig:step4-block} 取 kodim16 天空的 \(y=146\)、\(x=368,\ldots,431\)。在目标 0.25 bpp 档，JPEG 于块内部几乎呈常值，在部分块边界出现台阶。JPEG 在 7 处内部块边界的平均相邻亮度跳变为 7.192 码值，非边界处为 0.011，最大块边界跳变为 25.000 码值。原图在相同边界位置的平均跳变为 1.470，SPIHT 为 0.573。原图的自然波动和 JPEG 跳变的位置共同说明了这处天空区域的块效应。
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{assets/step4_blocking.png}
+\caption{kodim16 的天空亮度剖面，目标 0.25 bpp。左图红线为取样区间，右图虚线为 8 像素块边界。}
+\label{fig:step4-block}
+\end{figure}
+
+图~\ref{fig:step4-edge} 取 kodim05 头盔边缘的 \(y=42\)、\(x=566,\ldots,590\)。SPIHT 在 \(x=574\) 处由原图的 222.637 升至 248.134，产生约 25.497 码值的局部过冲。JPEG 在 \(x=582\) 处由 80.036 降至 48.811，产生约 31.225 码值的局部欠冲。两种重建都改变了原图边缘的过渡形状，样例的实际码率分别为 JPEG 0.26949 bpp、SPIHT 0.24999 bpp。
+这两条剖线为经检查后选定的局部例子。要进一步判断典型振铃，需要沿多个匹配码率的边缘检查连续的亮暗交替波纹，并统计出现在不同位置和方向的振荡幅度。
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{assets/step4_edge.png}
+\caption{kodim05 的头盔边缘亮度剖面，目标 0.25 bpp。橙色和蓝色箭头分别标出 SPIHT 的局部过冲和 JPEG 的局部欠冲。}
+\label{fig:step4-edge}
+\end{figure}
+
+\FloatBarrier

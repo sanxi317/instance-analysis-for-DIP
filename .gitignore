@@ -1,0 +1,7 @@
+# 大文件（超过 GitHub 100MB 限制），仅保留在本地，不纳入版本库
+experiment3/experiment3.zip
+experiment4/案例4.zip
+
+# Python 缓存
+__pycache__/
+*.pyc

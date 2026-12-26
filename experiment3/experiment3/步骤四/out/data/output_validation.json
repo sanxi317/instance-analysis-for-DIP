@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "static_png_files": 16,
+  "static_svg_files": 4,
+  "rate_switches": 12,
+  "browser_render": "unavailable in current environment; image layouts inspected directly",
+  "interaction_check": "Executed report JavaScript against minimal DOM fixtures; image target, full-size link and selected state verified"
+}

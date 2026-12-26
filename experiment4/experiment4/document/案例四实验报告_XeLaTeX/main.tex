@@ -1,0 +1,681 @@
+% 数字图像处理课程案例四实验报告。在本目录运行 xelatex -synctex=1 main.tex（两次）。
+\documentclass[UTF8,a4paper,zihao=5,fontset=fandol,twoside]{ctexart}
+\usepackage[asymmetric,left=18.4mm,right=19.6mm,top=36.0mm,bottom=23.2mm,headheight=16pt,headsep=20pt]{geometry}
+\usepackage{graphicx,amsmath,amssymb,booktabs,tabularx,array,multirow}
+\usepackage{caption,fancyhdr,float,fvextra,needspace,placeins}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmonofont{DejaVu Sans Mono}
+\setCJKfamilyfont{reportcode}{FandolFang-Regular.otf}
+\captionsetup{font=small,labelfont=bf,labelsep=quad,skip=6pt}
+\captionsetup[figure]{name=图}
+\captionsetup[table]{name=表}
+\ctexset{
+  section={format=\large\heiti\bfseries,beforeskip=14pt plus 3pt minus 2pt,afterskip=7pt plus 2pt},
+  subsection={format=\normalsize\heiti\bfseries,beforeskip=10pt plus 2pt minus 1pt,afterskip=4pt plus 1pt}
+}
+\setlength{\parindent}{2em}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\textfloatsep}{11pt plus 3pt minus 2pt}
+\setlength{\intextsep}{10pt plus 3pt minus 2pt}
+\setcounter{topnumber}{4}
+\renewcommand{\topfraction}{.88}
+\renewcommand{\textfraction}{.10}
+\renewcommand{\floatpagefraction}{.72}
+\raggedbottom
+\linespread{1.38}
+
+\newcommand{\ReportTitle}{基于传统图像处理的视网膜血管分割对照实验}
+\newcommand{\ReportMonth}{2026 年 12 月}
+\newcommand{\ReportAuthors}{第十五组}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\FOV}{\Omega}
+\newcommand{\codepath}[1]{\texttt{\xeCJKsetup{CJKecglue={}}#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE]{\zihao{-5}\hspace*{4.3mm}\thepage}
+\fancyhead[CE]{\zihao{-5}\hspace*{3.6mm}数字图像处理}
+\fancyhead[RE]{\zihao{-5}\ReportMonth\hspace*{3.1mm}}
+\fancyhead[LO]{\zihao{-5}\hbox to \headwidth{%
+  \hspace*{3.25mm}\ReportAuthors\hfil\ReportTitle\hfil\thepage\hspace*{3.25mm}}}
+\renewcommand{\headrulewidth}{0.5pt}
+\hypersetup{pdftitle={\ReportTitle},pdfauthor={\ReportAuthors},pdfsubject={数字图像处理课程案例四}}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\renewcommand{\refname}{参考文献}
+
+\begin{document}
+\thispagestyle{empty}
+\noindent{\zihao{-5}\ReportAuthors\hfill 数字图像处理·案例四\hfill \ReportMonth}\par
+\noindent\rule[0.25\baselineskip]{\textwidth}{1pt}
+\begin{center}
+\vspace{5mm}
+{\zihao{2}\heiti \ReportTitle\par}
+\vspace{2.5mm}
+{\zihao{4}\fangsong 李定一\quad 苏威贤\quad 王妍\quad 李建辉\par}
+\vspace{1.5mm}
+\end{center}
+\begingroup
+\zihao{5}
+\setlength{\baselineskip}{15.2pt}
+\noindent{\heiti 摘\quad 要}\quad
+在 DRIVE 视网膜血管数据集上，本文系统实现并对比了两套传统图像处理分割方案：多方向匹配滤波与形态学分割（方案 A）和 Frangi 管状增强与区域生长分割（方案 B）。
+方案 A 采用多尺度、多方向负高斯暗脊模板及其一阶导数（MF-FDOG），结合视野边缘方向惩罚、局部背景校正与形态学圆弧清理提取血管。
+方案 B 基于多尺度 Hessian 矩阵特征值构造尺度与位置自适应的 Frangi 响应，经粗血管方向投票定位视盘并施加核心保护软抑制与切线连续性约束，最终通过局部自适应双阈值区域生长获得血管掩膜。
+两套方案以固定参数处理全部 40 张图像，在 20 张本地带人工标注图像的有效视场（FOV）内统一评估：方案 A 和 B 的准确率分别为 93.23\% 和 93.19\%，灵敏度为 69.13\% 和 72.91\%，特异度为 96.69\% 和 96.10\%，精确率为 74.97\% 和 72.82\%，Dice 系数为 71.93\% 和 72.86\%，逐图平均 AUC 为 0.8888 和 0.9232。
+方案 B 在全部 20 张图像上的 AUC 均领先，且整体召回率、Dice、脉络膜条纹抑噪与运行速度（0.93\,s 对比 1.16\,s）更优；方案 A 的特异度、精确率及 FOV 边缘血管召回率更高。
+两套方法的细血管中心线召回率均约 50\%，低对比度末梢分支与强病变背景仍是主要难点。\par
+\vspace{3.5mm}
+\noindent{\heiti 关键词}\quad 图像分割，视网膜血管，匹配滤波，Frangi 增强，区域生长，DRIVE 数据集\par
+\vspace{5.5mm}
+\begin{center}
+{\fontsize{14.5pt}{16.5pt}\selectfont\bfseries
+Comparison of Traditional Image Processing Methods\\
+for Retinal Vessel Segmentation\par}
+\vspace{2mm}
+{\fontsize{11.5pt}{15pt}\selectfont Dingyi Li\quad Weixian Su\quad Yan Wang\quad Jianhui Li\par}
+\end{center}
+\setlength{\baselineskip}{15.8pt}
+\noindent\textbf{Abstract}\quad
+Two classical retinal vessel segmentation pipelines are implemented and compared on the DRIVE dataset: multiscale multidirectional matched filtering with morphological post-processing (Scheme A), and multiscale Frangi tubular enhancement with region growing (Scheme B).
+Scheme A combines dark-ridge Gaussian matched filters and first-order Gaussian derivatives (MF-FDOG) with field-of-view (FOV) tangential edge penalties, local background normalization, and morphological arc cleanup.
+Scheme B computes scale- and location-adaptive Hessian-based Frangi responses, localizes the optic disc via coarse-vessel directional voting for core-protected soft suppression, enforces tangent continuity, and performs locally adaptive dual-threshold region growing.
+Both pipelines process all 40 images with fixed parameters and are evaluated inside the FOV on the 20 locally annotated images, achieving accuracies of 93.23\% and 93.19\%, sensitivities of 69.13\% and 72.91\%, specificities of 96.69\% and 96.10\%, precisions of 74.97\% and 72.82\%, Dice scores of 71.93\% and 72.86\%, and mean AUCs of 0.8888 and 0.9232, respectively.
+Scheme B outperforms Scheme A in AUC on all 20 images with higher recall, Dice, and speed (0.93\,s vs.\ 1.16\,s/image), whereas Scheme A attains higher specificity, precision, and FOV-border vessel recall.
+Thin-vessel centerline recall remains near 50\% for both methods.\par
+\vspace{3.5mm}
+\noindent\textbf{Keywords}\quad image segmentation, retinal vessels, matched filtering, Frangi enhancement, region growing, DRIVE dataset\par
+\endgroup
+
+\clearpage
+\section{引言}
+视网膜血管在彩色眼底图像中表现为宽度、走向和局部对比度均剧烈变化的树状暗线结构。准确提取视网膜血管网络，可为血管管径测量、曲率分析及眼底病变辅助诊断提供基础像素级表示。
+然而，眼底成像普遍面临四类典型干扰~\cite{case4}：（1）非均匀照明导致的低频亮度漂移；（2）高亮视盘及其边缘带来的强梯度伪响应；（3）眼底反光斑、病变渗出及脉络膜条纹等非血管纹理；（4）末梢细小分支宽度仅 1--2 像素、与邻近组织灰度反差微弱。
+受上述因素共同制约，单一全局灰度阈值难以兼顾主干与末梢血管——调低阈值易将背景纹理和视野边界误检为血管，调高阈值则会造成细小分支断裂与大面积漏检。
+
+按照数字图像处理课程案例四~\cite{case4}的任务要求，本实验基于传统眼底血管分割基准数据集 DRIVE~\cite{drive,staal2004}，设计并完整实现了两套具有代表性的传统图像处理分割方案：
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\setlength{\parskip}{0pt}
+\item \textbf{方案 A（多方向匹配滤波 + 自适应阈值 + 形态学后处理）}：沿用血管横截面暗脊建模思想~\cite{chaudhuri1989}，引入高斯一阶导数（MF-FDOG）~\cite{zhang2010}抑制非对称阶跃边缘，并结合视野边缘方向惩罚与连通保护式圆弧清理得到最终分割掩膜；
+\item \textbf{方案 B（Frangi 管状增强 + 区域生长 + 后处理）}：基于多尺度 Hessian 矩阵特征值实现管状结构增强~\cite{frangi1998}，结合粗血管方向投票视盘定位、核心保护软抑制与切线连续性约束，利用局部自适应双阈值种子区域生长~\cite{adams1994}实现血管连通提取。
+\end{itemize}
+除课程要求的准确率（Accuracy）、灵敏度（Sensitivity）、特异度（Specificity）和 AUC 四项核心指标外，本文还引入精确率（Precision）、Dice 系数、细血管中心线召回率、FOV 边缘血管召回率、视盘邻域指标、逐图分布统计以及单图运行耗时，多维度剖析两套传统方案的优劣特性与适用边界。
+
+\section{数据集与图像预处理}
+\subsection{实验数据与评估划分}
+DRIVE（Digital Retinal Images for Vessel Extraction）数据集~\cite{drive,staal2004}共包含 40 张彩色眼底图像，分辨率统一为 $565\times584$ 像素，分为官方训练集（21--40 号，20 张）和官方测试集（01--20 号，20 张），各附带标定相机有效成像区域的 FOV（Field of View）掩膜。
+在本地实验数据中，21--40 号图配有眼科专家人工标注的金标准血管二值图（\codepath{1st\_manual}），而 01--20 号图仅包含彩色原图与 FOV 掩膜，具体用途如表~\ref{tab:data} 所示。
+两套方案在确定最终配置后，均以完全固定的参数逐张处理全部 40 张图像。
+
+\begin{table}[htbp]
+\centering
+\caption{DRIVE 数据集本地构成与实验用途}
+\label{tab:data}
+\begin{tabularx}{\textwidth}{l c c Y}
+\toprule
+数据划分 & 图像编号 & 数量 & 本地包含文件与实验用途\\
+\midrule
+官方训练集 & 21--40 & 20 & RGB 原图、FOV 掩膜、人工金标准标注；用于算法分割与定量评价\\
+官方测试集 & 01--20 & 20 & RGB 原图、FOV 掩膜（无本地人工标注）；用于分割结果保存与定性展示\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{绿色通道提取、视野外延与高斯平滑}
+为保证对比实验的公平性，方案 A 与方案 B 采用完全一致的预处理流水线。设输入彩色眼底图像为 $I_{\mathrm{RGB}}$，在 R、G、B 三个通道中，红色通道过曝且血管对比度低，蓝色通道噪声较重，绿色通道中血红蛋白吸收较强、血管与眼底背景灰度反差最为显著，因此提取绿色通道 $I_G$ 并线性归一化至 $[0,1]$ 区间，得 $I = I_G / 255$。
+
+有效视野 $\FOV$ 之外为全黑背景，若直接对 $I$ 施加卷积或微分滤波，会在 $\FOV$ 圆形边界处产生强烈的亮度阶跃，诱发严重的环状伪血管响应。为此，本文先计算 $\FOV$ 外部像素到 $\FOV$ 内部最近有效像素的欧氏距离索引，将每个外部像素的灰度替换为最近有效像素的值，得到平滑外延图像 $\widetilde I$；随后利用标准差 $\sigma_0=0.6$ 像素的二维各向同性高斯核进行降噪：
+\begin{equation}
+ G_{\sigma}(x,y)=\frac{1}{2\pi\sigma^2}
+           \exp\!\left(-\frac{x^2+y^2}{2\sigma^2}\right),
+ \qquad J = G_{0.6} * \widetilde I .
+ \label{eq:preprocessing}
+\end{equation}
+选取较小的平滑尺度 $\sigma_0=0.6$ 像素可在抑制高频成像噪声的同时，尽量避免对宽度仅 1--2 像素的末梢细血管造成过度模糊。此外，记 $d(p)$ 为像素 $p$ 到视野外区域（$\FOV^c$）的最近欧氏距离，后续两套方案均利用 $d(p)$ 控制视野边缘响应抑制，并将最终输出掩膜严格限定在 $\FOV$ 内部。
+
+\section{方案 A：多方向匹配滤波与形态学分割}
+\subsection{多尺度暗脊匹配与高斯一阶导数模板}
+在绿色通道局部邻域内，一小段血管可视为近似直线，其横截面灰度呈现叠加在缓慢变化背景上的倒置（负）高斯曲线~\cite{chaudhuri1989}。以模板中心为原点，将待匹配血管的切线方向旋转至 $u$ 轴、法线方向旋转至 $v$ 轴：
+\begin{equation}
+ u = x\cos\theta + y\sin\theta,\qquad
+ v = -x\sin\theta + y\cos\theta .
+ \label{eq:rot}
+\end{equation}
+取模板沿血管方向的名义长度 $L=9$ 像素，在离散支撑域 $\mathcal D_\sigma = \{(u,v) : |u|\le L/2,\ |v|\le 3\sigma\}$ 内分别构造零均值匹配滤波模板 $K_{\sigma,\theta}$ 与高斯一阶导数（FDOG）模板 $Q_{\sigma,\theta}$~\cite{zhang2010}：
+\begin{equation}
+ \begin{aligned}
+ f_\sigma(v)&=-\exp\!\left(-\frac{v^2}{2\sigma^2}\right), &
+ K_{\sigma,\theta}&=\frac{f_\sigma-\overline f_\sigma}
+                  {\|f_\sigma-\overline f_\sigma\|_2},\\
+ g_\sigma(v)&=-\frac{v}{\sigma^2}\exp\!\left(-\frac{v^2}{2\sigma^2}\right), &
+ Q_{\sigma,\theta}&=\frac{g_\sigma}{\|g_\sigma\|_2},
+ \end{aligned}
+ \label{eq:mf}
+\end{equation}
+其中均值 $\overline f_\sigma$ 与 $L_2$ 范数均在支撑域 $\mathcal D_\sigma$ 的离散网格点上计算，支撑域外的模板系数置零。零均值设计使均匀背景区域响应趋近于零，而与模板尺度、走向吻合的暗血管则激发强正响应；单位 $L_2$ 范数归一化保证了不同尺度模板响应的可比性。
+
+在四组尺度 $\sigma \in \{1.50,\,1.05,\,0.85,\,0.70\}$ 与十二个方向 $\theta \in \{0^\circ,15^\circ,\dots,165^\circ\}$ 上共构造 48 个匹配滤波模板及对应的 48 个 FDOG 模板，对预处理图像 $J$ 逐一计算二维互相关响应：
+\begin{equation}
+ r_{\sigma,\theta}(p)=(J\star K_{\sigma,\theta})(p),
+ \qquad D_{\sigma,\theta}(p)=(J\star Q_{\sigma,\theta})(p).
+ \label{eq:mf_resp}
+\end{equation}
+引入 FDOG 的核心机理在于区分真血管与非血管阶跃边缘：对称暗血管两侧灰度变化方向相反，其有符号导数响应在局部邻域内的均值趋于抵消；而视盘边缘、病变边界等单侧阶跃结构虽然也会引起较高的匹配滤波响应，但其在邻域内具有显著的非零一阶导数均值，从而可通过 FDOG 响应加以压制。
+
+\subsection{视野边缘方向约束与局部自适应阈值}
+记 $\langle X\rangle_{k,\FOV}$ 为 $k\times k$ 窗口内仅对有效视场 $\FOV$ 中像素求取的掩膜归一化局部均值，避免视野外像素稀释边缘统计量。为抑制 FOV 圆弧边界残留的切向伪响应，利用 $\FOV$ 的有符号欧氏距离场经 $\sigma=2$ 高斯平滑后的单位梯度定义边界局部法向量 $\boldsymbol n_F(p)$，记模板长轴方向单位向量为 $\boldsymbol t_\theta=(\cos\theta,\sin\theta)$，构造方向性边缘惩罚项：
+\begin{equation}
+ P_\theta(p)=0.72\,\clip\!\left(1-\frac{d(p)-1}{8},\,0,\,1\right)
+   \left[1-(\boldsymbol n_F(p)\cdot\boldsymbol t_\theta)^2\right]^2 .
+ \label{eq:penalty}
+\end{equation}
+由式~\eqref{eq:penalty} 可知，该惩罚仅作用于距视野边界 $d(p)<9$ 像素的边缘区域：当模板沿圆弧切向排列（$\boldsymbol n_F\cdot\boldsymbol t_\theta \approx 0$）时惩罚达到最大，而沿法向垂直穿入视野内部的真实血管（$|\boldsymbol n_F\cdot\boldsymbol t_\theta| \approx 1$）几乎不受扣分。
+
+进一步在各尺度上计算未经边缘扣分的最大方向响应 $R_\sigma$、其 $31\times31$ 局部背景均值 $m_\sigma$ 以及 FDOG 在 $15\times15$ 窗口内的局部有符号均值绝对值 $q_{\sigma,\theta}$：
+\begin{equation}
+ R_\sigma=\max_{\theta}r_{\sigma,\theta},\qquad
+ m_\sigma=\langle R_\sigma\rangle_{31,\FOV},\qquad
+ q_{\sigma,\theta}=\big|\langle D_{\sigma,\theta}\rangle_{15,\FOV}\big|.
+ \label{eq:mf_local}
+\end{equation}
+设各尺度的基准偏移为 $\delta_\sigma$，分别定义面向视野边缘的基础匹配分数 $S_0$ 与面向眼底内部的 MF-FDOG 判别分数 $S_1$：
+\begin{align}
+ S_0 &= \max_{\sigma,\theta}\big(r_{\sigma,\theta}-P_\theta-m_\sigma-\delta_\sigma\big),
+ \label{eq:score_a0}\\
+ S_1 &= \max_{\sigma,\theta}\big(r_{\sigma,\theta}-P_\theta
+            -0.55m_\sigma-0.45q_{\sigma,\theta}-\delta_\sigma\big)-0.0074.
+ \label{eq:score_a1}
+\end{align}
+为兼顾视野边界附近的真实血管检出与眼底内部的伪边缘抑制，在 $d\in[5,12]$ 像素过渡带内利用三次 Hermite 平滑函数将 $S_0$ 与 $S_1$ 连续融合：
+\begin{equation}
+ t=\clip\!\left(\frac{d-5}{7},\,0,\,1\right),\qquad
+ \alpha=3t^2-2t^3,\qquad
+ S_A = S_0 + \alpha(S_1-S_0).
+ \label{eq:score_a_blend}
+\end{equation}
+最终在有效视野 $\FOV$ 内取统一判别阈值 $\tau_A \approx -0.007341$（程序精确取值为 $-0.007340645790100098$），将满足 $S_A(p)>\tau_A$ 且 $p\in\FOV$ 的像素判定为粗分割血管前景。
+
+\subsection{形态学后处理、圆弧清理与参数汇总}
+粗分割掩膜中仍残留孤立背景噪点、局部细血管短断裂及少量视野边缘伪弧线，依次执行三步形态学后处理：
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\setlength{\parskip}{0pt}
+\item \textbf{面积开运算}：按 8 邻接标记连通域，删除像素面积小于 40 的孤立细碎噪点；
+\item \textbf{形态学闭运算}：采用 $3\times3$ 十字结构元素执行二值闭运算，桥接相邻的细小断口并填充血管内部微孔，随后重新裁剪至 $\FOV$ 内部；
+\item \textbf{连接保护式 FOV 圆弧清理}：提取 $d\le 5$ 像素的视野边缘带并做 8 邻接连通域标记，将外接矩形最大边长达到 24 像素的长条连通域视为疑似伪圆弧集合；同时以边缘带以外（$d>5$）的已检出血管为锚点，在当前预测掩膜约束下进行 8 步 8 邻接条件膨胀，形成与内部主干连通的保护区；仅剔除疑似圆弧中未落入保护区的像素，从而在清除伪边界弧线的同时尽量保全延伸至视野边缘的真实血管。该边缘清理规则同样复用于方案 B。
+\end{enumerate}
+
+方案 A 的全部固定参数汇总于表~\ref{tab:a}，以 21 号图像为例的完整中间处理结果如图~\ref{fig:a} 所示。由图~\ref{fig:a} 可见，MF-FDOG 连续分数对血管主干与各级分支均产生了清晰高亮响应，面积开运算与闭运算有效滤除了背景散点，而 FOV 圆弧清理则进一步消除了视野外圈残留的细长弧线误检。
+
+\begin{table}[htbp]
+\centering
+\caption{方案 A 的最终实验参数配置}
+\label{tab:a}
+\small\linespread{1.15}\selectfont
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.31\textwidth} >{\raggedright\arraybackslash}p{0.27\textwidth} Y}
+\toprule
+参数项 & 最终取值 & 主要作用\\
+\midrule
+模板尺度 $\sigma$（像素） & $1.50,\ 1.05,\ 0.85,\ 0.70$ & 覆盖由主干到细枝的多宽度血管截面\\
+对应尺度偏移 $\delta_\sigma$ & $0.035,\ 0.04,\ 0.04,\ 0.04$ & 平衡不同尺度模板的基线响应水平\\
+模板长度 $L$ 与方向 $\theta$ & $L=9$，$0^\circ$--$165^\circ$（步长 $15^\circ$） & 共 48 对 MF/FDOG 模板覆盖全向血管\\
+MF / FDOG 局部均值窗口 & $31\times31$ / $15\times15$ & 估计局部背景响应与非对称阶跃强度\\
+内部 MF / FDOG 扣分权重 & $0.55$ / $0.45$ & 在内部区域联合抑制背景漂移与阶跃伪边\\
+内部偏移与边缘过渡带 & $0.0074$，$d=5$--$12$ 像素 & 平滑衔接视野边缘基础分数与内部 MF-FDOG\\
+全局判别阈值 $\tau_A$ & $-0.007340645790100098$ & 对融合连续分数 $S_A$ 执行二值化粗分割\\
+面积开运算与闭运算 & 最小面积 40 像素，$3\times3$ 十字 & 滤除孤立噪点并连接血管短断裂\\
+边缘方向惩罚与圆弧清理 & 惩罚 $0.72$，带宽 5、跨度 24、保护 8 步 & 抑制 FOV 切向伪弧并保护连通真实边缘血管\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.90\textwidth]{assets/pipeline_a.png}
+\caption{方案 A 的完整图像处理流程示例（21 号图）。其中 (c) 为伪彩色对比度拉伸显示，不影响实际连续分数值与分割阈值。}
+\label{fig:a}
+\end{figure}
+
+\FloatBarrier
+\section{方案 B：Frangi 管状增强与区域生长}
+\subsection{多尺度 Hessian 矩阵与自适应 Frangi 增强}
+与匹配滤波显式旋转离散模板不同，Frangi 滤波~\cite{frangi1998}基于图像二阶微分结构分析局部几何形态。对预处理图像 $J$ 在尺度 $\sigma$ 下构造尺度归一化的二维 Hessian 矩阵：
+\begin{equation}
+ H_\sigma = \sigma^2
+ \begin{bmatrix}
+ \partial_{xx}J_\sigma & \partial_{xy}J_\sigma\\
+ \partial_{xy}J_\sigma & \partial_{yy}J_\sigma
+ \end{bmatrix},
+ \qquad J_\sigma = G_\sigma * J .
+ \label{eq:hessian}
+\end{equation}
+工程实现中采用一维可分离的离散高斯一阶与二阶导数核在 $[-\lceil4\sigma\rceil,\,\lceil4\sigma\rceil]$ 区间采样，并通过零和约束与一阶/二阶矩归一化消除离散截断误差，从而以较低计算代价获得精确的二阶导数场。
+
+将 $H_\sigma$ 的两个实特征值按绝对值从小到大排序为 $|\lambda_1|\le|\lambda_2|$。对于暗血管截面，沿血管切线方向灰度平缓（$|\lambda_1|\approx 0$），垂直血管法线方向呈向上凹槽（$\lambda_2>0$ 且较大）；而平坦背景满足两特征值均很小，圆形斑块则满足 $|\lambda_1|\approx|\lambda_2|$。据此定义细长比 $R_B$ 与局部结构强度 $C_\sigma$：
+\begin{equation}
+ R_B=\frac{|\lambda_1|}{\max(|\lambda_2|,\,10^{-12})},\qquad
+ C_\sigma=\sqrt{\lambda_1^2+\lambda_2^2}.
+ \label{eq:rb_csigma}
+\end{equation}
+针对暗管状结构的单尺度 Frangi 响应定义为
+\begin{equation}
+ U_\sigma=
+ \begin{cases}
+ \exp\!\left(-\dfrac{R_B^2}{2\beta^2}\right)
+ \left[1-\exp\!\left(-\dfrac{C_\sigma^2}{2c_\sigma^2}\right)\right],
+    &\lambda_2>0,\ p\in\FOV,\\
+ 0,&\text{其他},
+ \end{cases}
+ \label{eq:frangi}
+\end{equation}
+其中形状选择系数取 $\beta=0.75$。传统 Frangi 算法采用全局固定的结构强度参数 $c$，往往导致小尺度细血管响应偏弱、或低对比度眼底大面积漏检。本文设计了尺度与空间位置双自适应的结构强度参数 $c_\sigma$：令 $C_{\max}=\max_\sigma C_\sigma$，在 $d>5$ 区域分别统计 $C_{\max}$ 与 $C_\sigma$ 的第 99 百分位数 $P_{99}$ 和 $P_{\sigma,99}$；对 $C_{\max}$ 施加 $\sigma=15$ 的高斯平滑得到局部强度场 $L_c = G_{15}*C_{\max}$，记 $M_c$ 为 $L_c$ 在 $d>10$ 区域的中位数，则
+\begin{equation}
+ c_\sigma = 0.25\,P_{99}
+   \left(\frac{P_{\sigma,99}}{P_{99}}\right)^{0.5}
+   \clip\!\left(\frac{L_c}{M_c},\,0.4,\,2.5\right)^{0.25}.
+ \label{eq:adapt_frangi}
+\end{equation}
+实现中对各分母施加极小正数下限以防除零。通过 7 个尺度（$\sigma = 0.65,\,0.8,\,1.0,\,1.4,\,2.0,\,2.8,\,4.0$），小尺度和暗背景区域的 $c_\sigma$ 自动下调以抬升细弱血管响应，而幂次压缩与区间截断则避免过度放大普通背景噪声。
+
+\subsection{粗血管方向投票视盘定位与核心保护软抑制}
+高亮视盘的环形边缘及内部亮度梯度易诱发较强的伪管状 Hessian 响应。鉴于主干血管均从视盘呈放射状汇出，本文先利用三个粗尺度（$\sigma\in\{2.0,2.8,4.0\}$）的归一化暗脊得分（$\exp(-R_B^2/(2\cdot 0.5^2))\cdot\min(C_\sigma/P_{\sigma,95},1)\cdot\mathbf 1[\lambda_2>0]$）进行双向切线投票以定位视盘。对得分达到 $0.55$ 且 $d>12$ 的像素，沿切线正负两侧在 8--100 像素范围内每隔 4 像素按得分平方累加投票总量 $\Phi_0$ 及双角方向矩 $\Phi_c,\Phi_s$，经 $\sigma=7$ 高斯平滑后构造多方向汇聚度：
+\begin{equation}
+ \mathcal C = \sqrt{\max(\Phi_0^2 - \Phi_c^2 - \Phi_s^2,\,0)}.
+ \label{eq:disc_conv}
+\end{equation}
+单向平行线条的双角方向矩接近总票数，因而 $\mathcal C$ 较小；仅在多方向主干血管交汇处 $\mathcal C$ 取得显著峰值。将归一化后的 $\mathcal C$ 与局部亮度得分（尺度 8 与 35 高斯差构成的局部突出度与绝对亮度按 $0.8:0.2$ 加权）相乘，在 $d>35$ 区域确定初定位点，再以 $\sigma=25$ 空间高斯权重细化得到视盘中心 $o$；随后沿 96 个方向在 12--47 像素半径采样灰度并求中位数曲线，经 $\sigma=2$ 平滑后在 18--43 像素区间选取径向灰度向外下降最快的半径作为视盘半径 $r_o$。
+
+定位视盘后，记 $r=\|p-o\|$，$\boldsymbol n$ 为 $\lambda_2$ 对应的血管横向单位特征向量，并利用尺度归一化一阶导数与主特征值之比刻画局部横向不对称度：
+\begin{equation}
+ a_\sigma = \frac{|\sigma\nabla J_\sigma\cdot\boldsymbol n|}{\max(|\lambda_2|,\,10^{-6})},\qquad
+ A_\sigma = 1-\exp\!\left(-\frac{a_\sigma^2}{2\cdot 0.65^2}\right).
+ \label{eq:asym}
+\end{equation}
+对称暗脊核心的横向一阶导数接近零（$A_\sigma$ 很小），而视盘边界等单侧阶跃结构的 $A_\sigma$ 显著偏大。据此对对称脊强度 $U_\sigma\exp(-a_\sigma^2/(2\cdot 0.45^2))$ 在边长 $2\lceil\sigma\rceil+1$ 的局部窗口内取最大值并经 $0.45$ 归一化截断至 $[0,1]$，构建血管核心保护因子 $P_\sigma$，使紧邻强对称核心的真实血管边缘免受过度抑制。在此基础上，对各尺度响应施加五项乘法软抑制因子：
+\begin{align}
+ f_r &= 1-0.95\,G_r(\boldsymbol n\cdot\boldsymbol n_r)^4
+                 (0.15+0.85A_\sigma)(1-0.45P_\sigma), \label{eq:soft_r}\\
+ f_g &= 1-0.95\,G_d\,b(\boldsymbol n\cdot\boldsymbol g)^4
+                 (0.25+0.75A_\sigma)(1-0.65P_\sigma), \label{eq:soft_g}\\
+ f_a &= 1-0.95\,G_d A_\sigma(1-0.8P_\sigma),\qquad f_0=1-0.05A_\sigma, \label{eq:soft_a}\\
+ f_e &= 1-0.98\exp\!\left[-\frac{(d-1)^2}{2\cdot 5^2}\right]
+                    (\boldsymbol n\cdot\boldsymbol n_F)^4, \label{eq:soft_e}
+\end{align}
+其中 $G_r=\exp[-(r-r_o)^2/(2\cdot 24^2)]$ 为视盘环形权重，$G_d=\exp[-r^2/(2\cdot 35^2)]$ 为视盘邻域权重，$\boldsymbol n_r$ 为视盘径向单位向量；$\boldsymbol g$ 为 $\sigma=6$ 背景平滑图的梯度方向，$b\in[0,1]$ 为梯度幅值相对视盘 60 像素邻域内第 90 百分位数的截断比值。式~\eqref{eq:soft_r}--\eqref{eq:soft_e} 分别针对视盘轮廓圆弧、视盘照明梯度边界、视盘内非对称伪影、全图弱非对称边缘以及 FOV 切向圆弧进行定向衰减，最终得到修正后的单尺度响应 $U'_\sigma = U_\sigma f_r f_g f_a f_0 f_e$。
+
+\subsection{切线方向连续性增强}
+真实血管沿切线方向具有局部走向连续性，而背景噪声与碎裂纹理往往缺乏相邻方向一致性。记全尺度最大响应 $U'_{\max}(p)=\max_\sigma U'_\sigma(p)$ 及其对应的横向特征向量方向。对每个尺度，沿当前像素切线正负两侧各 3 像素处双线性插值采样 $U'_{\max}$ 与双角方向向量，以 $h = \clip((1+\cos 2\phi)/2,\,0,\,1)$ 度量邻域方向夹角 $\phi$ 的一致性，记两侧加权响应为 $z_+,\,z_- = U'_{\max}\cdot(0.4+0.6h)$。采用非对称加权融合构造方向支持度 $z$ 与多尺度增强图 $V$：
+\begin{align}
+ z &= 0.7\max(z_+,\,z_-)+0.3\min(z_+,\,z_-), \label{eq:cont_z}\\
+ V &= \max_\sigma \left\{U'_\sigma\left[1-0.15\left(1-\clip\!\left(
+       \frac{z}{\max(U'_\sigma,\,10^{-6})},\,0,\,1\right)\right)\right]\right\}.
+ \label{eq:cont_v}
+\end{align}
+给予较强一侧 $0.7$ 的高权重，可在温和削弱孤立纹理的同时，保护仅单侧相连的血管末端不致断裂。
+
+\subsection{局部自适应双阈值与种子区域生长}
+不同眼底图像的背景纹理强弱差异显著。为实现空间自适应阈值调节，在 $81\times81$ 大窗口内对截断于 $0.12$ 的增强响应求有效视野均值 $m$（截断操作防止粗大主干主导背景均值估计），进而构建局部阈值倍率 $F$ 与等效连续判别分数 $S_B$：
+\begin{align}
+ m &= \langle\min(V,\,0.12)\rangle_{81,\FOV},\qquad
+ q = \clip\!\big(1+15(m-0.04),\,0.55,\,2.2\big), \label{eq:local_b1}\\
+ F &= 1+\clip\!\left(\frac{d-5}{10},\,0,\,1\right)(1-0.8G_d)(q-1),\qquad
+ S_B = \frac{V}{F}. \label{eq:local_b2}
+\end{align}
+在背景纹理活跃区域，$m>0.04$ 使倍率 $F>1$（等效抬高阈值以抑噪）；在暗淡低对比度区域，$m<0.04$ 使倍率 $F<1$（等效降低阈值以保召回）；在已施加定向软抑制的 FOV 边缘与视盘邻域内则衰减局部调整幅度，避免双重抑制。
+
+基于连续分数 $S_B$，设定高阈值 $0.2838$ 确定高置信度种子集合 $\mathcal S$，设定低阈值 $0.1419$ 确定允许扩张的候选集合 $\mathcal M$：
+\begin{equation}
+ \mathcal S=\{p\in\FOV : S_B(p)\ge 0.2838\},\qquad
+ \mathcal M=\{p\in\FOV : S_B(p)\ge 0.1419\}.
+ \label{eq:seed_cand}
+\end{equation}
+从 $\mathcal S$ 出发，在 $\mathcal M$ 掩膜约束下沿 8 邻接关系迭代执行二值区域生长，直至不再有新像素加入（等价于保留所有与种子集相交的候选连通域）。高阈值种子保障了血管主干的可靠性，低阈值连通约束使与主干相连的弱响应分支得以完整延伸，同时阻断了未与主干相连的孤立弱噪声。生长完成后，剔除面积小于 12 像素的微小残留连通域，并复用方案 A 的连接保护式 FOV 圆弧清理生成最终二值血管图。
+
+方案 B 的固定参数列于表~\ref{tab:b}，21 号图像的分阶段处理结果如图~\ref{fig:b} 所示。可以看到，Frangi 软抑制图已清晰突出管状血管并有效抑制视盘轮廓；双阈值区域生长借助高阈值主干种子（黄色）将低阈值候选细枝（蓝色）连接成完整血管树，而大量孤立的蓝色背景候选点在生长阶段被自然过滤。
+
+\begin{table}[htbp]
+\centering
+\caption{方案 B 的最终实验参数配置}
+\label{tab:b}
+\small\linespread{1.15}\selectfont
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.31\textwidth} >{\raggedright\arraybackslash}p{0.27\textwidth} Y}
+\toprule
+参数项 & 最终取值 & 主要作用\\
+\midrule
+Frangi 尺度 $\sigma$（像素） & $0.65,\ 0.8,\ 1,\ 1.4,\ 2,\ 2.8,\ 4$ & 7 尺度连续覆盖微细分支与粗大主干\\
+形状系数 $\beta$ 与强度基准 & $0.75$，系数 $0.25$ & 控制管状几何选择性与整体响应灵敏度\\
+尺度 / 局部自适应指数 & $0.5$ / $0.25$（式~\eqref{eq:adapt_frangi}） & 平衡小尺度增强与低对比度区域噪声控制\\
+视盘环形宽度与抑制强度 & 宽 24 像素，梯度/不对称 $0.95$ & 衰减视盘边缘圆弧与照明梯度伪影\\
+核心保护与 FOV 抑制权重 & $0.8$、$0.98$（式~\eqref{eq:soft_a}--\eqref{eq:soft_e}） & 保护对称暗脊核心并压制视野切向边界\\
+切线连续性采样与权重 & 距离 3 像素，权重 $0.15$ & 温和压制孤立噪声同时保全血管末端\\
+局部均值窗口与截断上限 & $81\times81$，截断 $0.12$ & 稳健估计大范围背景纹理强度\\
+参考均值、斜率与倍率范围 & $0.04$、$15$、$[0.55,\,2.2]$ & 将局部阈值倍率限制在可控区间内\\
+基础生长阈值 / 种子阈值 & $0.1419$ / $0.2838$ & 构成 $1:2$ 滞后双阈值用于区域生长\\
+生长邻接与最小面积 & 8 邻接，最小面积 12 像素 & 保障斜向血管连通并清除微小残留点\\
+FOV 圆弧清理参数 & 带宽 5、跨度 24、保护 8 步 & 与方案 A 保持一致的边缘后处理规则\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.90\textwidth]{assets/pipeline_b.png}
+\caption{方案 B 的完整图像处理流程示例（21 号图）。(c) 为伪彩色对比度拉伸显示；(d) 中黄色为高阈值种子 $\mathcal S$，蓝色为低阈值候选区域 $\mathcal M\setminus\mathcal S$。}
+\label{fig:b}
+\end{figure}
+
+\FloatBarrier
+\section{实验评价指标与统计口径}
+\subsection{像素级分类指标与 ROC 曲线}
+所有定量指标均严格限定在有效视野 $\FOV$ 内部计算，以人工金标准血管标注作为正类（血管），其余像素作为负类（背景）。记 TP、TN、FP、FN 分别为真阳性、真阴性、假阳性与假阴性像素数，则准确率（Accuracy）、灵敏度（Sensitivity，即血管召回率）、特异度（Specificity）、精确率（Precision）以及 Dice 重叠系数分别定义为
+\begin{align}
+ \mathrm{Accuracy}&=\frac{\mathrm{TP}+\mathrm{TN}}{\mathrm{TP}+\mathrm{TN}+\mathrm{FP}+\mathrm{FN}},
+ &\mathrm{Sensitivity}&=\frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FN}}, \label{eq:eval1}\\
+ \mathrm{Specificity}&=\frac{\mathrm{TN}}{\mathrm{TN}+\mathrm{FP}},
+ &\mathrm{Precision}&=\frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FP}}, \label{eq:eval2}\\
+ \mathrm{Dice}&=\frac{2\mathrm{TP}}{2\mathrm{TP}+\mathrm{FP}+\mathrm{FN}}.
+ \label{eq:eval3}
+\end{align}
+ROC（Receiver Operating Characteristic）曲线通过连续扫描判别分数阈值，刻画假阳性率 $\mathrm{FPR}=\mathrm{FP}/(\mathrm{FP}+\mathrm{TN})=1-\mathrm{Specificity}$ 与真阳性率 $\mathrm{TPR}=\mathrm{Sensitivity}$ 之间的权衡轨迹；曲线下面积 AUC 衡量连续分数对血管与背景像素的全局排序区分能力。方案 A 与方案 B 分别使用式~\eqref{eq:score_a_blend} 的 $S_A$ 和式~\eqref{eq:local_b2} 的 $S_B$ 计算单图准确秩和 AUC，而二值分类指标均基于后处理输出的最终掩膜计算。
+
+\subsection{细分结构与重点干扰区域指标}
+由于眼底图像中粗大主干占据较高像素比例，单一整体召回率难以充分暴露算法在末梢细血管、视野边缘及高亮视盘处的短板。为此补充以下三类精细化诊断指标：
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\setlength{\parskip}{0pt}
+\item \textbf{细血管中心线召回率}：设人工标注掩膜为 $M$，预测掩膜为 $\widehat M$，对 $M\cap\FOV$ 执行形态学骨架细化并计算血管内部欧氏距离变换 $D_M$，将局部半宽不超过 1.5 像素的骨架点定义为细血管中心线集合 $T = \operatorname{skeleton}(M\cap\FOV)\cap\{p : D_M(p)\le 1.5\}$，其召回率为 $R_{\rm thin} = |\widehat M\cap T| / |T|$；
+\item \textbf{FOV 边缘带指标}：定义距视野边界不超过 5 像素的边缘带 $E = M\cap\FOV\cap\{d\le 5\}$，统计边缘血管召回率 $R_{\rm edge} = |\widehat M\cap E| / |E|$，并将总误检拆分为边缘误检与内部误检，以量化圆弧抑制策略的收益与副作用；
+\item \textbf{视盘邻域指标}：以 $\sigma=10$ 高斯平滑绿通道图像在 $d>20$ 区域内的最亮像素为中心、半径 45 像素且位于 $\FOV$ 内的圆形区域作为统一视盘评价邻域，对比两套方案在强高亮背景区的血管召回率与误检数。
+\end{enumerate}
+
+\subsection{统一统计口径说明}
+两套方案共享完全相同的原图、FOV 掩膜与人工标注，统一在 21--40 号共 20 张带标注图像上评测。
+总体分类指标（Accuracy、Sensitivity、Specificity、Precision、Dice 及细分区域召回率）采用 20 张图像像素/骨架点计数合并后计算，同时在表~\ref{tab:metrics} 与附录 B 中报告逐图均值、标准差（样本标准差）及逐图胜出场次，以反映算法在不同眼底图像上的稳定性。
+平均 ROC 曲线通过将每张图像的精确 ROC 插值至统一 FPR 网格后等权平均获得，平均 AUC 为 20 张单图 AUC 的算术平均。需要说明的是，由于本地测试集（01--20 号）未附带人工金标准标注，当前定量指标反映的是两套固定参数算法在 20 张本地带标注图像（含参数调优所参考图像）上的整体表现；官方测试集的严格独立定量评估仍需依赖对应标注。
+
+\section{实验结果与分析}
+\subsection{整体分割性能与逐图稳定性}
+表~\ref{tab:metrics} 系统汇总了方案 A 与方案 B 在全部 20 张带人工标注图像上的像素合并指标、逐图统计分布（均值 $\pm$ 标准差）及逐图胜出比例，图~\ref{fig:metrics} 直观对比了核心性能指标与逐图 Dice 分布。
+
+\begin{table}[htbp]
+\centering
+\caption{20 张带人工标注图像上的最终定量评价指标（粗体表示该项更优）}
+\label{tab:metrics}
+\footnotesize\linespread{1.15}\selectfont
+\setlength{\tabcolsep}{4.8pt}
+\begin{tabular}{l rr rr c}
+\toprule
+ & \multicolumn{2}{c}{像素合并汇总} & \multicolumn{2}{c}{逐图均值 $\pm$ 标准差} & 逐图胜出\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+评价指标 & 方案 A & 方案 B & 方案 A & 方案 B & （B $>$ A）\\
+\midrule
+Accuracy（准确率） & \textbf{93.23\%} & 93.19\% & \textbf{93.24 $\pm$ 2.01\%} & 93.19 $\pm$ 2.71\% & 10 / 20\\
+Sensitivity（整体召回率） & 69.13\% & \textbf{72.91\%} & 69.42 $\pm$ 6.05\% & \textbf{73.17 $\pm$ 8.40\%} & 14 / 20\\
+Specificity（特异度） & \textbf{96.69\%} & 96.10\% & \textbf{96.70 $\pm$ 2.45\%} & 96.09 $\pm$ 3.55\% & 7 / 20\\
+Precision（精确率） & \textbf{74.97\%} & 72.82\% & \textbf{76.64 $\pm$ 10.94\%} & 75.39 $\pm$ 10.87\% & 8 / 20\\
+Dice 系数 & 71.93\% & \textbf{72.86\%} & 72.08 $\pm$ 5.73\% & \textbf{73.23 $\pm$ 5.23\%} & 14 / 20\\
+平均 ROC AUC & 0.8888 & \textbf{0.9232} & 0.8888 $\pm$ 0.0235 & \textbf{0.9232 $\pm$ 0.0185} & 20 / 20\\
+细血管中心线召回率 & \textbf{50.32\%} & 49.75\% & \textbf{50.78 $\pm$ 11.44\%} & 49.90 $\pm$ 12.79\% & 8 / 20\\
+FOV 边缘血管召回率 & \textbf{28.40\%} & 16.22\% & \textbf{30.10 $\pm$ 9.69\%} & 15.21 $\pm$ 12.09\% & 3 / 20\\
+\midrule
+TP（血管正确检出，像素） & 393,636 & \textbf{415,135} & \multicolumn{3}{l}{方案 B 多检出 21,499 个真实血管像素}\\
+TN（背景正确识别，像素） & \textbf{3,840,160} & 3,816,632 & \multicolumn{3}{l}{FOV 内总像素 4,541,006，血管占比 12.54\%}\\
+FP（总误检，像素） & \textbf{131,431} & 154,959 & \multicolumn{3}{l}{边缘误检 A: 1,665 / B: 874；内部 A: 129,766 / B: 154,085}\\
+FN（总漏检，像素） & 175,779 & \textbf{154,280} & \multicolumn{3}{l}{方案 B 漏检像素相对方案 A 减少 12.23\%}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.98\textwidth]{assets/metrics.png}
+\caption{两种方案的性能对比：(a) 20 张带标注图像的总体指标；(b) 逐图 Dice 散点对比（对角线上方表示方案 B 更优，图中标注了关键差异样本编号）。}
+\label{fig:metrics}
+\end{figure}
+
+综合表~\ref{tab:metrics} 与图~\ref{fig:metrics} 可以得出以下关键观察：
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\setlength{\parskip}{0pt}
+\item \textbf{类别不平衡下的准确率与综合重叠度}：在全部 4,541,006 个 FOV 像素中，真实血管像素仅 569,415 个（占比 12.54\%），背景像素占比高达 87.46\%。因此两套方案的准确率均超过 93\% 且相差仅 0.04 个百分点（93.23\% 对比 93.19\%，逐图胜负各占 10/20）。结合灵敏度、精确率与 Dice 系数可见，方案 B 通过区域生长多检出 21,499 个血管像素，整体召回率高出 3.78 个百分点，合并 Dice 提升 0.93 个百分点，并在 14/20 张图像上取得更高的 Dice 与灵敏度；同时其总误检也增加 23,528 个像素，精确率比方案 A 低 2.15 个百分点。
+\item \textbf{连续分数排序能力的一致优势}：方案 B 在全部 20 张图像上的单图 AUC 均严格高于方案 A（胜率 20/20，单图增幅 0.0141--0.0579），均值提升 0.0344 且标准差更小（0.0185 对比 0.0235），表明尺度与空间自适应 Frangi 响应结合软抑制后具有更优的像素级可分性。
+\item \textbf{逐图稳定性差异}：由图~\ref{fig:metrics}(b) 及标准差可见，方案 B 在逐图 Dice 上不仅均值更高（73.23\% 对比 72.08\%），离散度也更小（标准差 5.23\% 对比 5.73\%）；但在灵敏度与特异度上方案 B 的逐图波动略大（灵敏度标准差 8.40\% 对比 6.05\%），原因在于其局部自适应阈值与区域生长对极端低对比度或强病变背景的响应更为敏感。
+\end{enumerate}
+
+\subsection{ROC 曲线与细血管、边缘及视盘区域诊断}
+图~\ref{fig:roc} 绘制了 20 张带标注图像的平均 ROC 曲线（附 $\pm 1$ 标准差阴影带及高特异度区域放大图），并在图中标出了两套方案经后处理后的最终二值工作点。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.82\textwidth]{assets/roc.png}
+\caption{20 张带标注图像的平均 ROC 曲线（阴影带为逐图 $\pm 1$ 标准差）及最终二值掩膜工作点；子图为高特异度区间（$\mathrm{FPR}\in[0,0.18]$）局部放大。}
+\label{fig:roc}
+\end{figure}
+
+由图~\ref{fig:roc} 放大子图可见，在眼底分割实际关注的高特异度工作区间（$\mathrm{FPR}<0.15$）内，方案 B 的平均 ROC 曲线整体位于方案 A 上方且标准差带更窄。值得注意的是，两套方案的最终二值工作点（方案 A：$\mathrm{FPR}=0.033,\,\mathrm{TPR}=0.691$；方案 B：$\mathrm{FPR}=0.039,\,\mathrm{TPR}=0.729$）均位于各自平均 ROC 曲线附近并略有偏离——这是因为 ROC 曲线直接由连续判别分数 $S_A$、$S_B$ 逐点阈值化生成，而最终二值结果还叠加了区域生长、面积开运算与圆弧清理等非线性空间形态操作，因此 AUC 与二值 Dice、Precision 共同刻画了特征质量与后处理决策两个互补维度。
+
+为深入剖析两套算法在三类重点区域的行为，表~\ref{tab:regions} 给出了细血管中心线、5 像素 FOV 边缘带以及视盘 45 像素评价邻域内的详细统计。
+
+\begin{table}[htbp]
+\centering
+\caption{细血管、FOV 边缘带与视盘邻域的细分检出与误检统计}
+\label{tab:regions}
+\small\linespread{1.14}\selectfont
+\begin{tabular}{l r rr rr}
+\toprule
+ & 参考目标 & \multicolumn{2}{c}{目标检出像素（召回率）} & \multicolumn{2}{c}{区域背景误检（FP）}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+诊断区域 & 像素数 & 方案 A & 方案 B & 方案 A & 方案 B\\
+\midrule
+细血管中心线（$D_M\le 1.5$） & 92,936 & \textbf{46,767 (50.32\%)} & 46,237 (49.75\%) & --- & ---\\
+FOV 5 像素边缘带（$d\le 5$） & 7,707 & \textbf{2,189 (28.40\%)} & 1,250 (16.22\%) & 1,665 & \textbf{874}\\
+视盘邻域（$r_{\rm eval}\le 45$） & 32,756 & 23,704 (72.37\%) & \textbf{27,287 (83.30\%)} & \textbf{8,178} & 15,516\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+由表~\ref{tab:regions} 可揭示三项重要现象：
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\setlength{\parskip}{0pt}
+\item \textbf{细血管覆盖瓶颈}：两套方案的细血管中心线召回率非常接近（50.32\% 对比 49.75\%），均漏检了约一半低对比度毛细分支。说明方案 B 整体召回率增加的 3.78 个百分点主要源自中等管径分支和血管边缘像素的更完整覆盖，而在极细、极低反差末梢上两种传统特征提取均接近信噪比极限。
+\item \textbf{视野边缘的抑噪与保真权衡}：在 5 像素 FOV 边缘带内，方案 B 凭借更强的指数型切向软抑制（式~\eqref{eq:soft_e}），将边缘误检由方案 A 的 1,665 像素压缩至 874 像素（降幅 47.5\%），但代价是边缘真实血管少检出 939 像素（召回率由 28.40\% 降至 16.22\%，仅 3/20 张图高于方案 A）。这体现了视野边缘切向抑制在压制伪圆弧与保全浅角穿边血管之间的固有权衡。
+\item \textbf{高亮视盘邻域表现}：在视盘邻域内，方案 B 依托对称暗脊核心保护因子 $P_\sigma$ 取得了 83.30\% 的高血管召回率（高于方案 A 的 72.37\%，提升 10.93 个百分点），有效避免了视盘亮斑内主干血管的断裂；但当视盘边缘局部亮度梯度剧烈或存在萎缩弧时，方案 B 仍会产生比方案 A 更多的区域误检（15,516 对比 8,178 像素）。
+\end{enumerate}
+
+\subsection{代表性案例误差分析}
+为避免总体均值掩盖典型场景差异，本文从 20 张带标注图像中选取三类极具代表性的样本进行空间误差可视化分析（图~\ref{fig:cases} 与表~\ref{tab:cases}）：强脉络膜条纹干扰（23 号图）、暗淡低对比度血管（26 号图）以及严重非均匀亮斑病变干扰（34 号图）。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.96\textwidth]{assets/cases.png}
+\caption{三类代表性带标注图像的分割误差对比（23、26、34 号图）。浅白色为正确检出（TP），橙色为背景误检（FP），蓝色为血管漏检（FN）。}
+\label{fig:cases}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{代表性图像（23、26、34 号图）的最终分割定量指标对比}
+\label{tab:cases}
+\small\linespread{1.12}\selectfont
+\begin{tabular}{c l rrrrrr}
+\toprule
+图号（典型场景） & 方案 & Accuracy & Sensitivity & 细血管召回 & Precision & Dice & FP（像素）\\
+\midrule
+\multirow{2}{*}{23（脉络膜条纹干扰）}
+  & A & 88.24\% & \textbf{74.81\%} & \textbf{64.97\%} & 43.20\% & 54.77\% & 21,361\\
+  & B & \textbf{93.85\%} & 66.74\% & 47.45\% & \textbf{68.01\%} & \textbf{67.37\%} & \textbf{6,816}\\
+\midrule
+\multirow{2}{*}{26（低对比度暗眼底）}
+  & A & \textbf{93.64\%} & 62.46\% & 37.37\% & \textbf{81.18\%} & 70.60\% & \textbf{3,982}\\
+  & B & 91.67\% & \textbf{82.25\%} & \textbf{60.20\%} & 61.97\% & \textbf{70.68\%} & 13,880\\
+\midrule
+\multirow{2}{*}{34（强亮斑与病变背景）}
+  & A & \textbf{87.18\%} & 70.42\% & 64.84\% & \textbf{53.84\%} & \textbf{61.02\%} & \textbf{19,495}\\
+  & B & 82.42\% & \textbf{82.09\%} & \textbf{68.22\%} & 43.77\% & 57.10\% & 34,048\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+结合图~\ref{fig:cases} 与表~\ref{tab:cases} 可以清晰看出两套算法在不同干扰机制下的行为机理：
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\setlength{\parskip}{0pt}
+\item \textbf{23 号图（脉络膜条纹背景，方案 B 显著占优）}：该图像呈现明显的豹纹状脉络膜条纹，暗条纹在尺度和方向上与视网膜血管相近。方案 A 的多方向匹配滤波对大面积脉络膜暗带产生强响应，形成密集的橙色网状误检（FP 高达 21,361 像素，精确率跌至 43.20\%，Dice 仅 54.77\%）。相比之下，方案 B 的 $81\times81$ 局部自适应倍率自动抬高了强纹理区的判定阈值，同时双阈值种子生长阻断了不与主干相连的条纹响应，使误检大幅削减 68.1\%（降至 6,816 像素），准确率和 Dice 分别大幅提升 5.61 与 12.60 个百分点。
+\item \textbf{26 号图（暗淡低对比度背景，召回与精确率的典型权衡）}：该图像整体偏暗、末梢分支反差微弱。方案 A 采取相对保守的阈值策略，背景非常干净（FP 仅 3,982，精确率 81.18\%），但大量蓝色细小血管漏检（整体召回率 62.46\%，细血管召回仅 37.37\%）。方案 B 凭借局部响应自适应下调阈值，整体召回率与细血管召回率分别跃升 19.79 与 22.83 个百分点，但由于右下区域脉络膜斑驳纹理也随之进入候选区，误检同步上升，最终两者 Dice 基本持平（70.60\% 对比 70.68\%）。
+\item \textbf{34 号图（强高亮病变背景，方案 A 相对稳健）}：该图像中存在大面积高亮渗出斑块与严重非均匀照明，亮暗交界处形成类血管状长弧形边界。两套方案均出现明显误检，但方案 B 的区域生长一旦在强亮斑边缘与真实主干相连，伪响应便沿整条边界弧线连片蔓延（图~\ref{fig:cases} 右下可见长条橙色误检带，FP 达 34,048 像素，Dice 降至 57.10\%）；方案 A 借助 FDOG 的一阶导数不对称惩罚和局部窗口扣分，对单侧亮斑边界的压制略占优势（Dice 61.02\%）。
+\end{itemize}
+此外，在血管网络极为致密粗大的 24 号图（血管像素 38,215，占 FOV 的 17.0\%）中，过高的局部血管密度会抬高方案 B 的 81$\times$81 窗口均值并推高局部阈值，使其呈现出 99.33\% 的极高特异度与 94.51\% 的精确率（FP 仅 1,263），但也造成细小分支召回偏低（整体召回率 56.85\% 对比方案 A 的 66.51\%）。这一现象进一步印证了大窗口均值自适应机制对前景密度的敏感性。
+
+\subsection{测试集图像的定性分割展示}
+图~\ref{fig:test} 展示了两套算法以相同固定参数处理官方测试集 01 号与 20 号图像的最终二值分割结果。两套方案均能准确还原眼底主干血管树与主要二级分支，未出现明显的 FOV 边界伪弧线和视盘高亮块状误检。对比细节可见，方案 B 提取的血管轮廓略显丰满、部分中等分支连续性更好，而方案 A 的背景更为洁净、细微噪声残片更少。因本地测试集缺乏人工标注，该组图像作为泛化一致性的定性佐证。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.82\textwidth]{assets/test.png}
+\caption{官方测试集图像（01 号、20 号）的方案 A 与方案 B 最终二值分割效果定性对比。}
+\label{fig:test}
+\end{figure}
+
+\subsection{两套方案优劣综合对比与计算效率}
+在相同实验环境（单线程 Python/NumPy/SciPy，20 张带标注图像实测）下，方案 A 的平均单图处理耗时为 1.16\,s（总计 23.23\,s），方案 B 为 0.93\,s（总计 18.64\,s）。尽管方案 B 包含视盘定位、五重软抑制与连续性检查等更多逻辑模块，但其 7 尺度 Hessian 计算完全采用一维可分离高斯导数卷积，规避了方案 A 每张图像需执行 96 次二维旋转模板相关（48 个 MF + 48 个 FDOG）与 48 次掩膜局部均值滤波的高昂计算开销，因而运行效率反而高出约 20\%。
+
+表~\ref{tab:pros_cons} 从数学机理、抗干扰能力、评价表现、运行效率与适用场景五个维度对两套方案的优劣进行系统归纳。
+
+\begin{table}[htbp]
+\centering
+\caption{方案 A 与方案 B 的综合优劣对比}
+\label{tab:pros_cons}
+\small\linespread{1.16}\selectfont
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.15\textwidth} Y Y}
+\toprule
+对比维度 & 方案 A（MF-FDOG + 形态学） & 方案 B（Frangi 增强 + 区域生长）\\
+\midrule
+数学机理 & 显式模板匹配：以固定方向/尺度的负高斯横截面卷积匹配暗线，结合一阶导数压制阶跃边 & 微分几何分析：利用尺度归一化 Hessian 特征值直接解析局部曲率比与结构强度，天然具备旋转不变性\\
+连接与抑噪策略 & 全局单阈值粗分割 + 面积开运算去噪 + 闭运算补断口；易误删与主干断开的真实细枝 & 局部自适应滞后双阈值 + 8 邻接区域生长；以连通性保留弱分支，但一旦与伪影相连易引发连片误检泄漏\\
+抗干扰特点 & 背景特异度高（96.69\%）、精确率高（74.97\%）、FOV 边缘血管保留更好（28.40\%）；易受豹纹脉络膜暗带干扰（如 23 号图） & 连续响应可分性显著更优（AUC 0.9232，20/20 全胜）、脉络膜纹理抑噪能力强、视盘内血管召回高（83.30\%）；易受强病变亮斑边界泄漏影响（如 34 号图）\\
+计算开销 & 约 1.16\,s/图（96 次二维模板相关） & 约 0.93\,s/图（一维可分离导数核，快约 20\%）\\
+适用场景 & 对误检敏感、要求高精确率与边缘血管完整性的稳健筛查场景 & 追求更高血管召回率、完整拓扑连通性及高 AUC 连续概率输出的精细分析场景\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\FloatBarrier
+\section{结论与改进方向}
+本实验围绕 DRIVE 数据集全部 40 张眼底图像完成了两套传统视网膜血管分割方案的实现、验证与多维对比，在 20 张本地带人工标注图像上的主要结论如下：
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\setlength{\parskip}{0pt}
+\item 两套方案均实现了超过 93\% 的像素分类准确率（方案 A 为 93.23\%，方案 B 为 93.19\%），能够稳定提取眼底主要血管树并有效抑制 FOV 伪圆弧与视盘块状伪影；
+\item \textbf{方案 B 综合血管提取能力与效率更优}：凭借尺度与空间自适应 Frangi 增强、核心保护软抑制及自适应双阈值区域生长，方案 B 在全部 20 张图像上的 AUC 均领先（平均 0.9232 对比 0.8888），整体召回率（72.91\% 对比 69.13\%）、Dice 系数（72.86\% 对比 71.93\%）及单图处理速度（0.93\,s 对比 1.16\,s）均占优势，且在豹纹状脉络膜干扰图像（如 23 号图）上大幅降低了误检；
+\item \textbf{方案 A 背景保守性与边缘保真度更佳}：借助 MF-FDOG 对单侧阶跃边缘的局部抑制，方案 A 获得了更高的特异度（96.69\% 对比 96.10\%）、精确率（74.97\% 对比 72.82\%）与 FOV 边缘血管召回率（28.40\% 对比 16.22\%），在强高亮病变干扰场景（如 34 号图）下未发生连片区域生长泄漏；
+\item \textbf{共同瓶颈}：两套传统方法在细血管中心线上的召回率均停留在约 50\%，极低对比度毛细血管与强非血管纹理之间的灰度特征重叠，以及 FOV 边缘抑噪与真实血管保留的矛盾，依然是纯手工规则方法的本质局限。
+\end{enumerate}
+
+针对上述局限，后续可从三个方向进一步改进：（1）\textbf{光照归一化与对比度预处理}：在滤波前引入限制对比度自适应直方图均衡（CLAHE）与形态学底帽（Bottom-Hat）背景估计，缓解 26 号、34 号等极端暗淡或强病变图像的亮度漂移；（2）\textbf{双方案互补融合与曲率约束生长}：将方案 A 的 FDOG 阶跃边缘置信度引入方案 B 的区域生长停止准则，并增加路径曲率与宽度一致性约束，遏制强病变边界处的连片泄漏；（3）\textbf{结合监督学习模型}：在具备充足标注数据时，可将多尺度 Frangi 与 MF-FDOG 响应作为先验特征输入轻量级分类器或编码-解码网络（如 U-Net），进一步突破细血管中心线召回率瓶颈。
+
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{case4}
+数字图像处理课程. 案例四、图像分割 [Z]. 课程实验指导书, 2026.
+\bibitem{drive}
+DRIVE: Digital Retinal Images for Vessel Extraction [DB/OL].\newline
+\url{https://drive.grand-challenge.org/}.
+\bibitem{staal2004}
+Staal J, Abr\`amoff M D, Niemeijer M, Viergever M A, van Ginneken B. Ridge-based vessel segmentation in color images of the retina [J].
+IEEE Transactions on Medical Imaging, 2004, 23(4): 501--509.
+\href{https://doi.org/10.1109/TMI.2004.825627}{DOI: 10.1109/TMI.2004.825627}.
+\bibitem{chaudhuri1989}
+Chaudhuri S, Chatterjee S, Katz N, Nelson M, Goldbaum M. Detection of blood vessels in retinal images using two-dimensional matched filters [J].
+IEEE Transactions on Medical Imaging, 1989, 8(3): 263--269.
+\href{https://doi.org/10.1109/42.34715}{DOI: 10.1109/42.34715}.
+\bibitem{zhang2010}
+Zhang B, Zhang L, Zhang L, Karray F. Retinal vessel extraction by matched filter with first-order derivative of Gaussian [J].
+Computers in Biology and Medicine, 2010, 40(4): 438--445.
+\href{https://doi.org/10.1016/j.compbiomed.2010.02.008}{DOI: 10.1016/j.compbiomed.2010.02.008}.
+\bibitem{frangi1998}
+Frangi A F, Niessen W J, Vincken K L, Viergever M A. Multiscale vessel enhancement filtering [C].
+Medical Image Computing and Computer-Assisted Intervention (MICCAI), 1998: 130--137.
+\href{https://doi.org/10.1007/BFb0056195}{DOI: 10.1007/BFb0056195}.
+\bibitem{adams1994}
+Adams R, Bischof L. Seeded region growing [J].
+IEEE Transactions on Pattern Analysis and Machine Intelligence, 1994, 16(6): 641--647.
+\href{https://doi.org/10.1109/34.295913}{DOI: 10.1109/34.295913}.
+\end{thebibliography}
+
+\appendix
+\section{程序运行与实验产物}
+在实验项目根目录（\codepath{experiment4/}）下依次运行以下命令，即可完整复现两套方案共 80 张最终分割掩膜、全部定量评价记录、汇总对比文件及报告基础配图：
+\begin{Verbatim}[fontsize=\small,formatcom=\CJKfamily{reportcode}\xeCJKsetup{CJKecglue={}}]
+python -B 方案A/scheme_a.py
+python -B 方案B/scheme_b.py
+python -B compare_schemes.py
+python -B generate_report_assets.py
+\end{Verbatim}
+\begin{table}[htbp]
+\centering
+\caption{主要实验产物及其相对路径}
+\label{tab:artifacts}
+\small\linespread{1.12}\selectfont
+\begin{tabularx}{\textwidth}{l Y}
+\toprule
+相对路径 & 产物内容说明\\
+\midrule
+\codepath{方案A/results/}、\codepath{方案B/results/}
+   & 各方案 40 张二值分割掩膜（PNG）、逐图指标表与汇总统计表\\
+\codepath{comparison/summary.csv} & 两套方案在 20 张带标注图像上的像素合并总指标\\
+\codepath{comparison/per\_image.csv} & 20 张带标注图像的逐图对比指标与差值（$\mathrm{B}-\mathrm{A}$）\\
+\codepath{report\_assets/} & 处理流程、平均 ROC、核心指标对比与代表性案例配图\\
+\codepath{report\_assets/roc\_curve.csv} & 统一 FPR 网格下的平均 ROC 曲线采样记录\\
+\codepath{report\_assets/reproduction\_check.csv} & 两套方案共 40 条带标注图复算掩膜与 AUC 的一致性校验记录\\
+\bottomrule
+\end{tabularx}
+\end{table}
+复算核验记录表明，全部 40 条带标注图像的复算二值掩膜与存档 PNG 逐像素完全一致（差异像素数为 0），各单图复算 AUC 与存档值的最大绝对误差小于 $1.5\times10^{-9}$。完整逐图核心指标详见附录 B。
+
+\clearpage
+\section{带人工标注图像的逐图评价结果}
+\begin{table}[htbp]
+\centering
+\caption{21--40 号带人工标注图像的逐图核心评价指标（Accuracy、Sensitivity、Specificity、Dice 为百分比）}
+\label{tab:all}
+\footnotesize\linespread{1.12}\selectfont
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{c rr rr rr rr rr}
+\toprule
+ & \multicolumn{2}{c}{Accuracy (\%)} & \multicolumn{2}{c}{Sensitivity (\%)} & \multicolumn{2}{c}{Specificity (\%)} & \multicolumn{2}{c}{Dice (\%)} & \multicolumn{2}{c}{AUC}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}
+图号 & A & B & A & B & A & B & A & B & A & B\\
+\midrule
+21 & 94.58 & 95.36 & 73.31 & 76.11 & 97.18 & 97.72 & 74.71 & 78.19 & 0.8962 & 0.9447\\
+22 & 93.56 & 94.48 & 68.75 & 69.63 & 97.30 & 98.22 & 73.64 & 76.74 & 0.8962 & 0.9310\\
+23 & 88.24 & 93.85 & 74.81 & 66.74 & 89.65 & 96.70 & 54.77 & 67.37 & 0.8700 & 0.9092\\
+24 & 92.69 & 92.20 & 66.51 & 56.85 & 97.97 & 99.33 & 75.33 & 70.99 & 0.8750 & 0.9194\\
+25 & 92.51 & 92.22 & 52.46 & 54.62 & 98.99 & 98.30 & 66.12 & 66.16 & 0.8456 & 0.8733\\
+26 & 93.64 & 91.67 & 62.46 & 82.25 & 97.98 & 92.98 & 70.60 & 70.68 & 0.8603 & 0.9161\\
+27 & 93.82 & 94.24 & 71.10 & 68.26 & 97.14 & 98.04 & 74.60 & 75.15 & 0.8950 & 0.9313\\
+28 & 93.00 & 93.74 & 67.54 & 73.27 & 97.20 & 97.12 & 73.22 & 76.84 & 0.8725 & 0.9178\\
+29 & 93.75 & 93.04 & 65.77 & 80.42 & 97.64 & 94.79 & 71.97 & 73.82 & 0.8734 & 0.9238\\
+30 & 94.09 & 94.20 & 58.52 & 66.02 & 98.66 & 97.82 & 69.29 & 72.16 & 0.8661 & 0.8961\\
+31 & 94.22 & 94.59 & 75.42 & 68.89 & 96.02 & 97.05 & 69.51 & 69.01 & 0.8990 & 0.9293\\
+32 & 94.28 & 94.36 & 68.99 & 81.44 & 97.72 & 96.12 & 74.28 & 77.58 & 0.8819 & 0.9398\\
+33 & 94.43 & 94.89 & 70.92 & 68.14 & 97.54 & 98.44 & 74.88 & 75.74 & 0.8953 & 0.9297\\
+34 & 87.18 & 82.42 & 70.42 & 82.09 & 89.96 & 82.47 & 61.02 & 57.10 & 0.8549 & 0.8921\\
+35 & 94.24 & 94.36 & 75.15 & 81.27 & 96.98 & 96.24 & 76.62 & 78.35 & 0.9154 & 0.9426\\
+36 & 93.11 & 92.94 & 69.74 & 74.75 & 97.49 & 96.36 & 76.17 & 76.99 & 0.9021 & 0.9276\\
+37 & 93.74 & 93.06 & 75.39 & 79.50 & 96.40 & 95.04 & 75.34 & 74.43 & 0.9141 & 0.9305\\
+38 & 94.40 & 94.39 & 74.53 & 75.89 & 97.26 & 97.06 & 77.01 & 77.31 & 0.9225 & 0.9398\\
+39 & 94.11 & 94.08 & 71.94 & 71.80 & 97.26 & 97.25 & 75.27 & 75.15 & 0.9129 & 0.9283\\
+40 & 95.15 & 93.69 & 74.72 & 85.39 & 97.68 & 94.71 & 77.24 & 74.87 & 0.9281 & 0.9422\\
+\midrule
+汇总 & 93.23 & 93.19 & 69.13 & 72.91 & 96.69 & 96.10 & 71.93 & 72.86 & 0.8888 & 0.9232\\
+均值 & 93.24 & 93.19 & 69.42 & 73.17 & 96.70 & 96.09 & 72.08 & 73.23 & 0.8888 & 0.9232\\
+标准差 & 2.01 & 2.71 & 6.05 & 8.40 & 2.45 & 3.55 & 5.73 & 5.23 & 0.0235 & 0.0185\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+注：表~\ref{tab:all} 中“汇总”行对像素分类指标采用 20 张图合并计数计算，AUC 采用逐图等权平均；“均值”与“标准差”为 20 张图像单图指标的算术均值与样本标准差。各图的 Precision、细血管中心线召回率及边缘/内部误检计数等完整原始数据均保存于 \codepath{comparison/per\_image.csv}。
+
+\end{document}

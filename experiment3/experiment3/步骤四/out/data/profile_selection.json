@@ -1,0 +1,59 @@
+{
+  "cases": [
+    {
+      "kind": "blocking",
+      "title": "块效应",
+      "image": "kodim16",
+      "rate": 0.25,
+      "y": 146,
+      "x_start": 368,
+      "x_end_exclusive": 432,
+      "crop": [
+        320,
+        100,
+        480,
+        196
+      ]
+    },
+    {
+      "kind": "ringing",
+      "title": "边缘过冲与欠冲",
+      "image": "kodim05",
+      "rate": 0.25,
+      "y": 42,
+      "x_start": 566,
+      "x_end_exclusive": 591,
+      "crop": [
+        550,
+        12,
+        610,
+        78
+      ]
+    }
+  ],
+  "coordinate_convention": "zero-based original pixels; end exclusive",
+  "luminance": "Y = 0.299 R + 0.587 G + 0.114 B on 8-bit RGB code values; no rounding",
+  "sampling": "one horizontal row, no averaging, smoothing, interpolation or alignment changes",
+  "block_boundaries": "k - 0.5 for pixel indices k divisible by 8; original image origin is (0,0)",
+  "selection": "Exploratory illustration: checked natural edges with comparatively flat flanks and smooth regions; fixed these coordinates after inspecting measured curves. Not dataset-wide evidence.",
+  "ringing_annotations": [
+    {
+      "codec": "spiht",
+      "x": 574,
+      "original_Y": 222.63699999999997,
+      "reconstructed_Y": 248.13400000000001,
+      "phenomenon": "local overshoot"
+    },
+    {
+      "codec": "jpeg",
+      "x": 582,
+      "original_Y": 80.036,
+      "reconstructed_Y": 48.811,
+      "phenomenon": "local undershoot"
+    }
+  ],
+  "outputs": [
+    "blocking_profile.png",
+    "ringing_profile.png"
+  ]
+}

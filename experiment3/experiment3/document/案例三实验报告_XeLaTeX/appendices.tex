@@ -1,0 +1,67 @@
+\clearpage
+\appendix
+\section{复现流程与结果索引}
+\label{sec:repro}
+\subsection{运行流程}
+在案例三项目的根目录执行以下命令。实验依赖 Python 3、NumPy、Pillow、scikit-image、PyWavelets、Matplotlib 和 SciPy。
+从已有的逐幅指标及重建图重新汇总时，可从第四条命令开始。用于展示的曲线和剖面由步骤四分别生成。
+\begin{Verbatim}[fontsize=\small,frame=single,framesep=5pt,formatcom=\CJKfamily{reportcode}]
+python3 '步骤一二/src/preprocess.py'
+python3 '步骤一二/src/jpeg_full.py'
+python3 '步骤一二/src/spiht_full.py'
+python3 '步骤三/src/metrics_summary.py'
+python3 '步骤四/src/visualize.py'
+python3 '步骤四/src/profiles.py'
+python3 '步骤五/src/blocking_analysis.py'
+python3 '步骤五/src/complexity_analysis.py'
+\end{Verbatim}
+部分脚本会覆盖对应的已有输出，重新计时的结果会随环境变化。如要保留既有实验记录，可在副本中运行。
+报告中的指标与计时均来自已有记录。重新排版时，在报告源码目录执行以下命令。
+\begin{Verbatim}[fontsize=\small,frame=single,framesep=5pt]
+latexmk -xelatex main.tex
+\end{Verbatim}
+
+\Needspace{75mm}
+\subsection{项目结果}
+\begin{table}[H]
+\centering
+\caption{实验产物索引（相对于案例三项目根目录）}
+\begin{tabularx}{\linewidth}{@{}p{.52\linewidth}X@{}}
+\toprule
+目录 & 实验产物 \\
+\midrule
+步骤一二/\texttt{out/preprocessed/} & RGB、YCbCr 参考数组与元数据 \\
+步骤一二/\texttt{out/encoded/} & JPEG 文件和 SPIHT 分量位流 \\
+步骤一二/\texttt{out/reconstructed/} & 各编码方法与码率档的重建 PNG \\
+步骤一二/\texttt{out/metrics/} & 两种编码方法的逐幅指标 CSV \\
+步骤三/\texttt{out/} & 逐幅记录和分档汇总表 \\
+步骤四/\texttt{out/} & 编码对比图、率失真曲线、误差图、剖面与数据 \\
+步骤五/\texttt{out/} & 块边界相位、复杂度分组与相关分析 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\FloatBarrier
+
+\clearpage
+\subsection{补充验证与环境记录}
+在报告源码目录执行以下命令，可只读检查已有 SPIHT 码流，不重新编码，也不覆盖原始重建结果：
+\begin{Verbatim}[fontsize=\small,frame=single,framesep=5pt]
+python scripts/verify_spiht_prefix.py --output scripts/verification_result.json
+\end{Verbatim}
+脚本默认从报告所在的项目目录读取实验数据。若将报告源码移至其他位置，可通过 \texttt{--project-root} 指定原项目路径，通过 \texttt{--output} 指定结果 JSON 路径。
+验证覆盖 24 幅图、三个分量及四个低码率档，共 288 次前缀比较；同时将 \texttt{kodim01} 的 1.50 bpp 分量码流分别截断至四个低档的实际位数后解码。
+本次复核的前缀不一致数为 0，四幅截断重建相对存档 PNG 的最大通道样本绝对差均为 0。脚本及随附的 \texttt{scripts/verification\_result.json} 保存了检查结果和复核环境。
+
+原始 240 组编解码记录没有随附完整的软硬件版本快照，因此无法从现有材料可靠还原原实验的 CPU、操作系统及全部依赖版本。本报告不把当前设备信息作为原实验环境，原耗时也未在本次排版修订中重新测量。
+本次码流复核使用 Windows 11、Python 3.12.4、NumPy 1.26.4、Pillow 10.3.0 和 PyWavelets 1.5.0；这些版本仅说明补充验证的运行条件。
+
+质量计算脚本调用 \texttt{structural\_similarity}，显式设置 \texttt{channel\_axis=2} 与 \texttt{data\_range=255}，其余参数采用所用 scikit-image 版本的默认值。原实验未记录该库版本，严格复算时应记录窗口、权重及协方差设置，并与已有指标核对；本次复核没有改变原始质量记录。
+
+
+
+\clearpage
+\section{Kodak24 逐幅指标记录}
+\label{sec:records}
+每张表对应一档目标码率，JPEG 和 SPIHT 通过图像编号配对。实际码率与计时沿用步骤三的定义。
+PSNR 的单位为 dB，编码和解码耗时的单位为 ms，SSIM 无量纲。
+\input{records}

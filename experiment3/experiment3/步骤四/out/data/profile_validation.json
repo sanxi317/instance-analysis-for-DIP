@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "sample_values_verified": 267,
+  "output_pngs": 2,
+  "output_svgs": 2,
+  "sampling": "Exact source pixel coordinates; no smoothing or alignment",
+  "blocking_boundary_jump_mean": {
+    "original": 1.4697142857142873,
+    "jpeg": 7.191857142857145,
+    "spiht": 0.5730000000000075
+  },
+  "all_local_html_links_exist": true
+}

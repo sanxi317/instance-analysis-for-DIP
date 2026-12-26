@@ -1,0 +1,42 @@
+{
+  "prefix_checks": 288,
+  "prefix_failures": [],
+  "truncated_reconstruction_checks": [
+    {
+      "image": "kodim01",
+      "target_bpp": 0.25,
+      "max_abs_pixel_difference": 0,
+      "differing_channel_samples": 0
+    },
+    {
+      "image": "kodim01",
+      "target_bpp": 0.5,
+      "max_abs_pixel_difference": 0,
+      "differing_channel_samples": 0
+    },
+    {
+      "image": "kodim01",
+      "target_bpp": 0.75,
+      "max_abs_pixel_difference": 0,
+      "differing_channel_samples": 0
+    },
+    {
+      "image": "kodim01",
+      "target_bpp": 1.0,
+      "max_abs_pixel_difference": 0,
+      "differing_channel_samples": 0
+    }
+  ],
+  "verification_environment": {
+    "python": "3.12.4",
+    "system": "Windows-11-10.0.26100-SP0",
+    "packages": {
+      "numpy": "1.26.4",
+      "Pillow": "10.3.0",
+      "PyWavelets": "1.5.0",
+      "scikit-image": "0.23.2",
+      "scipy": "1.13.1",
+      "matplotlib": "3.8.4"
+    }
+  }
+}

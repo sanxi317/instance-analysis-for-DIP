@@ -1,0 +1,155 @@
+\section{步骤一\quad 数据预处理}
+\label{sec:step1}
+
+实验采用 Kodak24 数据集的全部 24 张无损 PNG 图像，编号为
+\texttt{kodim01} 至 \texttt{kodim24}\cite{kodak24}。
+以宽$\times$高计，18 张为 $768\times512$，6 张为 $512\times768$，每张均有 $393\,216$ 个空间像素。
+这些图像覆盖建筑结构、织物、自然纹理和大面积平滑区域，可在相同尺寸下观察不同内容对编码失真的影响。
+指导书推荐 Set14 用于辅助调试。本项目的预实验使用 Kodak24 的 \texttt{kodim01}，正式统计覆盖全部 Kodak24 图像。
+
+\texttt{preprocess.py} 逐幅检查尺寸和通道数，并保存两份 8 位三通道数组。
+RGB 数组保留原图像素，作为两种编码的共同输入和最终评价真值。
+YCbCr 数组由 Pillow 转换并保存，供编码域检查。
+亮度和色度的近似变换为
+\begin{align*}
+ Y  &\simeq 0.299R+0.587G+0.114B,\\
+ C_b&\simeq 128-0.168736R-0.331264G+0.5B,\\
+ C_r&\simeq 128+0.5R-0.418688G-0.081312B.
+\end{align*}
+$Y$ 表示亮度，$C_b$ 和 $C_r$ 表示色差。预处理也记录图像尺寸及六个通道的像素均值。
+主实验从保存的 RGB 真值数组出发，JPEG 编码时在库内完成颜色转换，SPIHT 在编码脚本中显式执行转换。
+两种方法均以 RGB PNG 保存解码结果，避免写盘时再引入一次有损压缩。
+
+\section{步骤二\quad 编码、码率控制与解码}
+\label{sec:step2}
+
+两种方法分别在 $0.25$、$0.50$、$0.75$、$1.00$ 和 $1.50$ bpp 五档运行。
+令图像宽、高为 $W,H$，像素数为 $N=WH$，目标码率为 $r$，每图目标预算为 $rN$ 比特。
+JPEG 调整质量参数，搜索最接近该预算的完整 JPEG 文件。SPIHT 对三个分量设置位流上限，达到预算时停止输出。
+
+\subsection{方案 A\quad JPEG 分块 DCT 编码}
+
+实验使用 Pillow 生成基线 JPEG，采用 $4{:}2{:}0$ 色度子采样（\texttt{subsampling=2}）。
+各分量划分为互不重叠的 $8\times8$ 块，对 8 位样本减去 128 后作二维 DCT。
+以 $x(i,j)$ 表示移位后的块像素，则正交归一化 DCT 可写为\cite{wallace1992jpeg,ituT81}
+\begin{equation*}
+ F(u,v)=\frac{c_uc_v}{4}\sum_{i=0}^{7}\sum_{j=0}^{7}
+ x(i,j)\cos\frac{(2i+1)u\pi}{16}\cos\frac{(2j+1)v\pi}{16},
+ \qquad c_0=\frac{1}{\sqrt{2}},\quad c_k=1\ (k>0).
+\end{equation*}
+$F(0,0)$ 描述块的平均亮度偏移，其余系数描述不同频率方向的变化。
+令 $Q(u,v)$ 为正整数的量化步长，则量化与反量化分别为
+\begin{equation*}
+ K(u,v)=\operatorname{round}\!\left(\frac{F(u,v)}{Q(u,v)}\right),\qquad
+ \widehat F(u,v)=K(u,v)Q(u,v).
+\end{equation*}
+量化步长增大时，更多小幅系数变为零。量化后，直流系数作差分，交流系数按之字形顺序扫描并结合零游程表示，随后完成哈夫曼编码。
+解码端执行对应逆操作、反量化和逆 DCT，再重建色度分量并转换回 RGB。
+
+实验脚本对每幅图、每一档以 $rN/8$ 字节为目标，先在整数 \texttt{quality} 的 $1$--$95$ 范围内二分试编码。
+二分循环最多 20 次，试编码文件大小的相对误差小于 $2\%$ 时可提前退出该循环。
+随后在当前最佳参数的 $\pm3$ 范围内复核，保存尺寸偏差最小的候选文件并完整解码。
+\texttt{quality} 会改变亮度、色度的量化表。以 \texttt{kodim01} 保存文件中读取的亮度表为例，
+\texttt{quality} 为 4 时，表的第一行是 $(200,138,125,200,255,255,255,255)$，
+\texttt{quality} 为 63 时，该行为 $(12,8,7,12,18,30,38,45)$。
+同一档的最佳参数可随图像内容改变，所得实际码率也会在目标值附近离散变化。
+
+\subsection{方案 B\quad SPIHT 多级小波嵌入式编码}
+
+SPIHT（Set Partitioning in Hierarchical Trees）利用小波系数幅值的跨尺度相关性，通过空间方向树组织不同尺度的系数\cite{said1996spiht}。
+本实验采用纯 Python SPIHT，离散小波变换使用 PyWavelets 的双正交 \texttt{bior2.2} 小波，分解 4 层，边界按 \texttt{reflect} 模式延拓。
+每层二维小波分解得到一个低频近似子带和三个细节子带，下一级继续分解低频近似子带。
+浮点系数乘以量化尺度 $s=1.0$ 后向零截断为整数，记为 $q_i=\operatorname{trunc}(s w_i)$。
+
+对一组系数位置 $T$，在位平面 $n$ 上的显著性测试为
+\begin{equation*}
+ S_n(T)=\mathbf{1}\!\left(\max_{i\in T}|q_i|\ge 2^n\right).
+\end{equation*}
+编码从最高非零位平面开始，维护不显著像素表 LIP、不显著集合表 LIS 和显著像素表 LSP。
+排序过程先检查 LIP 的单个系数，再检查 LIS 中的后代集合，显著集合按树层次划分。
+系数首次显著时输出其符号，并移入 LSP。细化过程补写先前已显著系数在当前位平面的比特。
+阈值逐次减半，低位用于进一步修正幅值。解码端按照同一顺序恢复系数并作逆小波变换。
+编码过程中达到位数上限时终止，同一分量较短的前缀可用于较粗的重建。
+
+本实现先对 $C_b$ 和 $C_r$ 作 $2\times2$ 区域均值下采样，$Y$ 保持原分辨率。
+以 $M=\lfloor rN\rfloor$ 表示总预算，三个分量分别采用
+$\lfloor0.85M\rfloor$、$\lfloor0.075M\rfloor$、$\lfloor0.075M\rfloor$ 比特，固定比例便于在各图和各档间保持一致。
+三个分量分别编码和截断，逐分量取整后总比特数可能略低于总预算。
+解码后用双线性插值把色度恢复为原尺寸，随后对 YCbCr 样本分别舍入、裁剪至 $[0,255]$ 并转换为 RGB。
+码流按分量打包保存为 \texttt{.npz}，其中同时保存解码所需的图像尺寸、分解层数和小波设置等信息。
+
+\section{步骤三\quad 评价指标与记录整理}
+\label{sec:step3}
+
+\subsection{指标与计时口径}
+
+两种方法采用同一 RGB 真值与同尺寸重建图。$\mathrm{MSE}$ 在 $3WH$ 个通道样本上平均，峰值信噪比为
+\begin{equation*}
+ \mathrm{MSE}=\frac{1}{3WH}\sum_{x,y,c}\bigl(I(x,y,c)-\widehat I(x,y,c)\bigr)^2,
+ \qquad \mathrm{PSNR}=10\log_{10}\frac{255^2}{\mathrm{MSE}}\quad(\mathrm{dB}).
+\end{equation*}
+SSIM 衡量局部亮度、对比度和结构的相似性。对同一通道的参考窗口 $a$ 与重建窗口 $b$，其基本形式为\cite{wang2004ssim}
+\begin{equation*}
+ \operatorname{SSIM}(a,b)=
+ \frac{(2\mu_a\mu_b+C_1)(2\sigma_{ab}+C_2)}
+ { (\mu_a^2+\mu_b^2+C_1)(\sigma_a^2+\sigma_b^2+C_2)}.
+\end{equation*}
+$\mu$ 为局部均值，$\sigma^2$ 为局部方差，$\sigma_{ab}$ 为局部协方差，$C_1,C_2$ 为稳定常数。
+实验调用 scikit-image，设置 \texttt{data\_range=255}，SSIM 按 RGB 通道分别计算后取平均。
+
+实际码率为计入的比特数除以 $WH$，压缩比以原始 RGB 的 $24$ bpp 为基准，计算为 $24/\mathrm{bpp}$。
+JPEG 统计完整 \texttt{.jpg} 文件字节数乘 8，包含文件头及表信息。SPIHT 统计 $Y,C_b,C_r$ 三个分量的位流长度之和，
+未计入 \texttt{.npz} 容器及解码元数据。以 0.25 档为例，SPIHT 的平均位流码率为 0.24999 bpp，
+直接按同档三个 \texttt{.npz} 文件的总字节数计算则为 0.35377 bpp。
+因此后文的 RD 对照使用表~\ref{tab:rate-cost} 所示实验口径。封装方式会影响实际交付文件的码率。
+
+JPEG 在找到质量参数后连续执行三次内存编码和解码，各自取耗时中位数，该计时从确定质量参数后开始。
+SPIHT 记录一次编码和一次解码，分别计入色彩转换与下采样、上采样与转回 RGB。
+上述时间均不含保存码流和重建图的磁盘开销，反映本实验所采用的库与纯 Python 实现的运行代价。
+
+\subsection{逐幅统计与分档汇总}
+
+两种方法各生成 $24\times5=120$ 条逐幅记录。
+整理脚本读取已有的两份逐幅 CSV，补充压缩比，并按目标 bpp 对 24 张图等权统计均值与总体标准差。
+表~\ref{tab:rate-cost} 为码率、压缩比和耗时均值。表~\ref{tab:per-image-example} 节录一幅图在三档下的记录，完整数据见附录~\ref{sec:records}。
+在 $0.25$ 档，JPEG 逐幅实际码率范围为 $0.23643$--$0.26949$ bpp，SPIHT 各图为 $0.24999$ bpp。
+这一区别会影响低码率个例的解读。率失真曲线以实际码率均值为横坐标。
+
+\begin{table}[htbp]
+ \centering
+ \caption{分档码率、压缩比及编解码耗时（Kodak24 均值）}
+ \label{tab:rate-cost}
+ \small
+ \begin{tabular}{@{}r rrrr rrrr@{}}
+  \toprule
+   & \multicolumn{4}{c}{JPEG} & \multicolumn{4}{c}{SPIHT}\\
+  \cmidrule(lr){2-5}\cmidrule(lr){6-9}
+  目标 bpp & 实际 bpp & 压缩比 & 编码/ms & 解码/ms & 实际 bpp & 压缩比 & 编码/ms & 解码/ms\\
+  \midrule
+  0.25 & 0.25042 & 95.91 & 1.10 & 1.68 & 0.24999 & 96.00 & 3263.84 & 108.30\\
+  0.50 & 0.50029 & 47.98 & 1.19 & 1.87 & 0.49999 & 48.00 & 3968.46 & 212.07\\
+  0.75 & 0.74975 & 32.01 & 1.28 & 2.09 & 0.75000 & 32.00 & 4442.94 & 326.81\\
+  1.00 & 0.99884 & 24.03 & 1.36 & 2.22 & 1.00000 & 24.00 & 4818.89 & 458.97\\
+  1.50 & 1.49357 & 16.07 & 1.48 & 2.46 & 1.49999 & 16.00 & 5430.27 & 726.26\\
+  \bottomrule
+ \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+ \centering
+ \caption{\texttt{kodim01} 逐幅记录节选}
+ \label{tab:per-image-example}
+ \small
+ \begin{tabular}{@{}r l r r r r r r r@{}}
+  \toprule
+  目标 bpp & 方法 & 实际 bpp & 压缩比 & \texttt{quality} & PSNR/dB & SSIM & 编码/ms & 解码/ms\\
+  \midrule
+  0.25 & JPEG & 0.23889 & 100.46 & 4 & 21.017 & 0.51957 & 1.44 & 2.07\\
+  0.25 & SPIHT & 0.24999 & 96.00 & -- & 22.245 & 0.56676 & 2940.4 & 127.4\\
+  0.75 & JPEG & 0.75979 & 31.59 & 22 & 27.223 & 0.81623 & 1.28 & 2.29\\
+  0.75 & SPIHT & 0.75000 & 32.00 & -- & 26.375 & 0.77850 & 4066.0 & 374.6\\
+  1.50 & JPEG & 1.50920 & 15.90 & 63 & 30.906 & 0.91251 & 1.46 & 2.42\\
+  1.50 & SPIHT & 1.49999 & 16.00 & -- & 29.996 & 0.89075 & 5101.5 & 848.2\\
+  \bottomrule
+ \end{tabular}
+\end{table}

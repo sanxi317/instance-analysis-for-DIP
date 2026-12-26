@@ -1,0 +1,136 @@
+% 数字图像处理课程实验报告。请在本文件所在目录用 XeLaTeX 编译。
+\documentclass[UTF8,a4paper,zihao=5,fontset=fandol,twoside]{ctexart}
+\usepackage[asymmetric,left=18.4mm,right=19.6mm,top=38.8mm,bottom=23.2mm,headheight=16pt,headsep=23.4pt]{geometry}
+\usepackage{graphicx,amsmath,amssymb,booktabs,tabularx,array}
+\usepackage{caption,fancyhdr,float,fvextra,needspace,placeins}
+\usepackage[hidelinks,unicode]{hyperref}
+
+\setmonofont{DejaVu Sans Mono}
+\setCJKfamilyfont{reportcode}{FandolFang-Regular.otf}
+\captionsetup{font=normalsize,labelfont=bf,labelsep=quad,skip=6pt}
+\captionsetup[figure]{name=Fig.}
+\captionsetup[table]{name=Table}
+\ctexset{section={format=\large\heiti\bfseries},subsection={format=\normalsize\songti\bfseries}}
+\setlength{\parindent}{2em}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\textfloatsep}{12pt plus 3pt minus 2pt}
+\setlength{\intextsep}{11pt plus 3pt minus 2pt}
+\setcounter{topnumber}{4}
+\renewcommand{\topfraction}{.86}
+\renewcommand{\textfraction}{.1}
+\renewcommand{\floatpagefraction}{.71}
+\raggedbottom
+\linespread{1.409}
+
+\newcommand{\ReportTitle}{JPEG 与 SPIHT 图像编码的率失真对照实验}
+\newcommand{\ReportMonth}{2026 年 12 月}
+\newcommand{\ReportAuthors}{第十五组 }
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE]{\zihao{-5}\hspace*{4.3mm}\thepage}
+\fancyhead[CE]{\zihao{-5}\hspace*{3.6mm}数字图像处理}
+\fancyhead[RE]{\zihao{-5}\ReportMonth\hspace*{3.1mm}}
+\fancyhead[LO]{\zihao{-5}\hbox to \headwidth{%
+  \hspace*{3.25mm}\ReportAuthors\hfil\ReportTitle\hfil\thepage\hspace*{3.25mm}}}
+\renewcommand{\headrulewidth}{0.5pt}
+\hypersetup{pdftitle={\ReportTitle},pdfauthor={\ReportAuthors},pdfsubject={数字图像处理课程案例三}}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\renewcommand{\refname}{参考文献}
+
+\begin{document}
+\thispagestyle{empty}
+\noindent{\zihao{-5}\ReportAuthors\hfill DIP \& \ReportTitle\hfill \ReportMonth}\par
+\noindent\rule[0.25\baselineskip]{\textwidth}{1pt}
+\begin{center}
+\vspace{9mm}
+{\zihao{2}\heiti \ReportTitle\par}
+\vspace{3mm}
+{\zihao{4}\fangsong 李定一\quad 苏威贤\quad 王妍\quad 李建辉\par}
+\vspace{2mm}
+\end{center}
+
+\begingroup
+\zihao{5}
+\setlength{\baselineskip}{16pt}
+\noindent{\heiti 摘\quad 要}\quad
+在 Kodak24 的 24 张无损彩色图像上，对比 JPEG 分块离散余弦变换编码与 SPIHT 分层树集合划分小波编码。
+目标码率设为 0.25、0.50、0.75、1.00 和 1.50 bpp，共获得 240 组编解码记录。
+在 0.25 bpp 档，两者的平均 PSNR 分别为 25.36 和 25.38 dB，SPIHT 的平均 SSIM 高 0.0287。
+在 0.50--1.50 bpp 档，所测 JPEG 实现的平均 PSNR 高 0.65--0.83 dB，平均 SSIM 也更高。
+亮度差分的相位统计显示，在最低码率档，JPEG 的 8 像素块边界具有明显的误差峰值。
+按原图梯度能量分组后，复杂度较高的图像整体更难重建，JPEG 的相对 PSNR 优势随复杂度提高而减小。
+JPEG 按完整文件核算实际码率，SPIHT 按有效载荷核算。结果用于比较本实验配置下各目标码率档的质量与失真形态。\par
+\vspace{5mm}
+\noindent{\heiti 关键词}\quad 图像编码，JPEG，SPIHT，率失真，块效应，结构相似性\par
+\vspace{7mm}
+
+\begin{center}
+	{\fontsize{15pt}{16pt}\selectfont\bfseries
+		Rate--Distortion Comparison of JPEG and SPIHT Image Coding\par}
+		
+	\vspace{2mm}
+	
+	{\fontsize{12pt}{16pt}\selectfont
+		Dingyi Li\quad Weixian Su\quad Yan Wang\quad Jianhui Li\par}
+\end{center}
+
+
+\setlength{\baselineskip}{18pt}
+\noindent\textbf{Abstract}\quad
+We compare block discrete cosine transform coding in JPEG with wavelet coding based on set partitioning in hierarchical trees (SPIHT).
+The Kodak24 dataset and five target rates from 0.25 to 1.50 bits per pixel yield 240 codec records.
+At the 0.25 bpp target, JPEG and SPIHT reach mean PSNR values of 25.36 and 25.38 dB, respectively, and SPIHT has a 0.0287 advantage in mean SSIM.
+At target rates from 0.50 to 1.50 bpp, the tested JPEG implementation leads by 0.65--0.83 dB in mean PSNR and also achieves higher mean SSIM.
+An analysis of luminance differences shows a distinct error peak at JPEG's eight-pixel block boundaries at the lowest target rate.
+Images with higher gradient energy show lower reconstruction quality and weaker relative JPEG performance in PSNR.
+The rate calculation uses complete JPEG files and the effective SPIHT payload.
+The findings describe reconstruction quality and artifacts under the tested settings.\par
+\vspace{5mm}
+\noindent\textbf{Keywords}\quad image coding, JPEG, SPIHT, rate--distortion, blocking artifacts, structural similarity\par
+\endgroup
+
+\clearpage
+\section{引言}
+\label{sec:intro}
+有损图像编码利用像素之间的冗余，在给定的比特预算内保留对重建最重要的信息。
+降低码率时，细节和色彩信息的取舍会影响失真的空间分布。
+JPEG 基线顺序编码在固定图像块内进行余弦变换，对系数进行量化和熵编码~\cite{ituT81,wallace1992jpeg}。
+SPIHT 利用小波系数的跨尺度相关性对集合进行划分，从高到低编码位平面~\cite{said1996spiht}。两条编码路径在有限比特预算下呈现出不同的误差形态。
+
+本实验按课程案例~\cite{case3}的五个步骤开展，以 Kodak24~\cite{kodak24} 的无损原图为参考。
+先完成预处理、目标码率遍历和逐图统计，再观察低码率下的块效应、边缘失真与纹理丢失。
+最后用亮度差分检验误差是否与 JPEG 的 8 像素网格对齐，并用原图的梯度能量分析图像内容对两种实现相对表现的影响。
+
+\input{steps-1-3}
+\FloatBarrier
+\input{step-4}
+\FloatBarrier
+\input{step-5}
+\FloatBarrier
+\input{discussion}
+
+\begin{thebibliography}{9}
+\bibitem{ituT81}
+ITU-T. Digital compression and coding of continuous-tone still images: Requirements and guidelines [S].
+Recommendation T.81, 1992. \url{https://www.itu.int/rec/T-REC-T.81-199209-I/en}.
+\bibitem{wallace1992jpeg}
+Wallace G K. The JPEG still picture compression standard [J].
+IEEE Transactions on Consumer Electronics, 1992, 38(1): xviii--xxxiv.
+\href{https://doi.org/10.1109/30.125072}{DOI 10.1109/30.125072}.
+\bibitem{said1996spiht}
+Said A, Pearlman W A. A new, fast, and efficient image codec based on set partitioning in hierarchical trees [J].
+IEEE Transactions on Circuits and Systems for Video Technology, 1996, 6(3): 243--250.
+\href{https://doi.org/10.1109/76.499834}{DOI 10.1109/76.499834}.
+\bibitem{case3}
+数字图像处理课程. 案例三，图像编码 [Z]. 课程实验指导书, 2026.
+\bibitem{kodak24}
+Kodak Lossless True Color Image Suite [DB/OL]. \url{https://r0k.us/graphics/kodak/}.
+\bibitem{wang2004ssim}
+Wang Z, Bovik A C, Sheikh H R, et al. Image quality assessment: From error visibility to structural similarity [J].
+IEEE Transactions on Image Processing, 2004, 13(4): 600--612.
+\href{https://doi.org/10.1109/TIP.2003.819861}{DOI 10.1109/TIP.2003.819861}.
+\end{thebibliography}
+
+\input{appendices}
+\end{document}

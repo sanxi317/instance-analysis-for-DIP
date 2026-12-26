@@ -1,0 +1,85 @@
+\section{步骤五\quad 失真机理与适用场景}
+\label{sec:step5}
+
+局部重建对比表明，低码率 JPEG 容易在平滑区域形成块状不连续，SPIHT 的损失更多表现为局部纹理变淡和边缘模糊。为检验局部现象是否具有代表性，本节用 Kodak24 的原图、重建图及步骤三指标作两项补充分析。第一项考察误差是否集中在 JPEG 的固定块边界，第二项考察图像复杂度与两种方法的重建质量及相对表现有何关系。
+
+\subsection{固定块边界的额外差分误差}
+
+以 \(Y=0.299R+0.587G+0.114B\) 表示原图亮度，\(\widehat Y\) 表示重建图亮度，均采用 0--255 灰度级。对水平方向和垂直方向的相邻像素对，分别计算一阶差分的误差
+\begin{equation}
+  E_d=\left|D_d\widehat Y-D_dY\right|,
+  \qquad d\in\{x,y\},
+  \label{eq:step5-edge-error}
+\end{equation}
+其中 \(D_d\) 沿方向 \(d\) 用后一像素减去前一像素。原图的真实亮度阶跃经差分相减得到校正。对两个方向分别以后一个像素的列或行坐标对 8 取模，所得相位 \(p=0\) 即跨越 \(8\times8\) 网格边界。图内按像素对合并两个方向，分别计算跨块边界均值 \(E_0\) 与其余像素对均值 \(E_{\mathrm{in}}\)，定义额外块边界误差 \(B=E_0-E_{\mathrm{in}}\)。对每幅图、每档分别计算 \(B\)，然后对 24 幅图等权取均值。比较同图、同档的 \(B_{\mathrm{JPEG}}-B_{\mathrm{SPIHT}}\) 可减少图像内容差异的干扰。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.86\textwidth]{assets/step5_blocking_phase.png}
+  \caption{0.25 和 1.50 bpp 两档的亮度差分误差随像素对相位的变化。相位 0 对应 \(8\times8\) 网格边界，曲线为 Kodak24 逐图等权均值。}
+  \label{fig:step5-blocking-phase}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Kodak24 额外块边界误差及逐图配对统计}
+  \label{tab:step5-blocking}
+  \begin{tabular}{rrrrr}
+    \toprule
+    目标码率（bpp） & JPEG 均值 & SPIHT 均值 & 平均配对差 & JPEG 较高的图数 \\
+    \midrule
+    0.25 &  3.908 & -0.228 &  4.137 & 24/24 \\
+    0.50 &  1.222 & -0.117 &  1.339 & 24/24 \\
+    0.75 &  0.303 & -0.059 &  0.362 & 22/24 \\
+    1.00 & -0.119 & -0.033 & -0.087 &  4/24 \\
+    1.50 & -0.457 & -0.010 & -0.447 &  0/24 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+在 0.25 bpp 档，JPEG 的跨边界差分误差均值为 11.36 灰度级，非边界处为 7.45，显示相位 0 有明显峰值（图~\ref{fig:step5-blocking-phase}）。SPIHT 同档的两项均值分别为 6.95 和 7.18。在 0.25 与 0.50 bpp 两档，24 幅图的 JPEG 额外边界误差均高于配对的 SPIHT 重建图，随码率增加这种现象逐步减弱（表~\ref{tab:step5-blocking}）。这与 JPEG 的分块 DCT 机理相符。低码率的强量化使许多 AC 系数归零，块内变化趋平，各块 DC 重建偏差又可在边界直接表现为亮度阶跃。1.50 bpp 的相位 0 正峰消失。此时负的 \(B\) 表示测得的边界差分误差小于块内误差，仍需结合图像观察评价其余伪影。全图小波变换没有固定的 \(8\times8\) 块界，位平面精化不足时，损失可表现为高频纹理衰减，以及强边缘邻域的过冲或欠冲。
+
+\subsection{原图复杂度与重建质量}
+
+将原图亮度归一化至 \([0,1]\)，用反射边界上的 \(3\times3\) Sobel 核计算水平、垂直梯度 \(G_x,G_y\)，两个响应均除以 8。用平均梯度能量度量图像亮度细节，
+\begin{equation}
+  C=\frac{1}{HW}\sum_{i=1}^{H}\sum_{j=1}^{W}
+      \left[G_x(i,j)^2+G_y(i,j)^2\right].
+  \label{eq:step5-gradient-energy}
+\end{equation}
+将 Kodak24 按 \(C\) 升序分为低、中、高三组，每组 8 幅图，同一分组用于全部编码方式和码率档。每档对同一原图计算质量差 \(\Delta Q=Q_{\mathrm{JPEG}}-Q_{\mathrm{SPIHT}}\)，并在该档的 24 对结果中分别计算 \(C\) 与 \(\Delta\mathrm{PSNR}\)、\(\Delta\mathrm{SSIM}\) 的 Spearman 秩相关系数。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.91\textwidth]{assets/step5_complexity_psnr_groups.png}
+  \caption{按亮度梯度能量分组的率失真曲线。每组 8 幅图，横轴为该算法在该组的平均实际 bpp。}
+  \label{fig:step5-complexity}
+\end{figure}
+
+五档码率下，两种编码的组均值均呈现低复杂度组最高、高复杂度组最低的顺序，PSNR 和 SSIM 的结论一致。以 0.25 bpp 档为例，低复杂度组的 JPEG 和 SPIHT 平均 PSNR 分别为 28.13 和 27.51 dB，平均 SSIM 分别为 0.7505 和 0.7813。高复杂度组的相应均值为 22.03、22.63 dB 和 0.5831、0.6076。平滑区域的能量通常集中在较少的低频或粗尺度系数中，复杂纹理则需要把有限比特分配给更多细节系数，因而更容易随压缩而丢失（图~\ref{fig:step5-complexity}）。
+
+\begin{table}[htbp]
+  \centering
+  \caption{原图梯度能量与编码质量差的 Spearman 秩相关（每档 \(n=24\)）}
+  \label{tab:step5-correlation}
+  \begin{tabular}{rrr}
+    \toprule
+    目标码率（bpp） & \(\rho(C,\Delta\mathrm{PSNR})\) & \(\rho(C,\Delta\mathrm{SSIM})\) \\
+    \midrule
+    0.25 & -0.736 & -0.001 \\
+    0.50 & -0.598 & +0.646 \\
+    0.75 & -0.410 & +0.767 \\
+    1.00 & -0.606 & +0.725 \\
+    1.50 & -0.604 & +0.732 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+表~\ref{tab:step5-correlation} 显示，梯度能量与 \(\Delta\mathrm{PSNR}\) 在五档均呈负相关。0.25 bpp 档中，平均 PSNR 从低复杂度组的 JPEG 领先约 0.62 dB，转为高复杂度组的 SPIHT 领先约 0.60 dB。梯度能量与 \(\Delta\mathrm{SSIM}\) 在 0.25 bpp 档的相关系数接近 0，在 0.50--1.50 bpp 档呈正相关。例如在 0.75 bpp 档，JPEG 的 SSIM 优势从低复杂度组的 0.0064 增至高复杂度组的 0.0382。两项质量指标的趋势不同，反映了像素误差和局部亮度、对比度及结构的评价侧重点。上述相关性用于描述 Kodak24 样本内的趋势。梯度能量也会响应强轮廓，加之各图实际码率略有偏差，因此仅凭这些数据无法确定引起质量差异的具体因素。
+
+\subsection{实现效率与应用取舍}
+
+五档中，JPEG 每档的平均编码耗时为 1.10--1.48 ms，平均解码耗时为 1.68--2.46 ms。SPIHT 的对应范围为 3.26--5.43 s 和 0.108--0.726 s。JPEG 调用成熟的底层编解码库，以固定 \texttt{quality} 重复三次取耗时中位数，再汇总逐图结果，质量参数搜索发生在计时之前。SPIHT 用 Python 处理集合划分与位流，并把各自的色彩处理纳入编解码计时。这些数据反映本次实现及测量流程的效率差异。
+
+面向日常图像存储和网页分发，JPEG 具有广泛的解码支持，本实验在 0.50--1.50 bpp 档也取得了更高的平均 PSNR 和 SSIM。带宽受限且需要先预览再细化时，SPIHT 的位平面码流可按收到的前缀更新重建图像，本实验在 0.25 bpp 档测得更高的平均 SSIM 和更低的固定网格边界误差。实验按目标码率独立运行，分通道截断的复核见思考题。SPIHT 采用固定小波、分解层数和通道比特比例，本节结论适用于所测配置。JPEG 码率计入文件开销，SPIHT 码率统计三路有效载荷，完整文件的同开销比较仍需统一封装口径。
+\FloatBarrier

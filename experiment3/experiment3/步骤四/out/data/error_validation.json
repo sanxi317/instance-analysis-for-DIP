@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "error_figures": 12,
+  "reconstructions_psnr_checked": 24,
+  "error_stats_rows": 24,
+  "arithmetic_checks": [
+    "zero error",
+    "uint8 extreme subtraction yields 255"
+  ],
+  "shared_color_range": [
+    0,
+    64
+  ],
+  "upper_tick": ">=64",
+  "links": "all local references exist"
+}

@@ -1,0 +1,166 @@
+{
+  "dataset": "Kodak24",
+  "n_images": 24,
+  "rates": [
+    0.25,
+    0.5,
+    0.75,
+    1.0,
+    1.5
+  ],
+  "display_rates": [
+    0.25,
+    0.5,
+    1.5
+  ],
+  "source_records_per_codec": 120,
+  "displayed_reconstructions_metric_checked": 24,
+  "local_metric_rows": 48,
+  "roi_coordinates": "zero-based [x0,y0,x1,y1), end exclusive",
+  "cases": [
+    {
+      "image": "kodim01",
+      "title": "建筑：窗框与砖墙",
+      "focus": "观察直线边缘、8×8 块边界和砖墙细节。",
+      "observation": "0.25 bpp 下，JPEG 窗框和砖墙出现明显矩形色块与细节断裂；SPIHT 的轮廓较连续，但墙面细纹也有平滑损失。切到较高码率，可检查两者细节恢复程度。",
+      "regions": [
+        [
+          "窗框与百叶窗",
+          [
+            32,
+            40,
+            192,
+            168
+          ]
+        ],
+        [
+          "砖缝与墙面纹理",
+          [
+            275,
+            220,
+            435,
+            348
+          ]
+        ]
+      ]
+    },
+    {
+      "image": "kodim13",
+      "title": "密集纹理：树林与水面",
+      "focus": "观察树叶、水纹等高频信息的丢失与平滑。",
+      "observation": "低码率时，两者都无法保留原图密集细纹：JPEG 的树木被分割成色块，SPIHT 更平滑。注意 A 区的局部 PSNR 与 SSIM 排序可以不同，说明单一指标不能完整描述观感。",
+      "regions": [
+        [
+          "树林细节",
+          [
+            30,
+            30,
+            190,
+            158
+          ]
+        ],
+        [
+          "水流与碎石",
+          [
+            300,
+            300,
+            460,
+            428
+          ]
+        ]
+      ]
+    },
+    {
+      "image": "kodim10",
+      "title": "帆面：文字与平缓色块",
+      "focus": "观察数字轮廓、帆面渐变和细线附近的失真。",
+      "observation": "0.25 bpp 下，JPEG 的数字周围和帆面出现色块、轮廓破碎；SPIHT 的帆面较连续，但数字边缘和细线仍有模糊。可同时查看 A 区文字与 B 区平缓色块的差异。",
+      "regions": [
+        [
+          "数字与高对比边缘",
+          [
+            150,
+            50,
+            310,
+            178
+          ]
+        ],
+        [
+          "帆面与细线",
+          [
+            300,
+            310,
+            460,
+            438
+          ]
+        ]
+      ]
+    },
+    {
+      "image": "kodim23",
+      "title": "鹦鹉：羽毛与虚化背景",
+      "focus": "对照羽毛边缘和低纹理背景，观察两种内容的保真差异。",
+      "observation": "该图在 0.25 bpp 下呈现指标分歧：JPEG 全图 PSNR 较高，SPIHT 全图 SSIM 较高。B 区中 JPEG 的块状渐变更明显，SPIHT 过渡更连续；A 区则可以检查眼部纹理和羽毛的平滑损失。",
+      "regions": [
+        [
+          "眼部与羽毛细节",
+          [
+            430,
+            130,
+            590,
+            258
+          ]
+        ],
+        [
+          "虚化背景与渐变",
+          [
+            50,
+            20,
+            210,
+            148
+          ]
+        ]
+      ]
+    }
+  ],
+  "comparison_files": [
+    "kodim01_bpp_0.25.png",
+    "kodim01_bpp_0.50.png",
+    "kodim01_bpp_1.50.png",
+    "kodim13_bpp_0.25.png",
+    "kodim13_bpp_0.50.png",
+    "kodim13_bpp_1.50.png",
+    "kodim10_bpp_0.25.png",
+    "kodim10_bpp_0.50.png",
+    "kodim10_bpp_1.50.png",
+    "kodim23_bpp_0.25.png",
+    "kodim23_bpp_0.50.png",
+    "kodim23_bpp_1.50.png"
+  ],
+  "validation": "All displayed full-image PSNR/SSIM agree with recorded rounding; expected 240 source records and all reconstruction paths checked.",
+  "spiht_rate_basis": "effective bitstream bits, excluding container and metadata",
+  "error_files": [
+    "kodim01_bpp_0.25_error.png",
+    "kodim01_bpp_0.50_error.png",
+    "kodim01_bpp_1.50_error.png",
+    "kodim13_bpp_0.25_error.png",
+    "kodim13_bpp_0.50_error.png",
+    "kodim13_bpp_1.50_error.png",
+    "kodim10_bpp_0.25_error.png",
+    "kodim10_bpp_0.50_error.png",
+    "kodim10_bpp_1.50_error.png",
+    "kodim23_bpp_0.25_error.png",
+    "kodim23_bpp_0.50_error.png",
+    "kodim23_bpp_1.50_error.png"
+  ],
+  "error_definition": "mean(abs(reference_RGB - reconstructed_RGB), axis=channels), float32 subtraction",
+  "error_shared_color_range": [
+    0,
+    64.0
+  ],
+  "error_above_limit": "saturated; colorbar top explicitly marked >=64",
+  "profile_files": [
+    "blocking_profile.png",
+    "ringing_profile.png"
+  ]
+}
