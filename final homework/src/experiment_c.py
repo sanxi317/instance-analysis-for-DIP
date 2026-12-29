@@ -105,7 +105,7 @@ def save_result(path,rows):
 def main():
     PROJECT_DIR=Path(__file__).resolve().parent.parent
     DATASET_DIR=PROJECT_DIR/"dataset"
-    OUTPUT_DIR=PROJECT_DIR/"results"/"experiment_c"
+    OUTPUT_DIR=PROJECT_DIR/"results"/"improved"
     OUTPUT_DIR.mkdir(parents=True,exist_ok=True)
 
     grid=run_grid_search(DATASET_DIR)

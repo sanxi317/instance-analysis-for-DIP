@@ -278,7 +278,7 @@ def load_results(results):
 
 def main():
     project=Path(__file__).resolve().parent.parent
-    results=project/"results"/"experiment_c"
+    results=project/"results"/"improved"
     parser=argparse.ArgumentParser(description="绘制任务 C 的参数曲线、跨年对比和误差图")
     parser.add_argument("--output",type=Path,default=results/"figures",help="输出目录")
     parser.add_argument("--charts-only",action="store_true",help="只生成三张统计图")
