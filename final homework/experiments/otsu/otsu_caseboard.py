@@ -4,11 +4,11 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
 from PIL import Image
 
-from dataset import load_pair, read_pairs
-from otsu import otsu
+from src.common.dataset import load_pair, read_pairs
+from src.otsu.otsu import otsu
 
 
-PROJECT_DIR = Path(__file__).resolve().parent.parent
+PROJECT_DIR = Path(__file__).resolve().parents[2]
 DATASET_DIR = PROJECT_DIR / "dataset"
 OUTPUT_DIR = PROJECT_DIR / "results" / "otsu_cases"
 

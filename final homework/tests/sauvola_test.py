@@ -1,5 +1,5 @@
 import numpy as np
-from sauvola import sauvola_base, sauvola_fast, sauvola
+from src.sauvola.sauvola import sauvola_base, sauvola_fast, sauvola
 
 # 基础测试
 test = np.array(

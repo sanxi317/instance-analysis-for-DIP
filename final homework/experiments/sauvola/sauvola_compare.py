@@ -1,11 +1,11 @@
-from dataset import load_pair, read_pairs
-from sauvola import sauvola_base, sauvola_fast, sauvola
+from src.common.dataset import load_pair, read_pairs
+from src.sauvola.sauvola import sauvola_base, sauvola_fast, sauvola
 from pathlib import Path
 from PIL import Image
 import numpy as np
 import time
 
-PROJECT_DIR = Path(__file__).resolve().parent.parent
+PROJECT_DIR = Path(__file__).resolve().parents[2]
 DATASET_DIR = PROJECT_DIR / "dataset"
 OUTPUT_DIR = PROJECT_DIR / "results" / "sauvola"
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)

@@ -2,10 +2,10 @@ from pathlib import Path
 
 from PIL import Image
 
-from dataset import read_pairs
+from src.common.dataset import read_pairs
 
 def main():
-    root = Path(__file__).resolve().parent.parent
+    root = Path(__file__).resolve().parents[2]
     dataset_dir = root / "dataset"
     output_dir = root / "results" / "grayscale"
     rows = read_pairs(dataset_dir)

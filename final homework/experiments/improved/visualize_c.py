@@ -196,12 +196,12 @@ def plot_case(year,sample,name,box,gray,gt,masks,detail,out):
 
 def generate_cases(project,settings,detail,out):
 
-    from dataset import load_pair,read_pairs
-    from improved import improved
-    from metrics import confusion_matrix,evaluate
-    from otsu import otsu
-    from postprocess import postprocess
-    from sauvola import sauvola
+    from src.common.dataset import load_pair,read_pairs
+    from src.improved.improved import improved
+    from src.common.metrics import confusion_matrix,evaluate
+    from src.otsu.otsu import otsu
+    from src.common.postprocess import postprocess
+    from src.sauvola.sauvola import sauvola
 
     folder=project/"dataset"
     pairs={(int(r["year"]),int(r["id"])):r for r in read_pairs(folder)}
@@ -238,7 +238,7 @@ def load_results(results):
 
     for name in ("settings.json","grid_summary.csv","summary.csv","per_image.csv"):
         if not (results/name).is_file():
-            raise FileNotFoundError(f"缺少 {results/name}，请先运行 src/experiment_c.py")
+            raise FileNotFoundError(f"缺少 {results/name}，请先运行 python -m experiments.improved.experiment_c")
     settings=json.loads((results/"settings.json").read_text(encoding="utf-8-sig"))
     grid=read_csv(results/"grid_summary.csv")
     if not grid or sorted(int(r["kernel_size"]) for r in grid)!=sorted(settings["kernel_sizes"]):
@@ -277,7 +277,7 @@ def load_results(results):
     return settings,grid,summary,detail
 
 def main():
-    project=Path(__file__).resolve().parent.parent
+    project=Path(__file__).resolve().parents[2]
     results=project/"results"/"improved"
     parser=argparse.ArgumentParser(description="绘制任务 C 的参数曲线、跨年对比和误差图")
     parser.add_argument("--output",type=Path,default=results/"figures",help="输出目录")

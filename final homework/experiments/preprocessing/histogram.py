@@ -4,7 +4,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 
-from dataset import load_pair, read_pairs
+from src.common.dataset import load_pair, read_pairs
 
 def plot_histogram(dataset_dir, row, output_dir):
     gray, gt = load_pair(dataset_dir, row, foreground_value=0)
@@ -45,7 +45,7 @@ def main():
     parser.add_argument("--id")
     args = parser.parse_args()
 
-    project_dir = Path(__file__).resolve().parent.parent
+    project_dir = Path(__file__).resolve().parents[2]
     dataset_dir = project_dir / "dataset"
     output_dir = project_dir / "results" / "histograms"
 

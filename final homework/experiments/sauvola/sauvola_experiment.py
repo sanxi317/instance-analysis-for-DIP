@@ -1,11 +1,11 @@
-from metrics import evaluate
-from dataset import load_pair, read_pairs
-from sauvola import sauvola
+from src.common.metrics import evaluate
+from src.common.dataset import load_pair, read_pairs
+from src.sauvola.sauvola import sauvola
 from pathlib import Path
 import csv
 import pandas as pd
 
-PROJECT_DIR = Path(__file__).resolve().parent.parent
+PROJECT_DIR = Path(__file__).resolve().parents[2]
 DATASET_DIR = PROJECT_DIR / "dataset"
 OUTPUT_DIR = PROJECT_DIR / "results" / "sauvola"
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)

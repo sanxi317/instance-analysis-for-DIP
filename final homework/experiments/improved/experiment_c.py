@@ -9,7 +9,7 @@ POST={"min_area":3,"close_size":3}
 METRICS=("f_measure","psnr","drd")
 
 def get_pairs(dataset_dir,year):
-    from dataset import read_pairs
+    from src.common.dataset import read_pairs
     rows=read_pairs(dataset_dir,year=year)
     if len(rows)!=20 or len({row["id"] for row in rows})!=20:
         raise ValueError(f"{year}年应有20条编号互不重复的记录,请检查")
@@ -21,8 +21,8 @@ def get_pairs(dataset_dir,year):
     return rows
 
 def score(row,method,mask,gt,kernel_size=None,threshold=None):
-    from metrics import confusion_matrix,evaluate
-    from postprocess import postprocess
+    from src.common.metrics import confusion_matrix,evaluate
+    from src.common.postprocess import postprocess
     prediction=postprocess(mask,**POST)
     tp,fp,tn,fn=confusion_matrix(prediction,gt)
     return{
@@ -38,9 +38,9 @@ def average_scores(records):
     return {key:mean(float(row[key]) for row in records) for key in METRICS}
 
 def run_grid_search(dataset_dir):
-    from dataset import load_pair
-    from improved import improved
-    from otsu import otsu
+    from src.common.dataset import load_pair
+    from src.improved.improved import improved
+    from src.otsu.otsu import otsu
 
     grid=[]
     for row in get_pairs(dataset_dir,2017):
@@ -64,10 +64,10 @@ def select_best_kernel(grid):
     return best["kernel_size"],summary
 
 def run_comparison(dataset_dir,year,best_size):
-    from dataset import load_pair
-    from improved import improved
-    from otsu import otsu
-    from sauvola import sauvola
+    from src.common.dataset import load_pair
+    from src.improved.improved import improved
+    from src.otsu.otsu import otsu
+    from src.sauvola.sauvola import sauvola
 
     records=[]
     for row in get_pairs(dataset_dir,year):
@@ -103,7 +103,7 @@ def save_result(path,rows):
         writer.writerows(rows)
 
 def main():
-    PROJECT_DIR=Path(__file__).resolve().parent.parent
+    PROJECT_DIR=Path(__file__).resolve().parents[2]
     DATASET_DIR=PROJECT_DIR/"dataset"
     OUTPUT_DIR=PROJECT_DIR/"results"/"improved"
     OUTPUT_DIR.mkdir(parents=True,exist_ok=True)
