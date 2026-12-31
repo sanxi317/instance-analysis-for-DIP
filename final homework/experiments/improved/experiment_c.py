@@ -72,6 +72,7 @@ def run_comparison(dataset_dir,year,best_size):
     from improved import improved
     from otsu import otsu
     from sauvola import sauvola
+    from improved_sauvola import improved_sauvola
 
     records=[]
     for row in get_pairs(dataset_dir, year):
@@ -84,12 +85,15 @@ def run_comparison(dataset_dir,year,best_size):
 
         mask, _, _, threshold = improved(gray, otsu, kernel_size = best_size)
         records.append(score(row, "improved", mask, gt, best_size, threshold))
+
+        _, improved_mask = improved_sauvola(gray, best_size, **SAUVOLA)
+        records.append(score(row, "improved_sauvola", improved_mask, gt, best_size))
     return records
 
 def summarize(records):
     result=[]
     for year,track in [(2017, "all"), (2019, "all"), (2019, "A"), (2019, "B")]:
-        for method in ("otsu", "sauvola", "improved"):
+        for method in ("otsu", "sauvola", "improved", "improved_sauvola"):
             group=[
                 row for row in records
                 if row["year"] == year and row["method"] == method and (track =="all" or row["track"]==track)
@@ -108,7 +112,7 @@ def save_result(path,rows):
 def main():
     PROJECT_DIR=Path(__file__).resolve().parent.parent
     DATASET_DIR=PROJECT_DIR/"dataset"
-    OUTPUT_DIR=PROJECT_DIR/"results"/"improved"
+    OUTPUT_DIR=PROJECT_DIR/"results"/"improved_sauvola"
     OUTPUT_DIR.mkdir(parents=True,exist_ok=True)
 
     grid = run_grid_search(DATASET_DIR)
@@ -125,7 +129,8 @@ def main():
         "best_kernel_size":best_size,
         "selection":"maximum mean F-measure",
         "sauvola":SAUVOLA,
-        "postprocess":POST
+        "postprocess":POST,
+        "improved_sauvola":{"window_size":SAUVOLA["window_size"], "k":SAUVOLA["k"], "r":SAUVOLA["r"], "background_size":best_size}
     }
     with(OUTPUT_DIR/"settings.json").open("w",encoding="utf-8") as file:
         json.dump(settings, file, indent=4, ensure_ascii=False)
