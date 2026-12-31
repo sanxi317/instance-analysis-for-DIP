@@ -1,0 +1,29 @@
+{
+    "tuning_year": 2017,
+    "test_year": 2019,
+    "foreground_value": 0,
+    "kernel_sizes": [
+        15,
+        31,
+        51,
+        71,
+        101
+    ],
+    "best_kernel_size": 15,
+    "selection": "maximum mean F-measure",
+    "sauvola": {
+        "window_size": 51,
+        "k": 0.2,
+        "r": 128.0
+    },
+    "postprocess": {
+        "min_area": 3,
+        "close_size": 3
+    },
+    "improved_sauvola": {
+        "window_size": 51,
+        "k": 0.2,
+        "r": 128.0,
+        "background_size": 15
+    }
+}
