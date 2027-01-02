@@ -1,0 +1,241 @@
+{
+    "dataset": "DIBCO2017",
+    "total_images": 20,
+    "total_pixels": 32550045,
+    "random_forest": {
+        "n_estimators": 50,
+        "max_depth": 12,
+        "min_samples_split": 20,
+        "min_samples_leaf": 5,
+        "max_features": "sqrt",
+        "criterion": "gini",
+        "bootstrap": true,
+        "random_state": 42,
+        "n_jobs": -1
+    },
+    "sampling": {
+        "method": "fixed_stratified",
+        "foreground_samples": 19900,
+        "background_samples": 79600,
+        "samples_per_image": 99500,
+        "foreground_ratio": 0.2,
+        "replace": false,
+        "random_seed": 42
+    },
+    "feature_parameters": {
+        "windows": [
+            5,
+            15,
+            31
+        ],
+        "deltas": [
+            5,
+            15
+        ],
+        "gabor_angles": [
+            0,
+            45,
+            90,
+            135
+        ],
+        "gabor_wavelengths": [
+            4,
+            8,
+            12
+        ],
+        "gabor_gamma": 0.5,
+        "gabor_sigma_ratio": 0.56,
+        "gabor_energy_window": 5
+    },
+    "feature_dims": {
+        "statistics": 19,
+        "relative_darkness": 6,
+        "gradient": 10,
+        "gabor": 12,
+        "structure_tensor": 6
+    },
+    "experiments": {
+        "RF-1": [
+            "statistics"
+        ],
+        "RF-2": [
+            "statistics",
+            "relative_darkness"
+        ],
+        "RF-3": [
+            "statistics",
+            "relative_darkness",
+            "gradient"
+        ],
+        "RF-4": [
+            "statistics",
+            "relative_darkness",
+            "gradient",
+            "gabor"
+        ],
+        "RF-5": [
+            "statistics",
+            "relative_darkness",
+            "gradient",
+            "structure_tensor"
+        ],
+        "RF-6": [
+            "statistics",
+            "relative_darkness",
+            "gradient",
+            "gabor",
+            "structure_tensor"
+        ]
+    },
+    "cross_validation": {
+        "n_splits": 5,
+        "split_unit": "image",
+        "folds": [
+            {
+                "fold": 1,
+                "train_images": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    9,
+                    11,
+                    12,
+                    13,
+                    14,
+                    17,
+                    18,
+                    19,
+                    20
+                ],
+                "validation_images": [
+                    16,
+                    10,
+                    15,
+                    8
+                ]
+            },
+            {
+                "fold": 2,
+                "train_images": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    8,
+                    9,
+                    10,
+                    12,
+                    14,
+                    15,
+                    16,
+                    17,
+                    18,
+                    19
+                ],
+                "validation_images": [
+                    13,
+                    11,
+                    7,
+                    20
+                ]
+            },
+            {
+                "fold": 3,
+                "train_images": [
+                    2,
+                    3,
+                    5,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12,
+                    13,
+                    14,
+                    15,
+                    16,
+                    18,
+                    19,
+                    20
+                ],
+                "validation_images": [
+                    4,
+                    1,
+                    17,
+                    6
+                ]
+            },
+            {
+                "fold": 4,
+                "train_images": [
+                    1,
+                    2,
+                    4,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    13,
+                    14,
+                    15,
+                    16,
+                    17,
+                    18,
+                    20
+                ],
+                "validation_images": [
+                    12,
+                    19,
+                    3,
+                    5
+                ]
+            },
+            {
+                "fold": 5,
+                "train_images": [
+                    1,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    10,
+                    11,
+                    12,
+                    13,
+                    15,
+                    16,
+                    17,
+                    19,
+                    20
+                ],
+                "validation_images": [
+                    18,
+                    2,
+                    14,
+                    9
+                ]
+            }
+        ]
+    },
+    "predict_batch_size": 200000,
+    "environment": {
+        "python": "3.11.9",
+        "numpy": "2.4.6",
+        "sklearn": "1.9.1"
+    },
+    "postprocess": {
+        "min_area": 3,
+        "close_size": 3
+    }
+}
