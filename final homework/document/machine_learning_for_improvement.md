@@ -191,7 +191,7 @@ flowchart TD
     write_feature --> 五张特征表
 ```
 
-## main.py()(模型的6个五折交叉验证试验)
+## main.py(模型的6个五折交叉验证试验)
 ```mermaid
 flowchart TD
     main["main()"] --> run_all["run_all_experiments()"]
@@ -211,4 +211,76 @@ flowchart TD
 
     final --> importance["summarize_importance()"]
     final --> save_csv2["save_csv()"]
+
+```
+
+## train.py（提供数据采样、训练、预测、评价等基础函数）
+```mermaid
+flowchart TD
+    main["main.py:<br/>run_all_experiments()"]
+
+    main --> load_meta["load_metadata_labels()"]
+    main --> load_feat["load_feature_tables()"]
+    main --> validate["validate_samples()"]
+    main --> build_fold["build_fold()"]
+    main --> run_fold["run_single_fold()"]
+
+    run_fold --> build_train["build_train_data()"]
+    run_fold --> train_rf["train_random_forest()"]
+    run_fold --> feat_imp["extract_feature_importance()"]
+    run_fold --> get_val["get_validation_images()"]
+    run_fold --> eval_img["evaluate_single_image()"]
+    run_fold --> bin_img["binary_to_image()"]
+
+    build_train --> get_idx["get_train_indices()"]
+    build_train --> build_mat["build_feature_matrix()"]
+
+    train_rf --> build_rf["build_random_forest()"]
+    train_rf --> fit["model.fit()"]
+
+    feat_imp --> build_names["build_feature_names()"]
+```
+
+## model.py（在17年的数据集训练，作用在19年的数据）
+```mermaid
+flowchart TD
+    main["main()"]
+
+    main --> train_final["train_final_model()"]
+    main --> dump["joblib.dump()"]
+    main --> eval_final["evaluate_final_model()"]
+    main --> summarize_test["summarize_test_results()"]
+    main --> save_csv_main["save_csv()"]
+
+    train_final --> tf_load_meta["train.py:<br/>load_metadata_labels()"]
+    train_final --> tf_load_feat["train.py: load_feature_tables()"]
+    train_final --> tf_validate["train.py: validate_samples()"]
+    train_final --> tf_build_mat["train.py:<br/>build_feature_matrix()"]
+    train_final --> tf_train_rf["train.py:<br/>train_random_forest()"]
+
+    eval_final --> ef_load_meta["train.py:<br/>load_metadata_labels()"]
+    eval_final --> ef_load_feat["train.py: load_feature_tables()"]
+    eval_final --> ef_eval_single["train.py:<br/>evaluate_single_image()"]
+    eval_final --> ef_get_gt["train.py: get_image_gt()"]
+    eval_final --> ef_conf["confusion_matrix()"]
+    eval_final --> ef_bin_img["train.py: binary_to_image()"]
+    eval_final --> ef_imwrite["cv2.imwrite()"]
+```
+## papyrus_ablation.py（莎草纸消融实验）
+```mermaid
+flowchart TD
+    main["main()"]
+
+    main --> load_rf6["load_rf6_results()"]
+    main --> run_exp["run_single_experiment()"]
+    main --> add_err["add_error_rates()"]
+    main --> summarize["summarize_results()"]
+    main --> save_csv1["save_csv()"]
+
+    load_rf6 --> check_ref["check_reference_settings()"]
+
+    run_exp --> train_final["model.py: train_final_model()"]
+    run_exp --> dump["joblib.dump()"]
+    run_exp --> eval_final["model.py: evaluate_final_model()"]
+    run_exp --> save_csv2["save_csv()"]
 ```
